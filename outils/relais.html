@@ -1,6 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><title>relais</title><body style="background:#0b0708;color:#EDE3CF;font:16px serif">relais<script>
-(async()=>{const q=new URLSearchParams(location.search);const base=q.get('b');const n=+q.get('n');const out=[];
-for(let i=1;i<=n;i++){const r=await fetch(base+'s'+i+'.jpg');out.push(await r.arrayBuffer());}
-document.body.textContent='envoyé '+out.length;
-if(window.opener){window.opener.postMessage({relais:out},'*',out);}else document.body.textContent='pas d\'opener';})();
-</script>

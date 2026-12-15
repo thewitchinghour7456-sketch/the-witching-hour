@@ -66,7 +66,7 @@
     var cam = new THREE.PerspectiveCamera(36, W / H, .1, 400);
     function offs() { if (W >= 760) cam.setViewOffset(W, H, W * .13, -H * .13, W, H); else cam.clearViewOffset(); }
     offs();
-    var tex = new THREE.TextureLoader().load(BASE + "images/bienvenue/plan_floor.png"); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    var tex = new THREE.TextureLoader().load(BASE + "images/bienvenue/plan_floor.webp"); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     var floorMat = new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 1, roughness: .95, transparent: true, depthWrite: false });
     var floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 42), floorMat); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, .5); floor.receiveShadow = true; scene.add(floor);
     var cv = document.createElement("canvas"); cv.width = 1024; cv.height = 4; var cx = cv.getContext("2d"); var gr = cx.createLinearGradient(0, 0, 1024, 0);
