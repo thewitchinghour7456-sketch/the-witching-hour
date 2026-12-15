@@ -736,7 +736,7 @@ const SABBATS = [
 function sabbatDuJour() { const d = new Date(), j = (d.getMonth() * 31 + d.getDate()); const debuts = [[9 * 31 + 15, 0], [11 * 31 + 5, 1], [0 * 31 + 20, 2], [2 * 31 + 5, 3], [3 * 31 + 18, 4], [5 * 31 + 5, 5], [6 * 31 + 18, 6], [8 * 31 + 5, 7]]; let r = 1, best = -1; for (const [s, i] of debuts) if (j >= s && s > best) { best = s; r = i; } if (best < 0) r = 1; return r; }
 async function billets(tag) {
   try {
-    const t = await (await fetch("/tagged/" + encodeURIComponent(tag), { credentials: "same-origin" })).text();
+    const r = await fetch("/tagged/" + encodeURIComponent(tag), { credentials: "same-origin" }); if (!r.ok) return []; const t = await r.text();
     const doc = new DOMParser().parseFromString(t, "text/html");
     return [...doc.querySelectorAll("article.billet")].map((b) => {
       const h = b.querySelector("h2"), q = b.querySelector(".question"), lien = b.querySelector("a.quand");
