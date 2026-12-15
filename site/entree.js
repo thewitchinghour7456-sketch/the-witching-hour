@@ -26,13 +26,15 @@ const ROSE = "#F2A0B8";
 
 /* rendu */
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+let pr = Math.min(1.5, devicePixelRatio || 1);
+renderer.setPixelRatio(pr);
 renderer.setSize(L(), H());
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.1;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false;
 zone.prepend(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x060405);
@@ -495,7 +497,7 @@ SCENES.dehors = {
     this.etinc = etincelles(); this.etinc.position.y = .3; b.add(this.etinc);
     this.fumee = fumees(); b.add(this.fumee);
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: 0xff7a30, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .18, fog: false })); halo.scale.set(26, 26, 1); halo.position.y = 5; b.add(halo);
-    const feu = new THREE.PointLight(0xff7a2a, 160, 38, 2); feu.castShadow = true; feu.shadow.mapSize.set(2048, 2048); feu.shadow.bias = -.002; feu.shadow.radius = 3; feu.position.set(3.2, 3.2, -10); g.add(feu); this.feu = feu;
+    const feu = new THREE.PointLight(0xff7a2a, 160, 38, 2); feu.castShadow = true; feu.shadow.mapSize.set(1024, 1024); feu.shadow.bias = -.002; feu.shadow.radius = 3; feu.position.set(3.2, 3.2, -10); g.add(feu); this.feu = feu;
     Promise.all(["rock_moss_set_01", "dead_tree_trunk_02", "tree_stump_01"].map(modele)).then(() => {
       const roc = centre(copie("rock_moss_set_01", "rock_moss_set_01_rock01")); roc.scale.setScalar(1.2); roc.position.set(-4.2, 0, -3.5); auSol(roc); g.add(roc);
       const tr = centre(copie("dead_tree_trunk_02")); tr.scale.setScalar(1.3); tr.rotation.y = .6; tr.position.set(-6, 0, -12); auSol(tr); g.add(tr);
@@ -925,7 +927,7 @@ SCENES.bal = {
 
 
 /* lumières */
-const bougie = new THREE.PointLight(0xffa25a, 1.2, 4, 2); bougie.castShadow = true; bougie.shadow.mapSize.set(2048, 2048); bougie.shadow.bias = -.0005; bougie.shadow.radius = 4; scene.add(bougie);
+const bougie = new THREE.PointLight(0xffa25a, 1.2, 4, 2); bougie.castShadow = true; bougie.shadow.mapSize.set(1024, 1024); bougie.shadow.bias = -.0005; bougie.shadow.radius = 4; scene.add(bougie);
 const appoint = new THREE.PointLight(0xf2b0c0, .25, 4, 2); scene.add(appoint);
 
 /* texte et interactions */
@@ -986,8 +988,27 @@ el("prec").onclick = () => choisir(sel - 1);
 el("suiv").onclick = () => choisir(sel + 1);
 addEventListener("keydown", (e) => { if (e.target.closest && e.target.closest("input")) return; if (e.key === "ArrowRight") choisir(sel + 1); if (e.key === "ArrowLeft") choisir(sel - 1); });
 const ray = new THREE.Raycaster(), pt = new THREE.Vector2(), souris = new THREE.Vector2();
-function touche(e) { if (!actuelle) return null; const r = renderer.domElement.getBoundingClientRect(); pt.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(pt, camera); const h = ray.intersectObjects(SCENES[actuelle].items(), false)[0]; return h ? h.object : null; }
-renderer.domElement.addEventListener("pointermove", (e) => { const r = renderer.domElement.getBoundingClientRect(); souris.set((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5); const o = touche(e); survol = o && o.userData.i !== undefined ? o.userData.i : -1; renderer.domElement.style.cursor = o ? "pointer" : "default"; if (SCENES[actuelle] && SCENES[actuelle].survol) SCENES[actuelle].survol(o); });
+const boite = new THREE.Box3(), coin = V(0, 0, 0), touches = [];
+/* picking tests bounding boxes first and only walks the triangles of light meshes, so hovering never stalls */
+function touche(e) {
+  if (!actuelle) return null;
+  const r = renderer.domElement.getBoundingClientRect(); pt.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(pt, camera);
+  let best = null, dmin = Infinity;
+  for (const m of SCENES[actuelle].items()) {
+    if (!m.isMesh || !m.visible || !m.geometry) continue;
+    const g = m.geometry; if (!g.boundingBox) g.computeBoundingBox();
+    boite.copy(g.boundingBox).applyMatrix4(m.matrixWorld);
+    if (!ray.ray.intersectBox(boite, coin)) continue;
+    let d = coin.distanceTo(ray.ray.origin);
+    const n = g.index ? g.index.count / 3 : g.attributes.position.count / 3;
+    if (n < 20000) { touches.length = 0; m.raycast(ray, touches); if (!touches.length) continue; d = touches.reduce((a, t) => Math.min(a, t.distance), Infinity); }
+    if (d < dmin) { dmin = d; best = m; }
+  }
+  return best;
+}
+let survolEv = null;
+renderer.domElement.addEventListener("pointermove", (e) => { const r = renderer.domElement.getBoundingClientRect(); souris.set((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5); if (e.pointerType === "mouse") survolEv = e; });
+function majSurvol() { const e = survolEv; survolEv = null; if (!e) return; const o = touche(e); survol = o && o.userData.i !== undefined ? o.userData.i : -1; renderer.domElement.style.cursor = o ? "pointer" : "default"; if (SCENES[actuelle] && SCENES[actuelle].survol) SCENES[actuelle].survol(o); }
 renderer.domElement.addEventListener("click", (e) => { const o = touche(e); if (!o) return; if (SCENES[actuelle].clic) return SCENES[actuelle].clic(o); if (o.userData.i !== undefined) choisir(o.userData.i); });
 addEventListener("resize", () => { renderer.setSize(L(), H()); composer.setSize(L(), H()); camera.aspect = L() / H(); camera.updateProjectionMatrix(); if (actuelle) { const [p, v] = SCENES[actuelle].cam(); camPos.copy(p); camVise.copy(v); } });
 
@@ -1008,7 +1029,7 @@ zone.classList.add("pret");
 
 let visible = true;
 new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(zone);
-let prec = performance.now();
+let prec = performance.now(), prec0 = prec, moy = 16, image = 0, ombresFaites = false;
 renderer.setAnimationLoop((now) => {
   const dt = Math.min(.05, (now - prec) / 1000); prec = now;
   if (!visible || !actuelle) return;
@@ -1020,7 +1041,12 @@ renderer.setAnimationLoop((now) => {
   camera.position.lerp(V(camPos.x + souris.x * px, camPos.y - souris.y * px * .6, camPos.z), Math.min(1, dt * (SCENES[actuelle].vitesse || 3)));
   vise.lerp(camVise, Math.min(1, dt * 3)); camera.lookAt(vise);
   if (SCENES[actuelle].apres) SCENES[actuelle].apres();
+  if (++image % 2 === 0) majSurvol();
+  if (image % 2 === 1 || !ombresFaites) { renderer.shadowMap.needsUpdate = true; ombresFaites = true; }
   if (bloom.enabled) composer.render(); else renderer.render(scene, camera);
+  /* if the device struggles, render fewer pixels */
+  moy = moy * .95 + (now - prec0) * .05; prec0 = now;
+  if (image > 90 && moy > 30 && pr > 1) { pr = Math.max(1, pr - .25); renderer.setPixelRatio(pr); composer.setPixelRatio(pr); renderer.setSize(L(), H()); composer.setSize(L(), H()); moy = 16; image = 0; }
 });
 window.__e = { choisir, montre, voyage, S: SCENES, scene, camera };
 }
