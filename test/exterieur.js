@@ -8,7 +8,7 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
 const PH = "https://dl.polyhaven.org/file/ph-assets/";
-const CASTLE = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809e/models/hohenzollern_castle.glb";
+const CASTLE = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809eb34eb33b3221181e1149c66561d55593b/models/hohenzollern_castle.glb";
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const q = new URLSearchParams(location.search);
 

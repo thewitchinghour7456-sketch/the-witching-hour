@@ -51,8 +51,8 @@ img,video,iframe{ max-width:100%;height:auto}
 .corps .npf_chat{ font:15px/1.6 ui-monospace,Menlo,monospace;color:var(--doux)}
 /* billets façon grimoire : lettrine, traits rouges, citations, folio */
 .corps .lettrine{ float:left;font:400 84px/.86 'UnifrakturMaguntia',serif;color:var(--rose);padding:14px 16px 10px;margin:4px 16px 4px 0;border:1px solid #B8262E;outline:1px solid #B8262E;outline-offset:4px;background:radial-gradient(circle at 50% 60%,rgba(184,38,46,.16),transparent 70%)}
-.corps .orn{ display:block;width:170px;height:40px;margin:1.8em auto;background:url(https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809e/images/orn/rinceau-rouge.svg) center/contain no-repeat;opacity:.9}
-.corps .orn.fin{ width:90px;height:28px;background-image:url(https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809e/images/orn/noeud-rouge.svg)}
+.corps .orn{ display:block;width:170px;height:40px;margin:1.8em auto;background:url(https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809eb34eb33b3221181e1149c66561d55593b/images/orn/rinceau-rouge.svg) center/contain no-repeat;opacity:.9}
+.corps .orn.fin{ width:90px;height:28px;background-image:url(https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809eb34eb33b3221181e1149c66561d55593b/images/orn/noeud-rouge.svg)}
 .corps .npf_row,.corps figure{ margin:1.6em 0}
 .corps .npf_row img,.corps figure img{ outline:1px solid rgba(184,38,46,.75);outline-offset:5px}
 .corps .npf_quote,.corps blockquote{ margin:1.8em 0;padding:22px 0;border:0;border-top:1px solid #B8262E;border-bottom:1px solid #B8262E;text-align:center;font:400 32px/1.15 'Instrument Serif',serif;text-transform:uppercase;letter-spacing:.05em;color:var(--encre)}
@@ -74,17 +74,17 @@ img,video,iframe{ max-width:100%;height:auto}
 .titre-une h2 a{ color:inherit}
 .rubrique{ display:inline-block;margin:0 0 16px;padding:6px 16px;background:#060405;border:1px solid #B8262E;font:400 14px 'Instrument Serif',serif;letter-spacing:.32em;text-transform:uppercase;color:#E8C9A8}
 .rubrique b{ font-weight:400}
-.une .coin{ display:none;background:url(https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809e/images/orn/grotesque-1580-rouge.svg) center/contain no-repeat}
+.une .coin{ display:none;background:url(https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809eb34eb33b3221181e1149c66561d55593b/images/orn/grotesque-1580-rouge.svg) center/contain no-repeat}
 .une .coin.g{ left:-18px}
 .une .coin.d{ right:-18px;transform:scaleX(-1)}
 .corps.mag{ columns:2;column-gap:64px;column-rule:1px solid rgba(184,38,46,.4);font-size:17.5px}
 .corps.mag > .npf_quirky{ column-span:all;text-align:center;font-size:44px;margin:0}
 .corps.mag > .orn{ column-span:all}
 .corps.mag > .npf_quote{ column-span:all;margin:1.4em auto;max-width:880px;font-size:clamp(34px,4.4vw,56px);line-height:1.05;padding:40px 0 34px;border-top:3px double #B8262E;border-bottom:3px double #B8262E;position:relative;text-wrap:balance}
-.corps.mag > .npf_quote::before{ content:"";display:block;width:120px;height:56px;margin:-10px auto 18px;background:url(https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809e/images/orn/pomme-de-pin-rouge.svg) center/contain no-repeat}
+.corps.mag > .npf_quote::before{ content:"";display:block;width:120px;height:56px;margin:-10px auto 18px;background:url(https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809eb34eb33b3221181e1149c66561d55593b/images/orn/pomme-de-pin-rouge.svg) center/contain no-repeat}
 .corps.mag .npf_row{ break-inside:avoid;margin:.4em 0 1.4em}
 .corps.mag .npf_row.large{ column-span:all;margin:1.6em 0}
-.corps.mag .lettrine{ font-size:132px;padding:18px 20px 12px;margin:6px 18px 6px 0;background:url(https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809e/images/orn/rinceau-rouge.svg) center 85%/88% no-repeat,radial-gradient(circle at 50% 55%,rgba(184,38,46,.2),transparent 70%)}
+.corps.mag .lettrine{ font-size:132px;padding:18px 20px 12px;margin:6px 18px 6px 0;background:url(https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809eb34eb33b3221181e1149c66561d55593b/images/orn/rinceau-rouge.svg) center 85%/88% no-repeat,radial-gradient(circle at 50% 55%,rgba(184,38,46,.2),transparent 70%)}
 .corps.mag p{ margin:0 0 1.05em}
 .corps.mag p.avec-lettrine{ display:block}
 .npf_row{ display:flex;gap:18px}
@@ -499,7 +499,7 @@ window.PIECES = [
     b.insertBefore(su, m);
     var k = b.querySelector(".rubrique"); if (k) k.innerHTML = "<b>" + p.num + "</b> &middot; " + p.piece;
   });
-  if (document.querySelector(".billet.livre")) { var lj = document.createElement("script"); lj.src = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809e/site/livre.js"; document.body.appendChild(lj); }
+  if (document.querySelector(".billet.livre")) { var lj = document.createElement("script"); lj.src = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809eb34eb33b3221181e1149c66561d55593b/site/livre.js"; document.body.appendChild(lj); }
   if (!document.querySelector(".billet") && !cl.contains("recherche")) document.getElementById("vide").hidden = false;
   if (window.ACCUEIL && !document.querySelector(".billet")) document.getElementById("dernieres").hidden = true;
 })();
@@ -509,6 +509,6 @@ window.PIECES = [
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
 </script>
-<script type="module" src="https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809e/site/entree.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809eb34eb33b3221181e1149c66561d55593b/site/entree.js"></script>
 </body>
 </html>
