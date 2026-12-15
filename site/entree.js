@@ -325,7 +325,7 @@ SCENES.vitrine = {
 };
 
 /* ---------- outside: the pyre, the forest and the castle ---------- */
-const DEPOT = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@27e3b9589acccf042ed3821b7fdecc625b1dc0dc/models/";
+const DEPOT = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@02210675e918a3503d113a2f035cb28c8e878b14/models/";
 const feuT = { value: 0 };
 let hauteur = () => 0;
 function haloTex() { const [c, g] = toile(128, 128); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,.55)"); gr.addColorStop(.4, "rgba(255,255,255,.12)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); }
@@ -456,7 +456,7 @@ SCENES.dehors = {
   ambiance: { fond: null, brume: new THREE.FogExp2(0x0b0e17, .0042), expo: 1.0, env: "nuit", fov: 38, loin: 900, pres: .1, sansBougie: true, bloom: true, parallaxe: .8, arrivee: V(0, 0, 0) },
   async prepare() {
     if (!envs.nuit) envs.nuit = pm.fromEquirectangular(await new RGBELoader(manager).loadAsync(PH + "HDRIs/hdr/1k/moonless_golf_1k.hdr")).texture;
-    this.chateau = (await gltf.loadAsync("https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@27e3b9589acccf042ed3821b7fdecc625b1dc0dc/models/castle-l/castle.gltf")).scene;
+    this.chateau = (await gltf.loadAsync("https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@02210675e918a3503d113a2f035cb28c8e878b14/models/castle-l/castle.gltf")).scene;
   },
   init() {
     const g = this.g;
@@ -564,7 +564,7 @@ SCENES.salle = {
 
 
 /* ---------- the music box ---------- */
-const BOITE = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@27e3b9589acccf042ed3821b7fdecc625b1dc0dc/models/music_box/music_box.gltf";
+const BOITE = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@02210675e918a3503d113a2f035cb28c8e878b14/models/music_box/music_box.gltf";
 const CHANSONS = [
   ["on screen", [
     ["I Put a Spell on You", "Hocus Pocus · Bette Midler", "DCTbr3vjb6I"], ["Come Little Children", "Hocus Pocus · Sarah's song", "gEYgyWC_BpM"], ["One Way or Another (Until the End)", "Hocus Pocus 2", "VzzcraqQIgc"],
@@ -717,7 +717,7 @@ SCENES.boite = {
 
 
 /* ---------- the witches' ball ---------- */
-const BAL = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@27e3b9589acccf042ed3821b7fdecc625b1dc0dc/models/ballroom/ballroom.gltf";
+const BAL = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@02210675e918a3503d113a2f035cb28c8e878b14/models/ballroom/ballroom.gltf";
 const INVITEES = [
   ["Circe", "circe"], ["Medea", "medea"], ["Hecate", "hecate"], ["Morgan le Fay", "morgan le fay"], ["Baba Yaga", "baba yaga"], ["La Befana", "la befana"],
   ["Yamauba", "yamauba"], ["Tituba", "tituba"], ["Marie Laveau", "marie laveau"], ["Pamela Colman Smith", "pamela colman smith"],
