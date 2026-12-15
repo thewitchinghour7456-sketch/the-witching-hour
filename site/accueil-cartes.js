@@ -35,7 +35,7 @@ var css=document.createElement("style");css.textContent=
 ".v7c:hover img{transform:scale(1.12);filter:brightness(.72)}"+
 ".v7c:hover h3{text-shadow:0 0 18px rgba(242,160,184,.55),0 2px 18px rgba(0,0,0,.6);transform:translateY(-4px)}"+
 ".v7c:hover .sb{max-height:80px;opacity:1;margin-top:12px}"+
-"@media(max-width:820px){#journal.v7{padding:24px 16px 80px}#journal.v7 .v7cols{display:block}#journal.v7 .v7col{gap:22px;transform:none!important}#journal.v7 .v7col+.v7col{margin-top:22px}.v7c h3{font-size:40px}.v7c .sb{max-height:80px;opacity:1;margin-top:10px}}";
+"@media(max-width:820px){#journal.v7{padding:24px 16px 80px}#journal.v7 .v7cols{display:block}#journal.v7 .v7col{gap:22px;transform:none!important}#journal.v7 .v7col+.v7col{margin-top:22px}#journal.v7 .v7col{padding-top:0!important}.v7c h3{font-size:40px}.v7c .sb{max-height:80px;opacity:1;margin-top:10px}}";
 document.head.appendChild(css);
 var bill=[].slice.call(J.querySelectorAll("article.billet"));var ids=Object.keys(D).filter(function(k){return k!=="835828502407364608"}).sort();
 var cards=bill.map(function(b){var a=b.querySelector("a.carte");if(!a)return null;var m=a.href.match(/post\/(\d+)/);if(!m)return null;var im0=a.querySelector("img");var d=D[m[1]]||{i:im0?im0.src:"",w:4,h:5,s:"",by:""},t=a.getAttribute("aria-label")||"";var f=b.querySelector(".folio"),room=f?f.textContent.split("·").pop().trim():"the hall";
@@ -49,7 +49,7 @@ var head=[].slice.call(J.children).filter(function(x){return !x.matches("article
 J.classList.add("v7");J.innerHTML="";head.forEach(function(h){J.appendChild(h)});
 var wrap=document.createElement("div");wrap.className="v7cols";var N=3,cols=[];for(var i=0;i<N;i++){var cl=document.createElement("div");cl.className="v7col";wrap.appendChild(cl);cols.push(cl)}
 var hts=[0,90,30];cols.forEach(function(c,i){c.style.paddingTop=hts[i]+"px"});
-var hh=hts.slice();cards.forEach(function(c){var k=0;for(var i=1;i<N;i++)if(hh[i]<hh[k])k=i;cols[k].appendChild(c);hh[k]+=400/parseFloat(c.style.aspectRatio)+30});
+var hh=hts.slice();if(innerWidth<=820){cards.forEach(function(c){cols[0].appendChild(c)})}else cards.forEach(function(c){var k=0;for(var i=1;i<N;i++)if(hh[i]<hh[k])k=i;cols[k].appendChild(c);hh[k]+=400/parseFloat(c.style.aspectRatio)+30});
 J.appendChild(wrap);
 var acc=cols.map(function(){return 0});cards.forEach(function(c){var col=cols.indexOf(c.parentNode);c.dataset.r=1});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var c=e.target,col=cols.indexOf(c.parentNode),idx=[].indexOf.call(c.parentNode.children,c);c.style.transitionDelay=(col*.12)+"s";c.classList.add("in");setTimeout(function(){c.style.transitionDelay=""},1600);io.unobserve(c)}})},{threshold:.12});
