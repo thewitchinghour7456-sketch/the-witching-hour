@@ -52,7 +52,30 @@ const PLAT = { nor: neutre(128, 128, 255), arm: neutre(255, 217, 0) };
 /* outdoor props are seen at night from far away: their heavy detail maps are swapped for flat ones */
 const ALLEGES = /\/(dead_quiver_trunk|dead_tree_trunk_02|tree_stump_01|rock_moss_set_01|dead_tree_trunk|dry_branches_medium_01)_(arm|nor_gl)_1k\.jpg$/;
 const GARDE_NORMALE = /\/(dead_tree_trunk|dry_branches_medium_01)_nor_gl_1k\.jpg$/;
-manager.setURLModifier((u) => { const v = correspondances[u] || u; const m = ALLEGES.exec(v); if (m && !GARDE_NORMALE.test(v)) return m[2] === "arm" ? PLAT.arm : PLAT.nor; return v; });
+PLAT.rough = neutre(204, 204, 204);
+/* indoor props: the detail maps (relief, roughness, metal) come after the room is open, the room never waits for them */
+const DIFFERES = /\/Models\/jpg\/1k\/[^/]+\/[^/]+_(nor_gl|arm|rough)_1k\.jpg$/;
+const differes = new Set();
+manager.setURLModifier((u) => { const v = correspondances[u] || u; const m = ALLEGES.exec(v); if (m && !GARDE_NORMALE.test(v)) return m[2] === "arm" ? PLAT.arm : PLAT.nor; const d = DIFFERES.exec(v); if (d && differes.has(v)) return d[1] === "nor_gl" ? PLAT.nor : d[1] === "arm" ? PLAT.arm : PLAT.rough; return v; });
+const fileFine = []; let finesEnCours = 0, finesPretes = false, enCharge = 0;
+const imgL = new THREE.ImageLoader(); imgL.setCrossOrigin("anonymous");
+function affine() {
+  if (!finesPretes || enCharge) return;
+  while (finesEnCours < 3 && fileFine.length) {
+    const { tex, url } = fileFine.shift(); finesEnCours++;
+    imgL.load(url, (img) => { tex.image = img; tex.needsUpdate = true; finesEnCours--; affine(); }, undefined, () => { finesEnCours--; affine(); });
+  }
+}
+function prevoitFines(res, base) {
+  const p = res.parser, j = p.json, vus = new Set();
+  res.scene.traverse((o) => { if (!o.isMesh) return; for (const mat of [].concat(o.material)) for (const k of ["normalMap", "roughnessMap", "metalnessMap", "aoMap"]) {
+    const t = mat && mat[k]; if (!t || vus.has(t)) continue; vus.add(t);
+    const a = p.associations.get(t); if (!a || a.textures === undefined) continue;
+    const img = j.images[j.textures[a.textures].source]; if (!img || !img.uri) continue;
+    const url = correspondances[base + img.uri]; if (url && differes.has(url)) fileFine.push({ tex: t, url });
+  } });
+  affine();
+}
 manager.onProgress = (u, a, b) => { const e = document.getElementById("pct"); if (e) e.textContent = Math.round(a / b * 100) + " %"; };
 const gltf = new GLTFLoader(manager), texL = new THREE.TextureLoader(manager);
 gltf.setMeshoptDecoder(MeshoptDecoder);
@@ -64,8 +87,10 @@ async function modele0(id) {
   if (modeles[id]) return modeles[id];
   const j = await (await fetch("https://api.polyhaven.com/files/" + id)).json();
   const g = j.gltf["1k"].gltf, base = g.url.slice(0, g.url.lastIndexOf("/") + 1);
-  for (const k in g.include) correspondances[base + k] = g.include[k].url;
-  modeles[id] = (await gltf.loadAsync(g.url)).scene;
+  for (const k in g.include) { const url = g.include[k].url; correspondances[base + k] = url; if (!ALLEGES.test(url) && DIFFERES.test(url)) differes.add(url); }
+  const res = await gltf.loadAsync(g.url);
+  modeles[id] = res.scene;
+  try { prevoitFines(res, base); } catch (e) {}
   return modeles[id];
 }
 function pbr(id, rep) {
@@ -944,11 +969,11 @@ let attente = null;
 const charges = {};
 function charge(nom) {
   const S = SCENES[nom]; if (!S || S.pret) return Promise.resolve();
-  return charges[nom] || (charges[nom] = (async () => { await Promise.all([...(S.besoins || []).map(modele), nom === "dehors" ? null : cave()]); if (S.prepare) await S.prepare(); if (!S.pret) { S.init(); S.pret = true; } })());
+  return charges[nom] || (charges[nom] = (async () => { enCharge++; try { await Promise.all([...(S.besoins || []).map(modele), nom === "dehors" ? null : cave()]); if (S.prepare) await S.prepare(); if (!S.pret) { S.init(); S.pret = true; } } finally { enCharge--; affine(); } })());
 }
 const PIECES3D = ["tarot", "apothicaire", "autel", "boite", "bal"];
 let chauffe = false;
-async function prechauffe(nom) { if (chauffe) return; chauffe = true; try { await charge("salle").catch(() => {}); if (nom !== "dehors") for (const n of PIECES3D) await charge(n).catch(() => {}); } finally { chauffe = false; } }
+async function prechauffe(nom) { if (chauffe) return; chauffe = true; try { await charge("salle").catch(() => {}); for (const n of PIECES3D) await charge(n).catch(() => {}); } finally { chauffe = false; } }
 async function montre(nom) {
   document.querySelectorAll(".onglets button").forEach((b) => b.setAttribute("aria-selected", b.dataset.s === nom));
   const aide = el("aide"); if (aide) aide.textContent = AIDES[nom] || "";
@@ -961,7 +986,7 @@ async function montre(nom) {
     if (attente !== nom) return;
   }
   if (actuelle) { scene.remove(SCENES[actuelle].g); if (SCENES[actuelle].quitte) SCENES[actuelle].quitte(); }
-  actuelle = nom; scene.add(S.g); zone.classList.add("pret");
+  actuelle = nom; scene.add(S.g); zone.classList.add("pret"); finesPretes = true; affine();
   const a = S.ambiance || AMB_PIECE;
   scene.background = a.fond; scene.fog = a.brume; renderer.toneMappingExposure = a.expo;
   scene.environment = a.env ? envs[a.env] : null;
