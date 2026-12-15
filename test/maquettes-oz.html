@@ -1,0 +1,56 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Princess+Sofia&family=UnifrakturMaguntia&family=Instrument+Serif&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0708;color:#EDE3CF;font:400 19px/1.55 'Instrument Serif',serif}
+.m{position:relative;width:1280px;height:1000px;overflow:hidden;border-bottom:40px solid #222}
+.lab{position:absolute;left:20px;top:14px;font:500 13px 'Instrument Sans';color:#ff6;z-index:9;background:#000;padding:4px 8px}
+/* M1 */
+.m1 .gris{position:absolute;inset:0 0 50% 0;background:#1b1b1b;filter:grayscale(1)}
+.m1 .gris h1{position:absolute;left:80px;top:80px;margin:0;font:400 150px/.85 'UnifrakturMaguntia';color:#8a8a8a}
+.m1 .gris p{position:absolute;left:84px;top:330px;width:520px;color:#9a9a9a;font-size:22px}
+.m1 .gris img{position:absolute;right:120px;top:40px;height:420px;filter:grayscale(1) contrast(1.1);mix-blend-mode:screen;opacity:.85}
+.m1 .dechirure{position:absolute;left:0;right:0;top:calc(50% - 30px);height:60px;background:#0b0708;clip-path:polygon(0 40%,6% 60%,12% 35%,19% 70%,27% 40%,33% 62%,41% 30%,48% 66%,56% 38%,63% 64%,70% 34%,78% 70%,85% 42%,92% 62%,100% 38%,100% 100%,0 100%)}
+.m1 .couleur{position:absolute;inset:50% 0 0 0;display:grid;grid-template-columns:7fr 5fr;gap:40px;padding:60px 80px}
+.m1 .couleur img{width:100%;height:360px;object-fit:cover}
+.m1 .couleur h2{margin:0 0 12px;font:400 40px 'Princess Sofia';color:#F2A0B8}
+.m1 .note{position:absolute;right:30px;bottom:24px;font:400 26px 'Princess Sofia';color:#F2A0B8}
+/* M2 */
+.m2{display:grid;grid-template-columns:5fr 7fr;gap:60px;padding:80px}
+.m2 .affiche img{width:100%;height:820px;object-fit:cover;object-position:top;box-shadow:0 30px 60px rgba(0,0,0,.8)}
+.m2 h1{margin:10px 0 6px;font:400 92px/.9 'UnifrakturMaguntia'}
+.m2 .sur{font:400 30px 'Princess Sofia';color:#F2A0B8}
+.m2 .prog{margin:34px 0;border-top:1px solid #EDE3CF;padding-top:14px}
+.m2 .prog div{display:flex;align-items:baseline;gap:10px;padding:7px 0;font-size:21px}
+.m2 .prog div i{flex:1;border-bottom:1px dotted #8a7d6b;transform:translateY(-5px)}
+.m2 .prog div b{font-weight:400;color:#F2A0B8}
+.m2 .billet{position:absolute;right:90px;bottom:80px;width:300px;background:#d9c9a3;color:#2a211b;padding:16px 22px;transform:rotate(-6deg);font:500 13px 'Instrument Sans';box-shadow:0 20px 40px rgba(0,0,0,.7)}
+.m2 .billet big{display:block;font:400 34px 'UnifrakturMaguntia';margin:4px 0}
+/* M3 */
+.m3{background:#070707}
+.m3 .mot{position:absolute;left:-20px;top:40px;font:400 380px/.8 'Instrument Serif';color:#c9ced3;letter-spacing:-.02em}
+.m3 .reflet{position:absolute;left:-20px;top:350px;font:400 380px/.8 'Instrument Serif';color:#c9ced3;transform:scaleY(-1);opacity:.12}
+.m3 .dorothy{position:absolute;right:120px;top:120px;height:640px;filter:grayscale(1) invert(1) brightness(1.1);mix-blend-mode:screen}
+.m3 .txt{position:absolute;left:90px;top:560px;width:560px}
+.m3 .txt h1{margin:0 0 14px;font:400 70px/.95 'UnifrakturMaguntia'}
+.m3 .txt h1 span{color:#c9ced3}
+.m3 .chip{position:absolute;right:90px;bottom:70px;font:400 28px 'Princess Sofia';color:#F2A0B8}
+</style></head><body>
+<section class="m m1"><span class="lab">MAQUETTE 1 · KANSAS EN GRIS, OZ EN COULEUR</span>
+<div class="gris"><h1>the witches<br>of oz</h1><p>Baum begins in Kansas, where everything is grey, the prairie, the house, even Aunt Em. The page starts the same way, and only turns to colour when the cyclone drops you in Oz.</p><img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/Wizoz_house.jpg"></div>
+<div class="dechirure"></div>
+<div class="couleur"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/The_Wonderful_Wizard_of_Oz_Book_-_p185.jpg"><div><h2>and then, colour</h2><p>From here on every witch keeps the colour of her country, blue, purple, yellow and red, straight from Denslow's plates. Scrolling past the tear is like the house landing.</p></div></div>
+<span class="note">the colour arrives as you scroll</span></section>
+
+<section class="m m2"><span class="lab">MAQUETTE 2 · LE PROGRAMME DE THÉÂTRE (1903)</span>
+<div class="affiche"><img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Fred_R._Hamlin%27s_musical_extravaganza%2C_The_wizard_of_Oz_LCCN2014636751.jpg"></div>
+<div><div class="sur">tonight, at the witching hour</div><h1>the witches<br>of oz</h1><p>Before the 1939 film, Oz was a stage show in Chicago and on Broadway. The article reads like the programme of that evening, with the real 1903 posters.</p>
+<div class="prog"><div><span>The Witch of the North</span><i></i><b>a little old woman in white</b></div><div><span>The Witch of the East</span><i></i><b>under the house</b></div><div><span>The Witch of the West</span><i></i><b>one eye, a telescope</b></div><div><span>Glinda, of the South</span><i></i><b>the red country</b></div><div><span>Matilda Joslyn Gage</span><i></i><b>behind the curtain</b></div></div></div>
+<div class="billet">THE WITCHING HOUR · ROOM VI<big>admit one</big>row W · seat 1900 · the shoes are silver</div></section>
+
+<section class="m m3"><span class="lab">MAQUETTE 3 · ARGENT (LES SOULIERS)</span>
+<div class="mot">silver</div><div class="reflet">silver</div>
+<img class="dorothy" src="https://upload.wikimedia.org/wikipedia/commons/1/1a/Dorothy_Gale_with_silver_shoes.jpg">
+<div class="txt"><h1>the witches of oz,<br><span>and the shoes</span></h1><p>Black and silver only, like an old engraving under glass. The shoes that were silver before they were ruby run through the whole article, and each witch appears as a silver line drawing on black.</p></div>
+<span class="chip">silver, never ruby</span></section>
+</body></html>

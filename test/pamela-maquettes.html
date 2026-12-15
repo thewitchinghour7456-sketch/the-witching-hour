@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Princess+Sofia&family=UnifrakturMaguntia&family=Instrument+Serif&family=Instrument+Sans:wght@400;500&family=IM+Fell+English+SC&family=IM+Fell+English&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.7 'Instrument Sans',sans-serif}
+img{display:block;max-width:100%}
+.page{position:relative;margin:40px auto 80px;width:900px}
+.corps{width:540px;margin:0 auto}
+.corps p{margin:0 0 1em}
+.salut{font:400 44px 'Princess Sofia',cursive;text-align:center;margin:10px 0 6px !important}
+.chapo{font:400 27px/1.3 'Instrument Serif',serif;text-align:center;margin:10px 0 28px !important}
+.lettrine{float:left;margin:6px 16px 0 0}
+.fig{margin:30px 0}
+.leg{font:400 13px 'Instrument Serif',serif;text-align:center;margin-top:10px;letter-spacing:.04em}
+.leg b{font-weight:400;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-right:8px}
+.inter{clear:both}
+.fiche p{margin:0}
+.tri{display:flex;gap:18px;justify-content:center;margin:34px -60px}
+.tri .fig{margin:0;flex:1}
+.g{float:left;width:46%;margin:6px 28px 10px -60px}
+.d{float:right;width:44%;margin:6px -60px 10px 28px}
+.mono{display:inline-block;width:54px;height:54px;vertical-align:middle}
+.question{clear:both;text-align:center;font:400 34px 'Princess Sofia',cursive;margin:36px 0 10px !important}
+.clear{clear:both}
+
+/* ============ A · THE GREEN SHEAF ============ */
+.A{background:#2b2a26}
+.A .page{background:#F2EBDA url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyNDAnIGhlaWdodD0nMjQwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nLjgnIG51bU9jdGF2ZXM9JzMnIHN0aXRjaFRpbGVzPSdzdGl0Y2gnLz48ZmVDb2xvck1hdHJpeCB2YWx1ZXM9JzAgMCAwIDAgLjMgIDAgMCAwIDAgLjI1ICAwIDAgMCAwIC4xNSAgMCAwIDAgLjEyIDAnLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBmaWx0ZXI9J3VybCgjbiknLz48L3N2Zz4=");color:#1c1a17;padding:60px 80px 70px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.A .page::before{content:'';position:absolute;inset:22px;border:3px solid #1c1a17;pointer-events:none}
+.A .page::after{content:'';position:absolute;inset:30px;border:1px solid #1c1a17;pointer-events:none}
+.A .tete{display:flex;justify-content:space-between;font:400 13px 'IM Fell English SC',serif;letter-spacing:.2em;border-bottom:1px solid #1c1a17;padding-bottom:6px;margin-bottom:30px}
+.A .titre{text-align:center}
+.A .gerbe{width:120px;height:150px;margin:0 auto 6px;background:url('https://upload.wikimedia.org/wikipedia/commons/4/4c/Sheaf-7.png') 50% 50%/420% auto no-repeat;mix-blend-mode:multiply}
+.A h1{font:400 76px/1 'UnifrakturMaguntia',serif;margin:6px 0 4px;color:#1c1a17}
+.A .soustitre{font:400 17px 'IM Fell English SC',serif;letter-spacing:.25em;color:#3c6e4f}
+.A .bandeau{margin:30px -20px 10px;border:3px solid #1c1a17;outline:1px solid #1c1a17;outline-offset:4px;mix-blend-mode:multiply}
+.A .salut{color:#3c6e4f}
+.A .corps{font-family:'IM Fell English',serif;font-size:18px;line-height:1.6}
+.A .corps > p:not(.salut):not(.chapo):not(.question){text-align:justify;hyphens:auto}
+.A .lettrine{font:400 74px/.8 'IM Fell English SC',serif;color:#F2EBDA;background:#1c1a17;padding:12px 14px 6px;box-shadow:4px 4px 0 #3c6e4f}
+.A .fig img{border:3px solid #1c1a17;outline:1px solid #1c1a17;outline-offset:5px;background:#fff;mix-blend-mode:multiply}
+.A .leg{font-family:'IM Fell English',serif}.A .leg b{font-family:'IM Fell English SC',serif;color:#3c6e4f}
+.A .inter{text-align:center;margin:44px 0 20px}
+.A .inter span{display:block;font:400 13px 'IM Fell English SC',serif;letter-spacing:.3em;color:#3c6e4f}
+.A .inter h2{font:400 30px 'IM Fell English SC',serif;margin:2px 0 8px;letter-spacing:.04em}
+.A .inter::after{content:'';display:block;width:120px;height:6px;margin:0 auto;border-top:2px solid #1c1a17;border-bottom:1px solid #1c1a17}
+.A .cit{clear:both;margin:40px -30px;padding:34px 60px;border:3px solid #1c1a17;outline:1px solid #1c1a17;outline-offset:5px;text-align:center;background:#E3EBD9}
+.A .cit q{display:block;font:400 34px/1.2 'IM Fell English',serif;quotes:none}
+.A .cit span{display:block;margin-top:14px;font:400 13px 'IM Fell English SC',serif;letter-spacing:.24em;color:#3c6e4f}
+.A .fiche{margin:34px auto;padding:22px 28px;border:1px solid #1c1a17;outline:3px solid #1c1a17;outline-offset:4px;width:440px;font-family:'IM Fell English',serif}
+.A .fiche h3{margin:0 0 8px;text-align:center;font:400 26px 'UnifrakturMaguntia',serif}
+.A .fiche p{display:flex;gap:8px;align-items:baseline;font-size:16px}.A .fiche b{font:400 12px 'IM Fell English SC',serif;letter-spacing:.2em;color:#3c6e4f}.A .fiche i{flex:1;border-bottom:1px dotted #1c1a17}
+.A .question{color:#3c6e4f}
+.A .fin{width:160px;margin:20px auto 0;mix-blend-mode:multiply}
+
+/* ============ B · LE JEU DE TAROT ============ */
+.B{background:#1d1a33 radial-gradient(circle at 50% 0,#2e2a55,#151329 70%)}
+.B .tapis{position:fixed;inset:0;opacity:.18;background-image:radial-gradient(circle,#E8C547 1px,transparent 1.5px);background-size:26px 26px;pointer-events:none}
+.B .page{background:#F4EEDC;color:#1b1a19;padding:34px 34px 40px;border-radius:26px;box-shadow:0 0 0 10px #F4EEDC,0 0 0 12px #1b1a19,0 40px 90px rgba(0,0,0,.6)}
+.B .carte-int{border:3px solid #1b1a19;border-radius:4px;padding:40px 60px 50px;position:relative}
+.B .num{text-align:center;font:400 26px 'IM Fell English SC',serif;letter-spacing:.1em;margin:-20px 0 18px}
+.B .titre{text-align:center;background:#E8C547;border:3px solid #1b1a19;margin:0 -60px;padding:30px 20px 26px;position:relative}
+.B .titre::before,.B .titre::after{content:'';position:absolute;top:50%;width:36px;height:36px;margin-top:-18px;background:#C8382E;border:3px solid #1b1a19;border-radius:50%}
+.B .titre::before{left:24px}.B .titre::after{right:24px}
+.B h1{font:400 70px/1 'UnifrakturMaguntia',serif;margin:0;color:#1b1a19}
+.B .soustitre{font:400 15px 'IM Fell English SC',serif;letter-spacing:.3em;margin-top:8px}
+.B .eventail{position:relative;height:420px;margin:40px -40px 20px}
+.B .eventail img{position:absolute;top:30px;width:210px;border-radius:12px;border:6px solid #fff;box-shadow:0 0 0 2px #1b1a19,0 18px 30px rgba(0,0,0,.35)}
+.B .eventail img:nth-child(1){left:70px;transform:rotate(-14deg);top:56px}
+.B .eventail img:nth-child(2){left:240px;transform:rotate(-2deg);z-index:2}
+.B .eventail img:nth-child(3){left:420px;transform:rotate(12deg);top:56px}
+.B .eventail .bandeau-nom{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);z-index:3;background:#F4EEDC;border:3px solid #1b1a19;padding:4px 26px;font:400 22px 'IM Fell English SC',serif;letter-spacing:.12em;white-space:nowrap}
+.B .salut{color:#C8382E}
+.B .corps > p:not(.salut):not(.chapo):not(.question){text-align:justify;hyphens:auto}
+.B .lettrine{font:400 70px/.8 'IM Fell English SC',serif;color:#1b1a19;background:#8EC5E8;border:3px solid #1b1a19;padding:14px 14px 6px}
+.B .fig img{border-radius:12px;border:6px solid #fff;box-shadow:0 0 0 2px #1b1a19,0 12px 24px rgba(0,0,0,.25)}
+.B .leg{font-family:'IM Fell English',serif}.B .leg b{font-family:'IM Fell English SC',serif;color:#C8382E}
+.B .inter{display:flex;align-items:stretch;margin:46px -60px 22px;border-top:3px solid #1b1a19;border-bottom:3px solid #1b1a19}
+.B .inter span{flex:none;width:90px;display:grid;place-items:center;background:#C8382E;color:#F4EEDC;font:400 30px 'IM Fell English SC',serif;border-right:3px solid #1b1a19}
+.B .inter h2{flex:1;margin:0;padding:12px 24px;font:400 26px 'IM Fell English SC',serif;letter-spacing:.08em;background:#8EC5E8}
+.B .cit{clear:both;position:relative;margin:44px auto;width:330px;aspect-ratio:7/12;border-radius:16px;background:#E8C547;border:6px solid #fff;box-shadow:0 0 0 2px #1b1a19,0 20px 40px rgba(0,0,0,.3);display:flex;flex-direction:column;justify-content:center;text-align:center;padding:30px}
+.B .cit::before{content:'';position:absolute;inset:12px;border:2px solid #1b1a19;border-radius:4px}
+.B .cit .cn{position:absolute;top:22px;left:0;right:0;font:400 20px 'IM Fell English SC',serif}
+.B .cit q{font:400 30px/1.15 'UnifrakturMaguntia',serif;quotes:none}
+.B .cit span{position:absolute;bottom:20px;left:18px;right:18px;background:#F4EEDC;border:2px solid #1b1a19;font:400 13px 'IM Fell English SC',serif;letter-spacing:.06em;padding:3px}
+.B .fiche{margin:36px auto;width:440px;background:#fff;border:3px solid #1b1a19;border-radius:12px;padding:20px 26px;box-shadow:8px 8px 0 #8EC5E8}
+.B .fiche h3{margin:0 0 8px;text-align:center;font:400 26px 'UnifrakturMaguntia',serif;color:#C8382E}
+.B .fiche p{display:flex;gap:8px;align-items:baseline}.B .fiche b{font:400 12px 'IM Fell English SC',serif;letter-spacing:.2em}.B .fiche i{flex:1;border-bottom:2px dotted #E8C547}
+.B .question{color:#C8382E}
+.B .tri img{border-radius:10px}
+
+/* ============ C · LES VISIONS EN BLEU ============ */
+.C{background:#0d1022}
+.C .page{background:linear-gradient(#141a3a,#0f1430 40%,#121838);color:#E6E1F2;padding:0 0 70px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+.C .etoiles{position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 120px 80px,#cfd6ff,transparent),radial-gradient(1.4px 1.4px at 200px 160px,#fff,transparent),radial-gradient(1px 1px at 60px 200px,#cfd6ff,transparent);background-size:240px 240px;opacity:.5;pointer-events:none}
+.C .hero{position:relative;height:620px;background:url('https://upload.wikimedia.org/wikipedia/commons/e/e8/Addressing_the_Moon_-_Pamela_Colman_Smith.jpg') center 30%/cover;filter:saturate(.9)}
+.C .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(20,26,58,.1),rgba(20,26,58,.15) 50%,#141a3a 96%)}
+.C .titre{position:absolute;left:0;right:0;bottom:40px;text-align:center;z-index:2}
+.C h1{font:400 74px/1 'UnifrakturMaguntia',serif;margin:0;color:#F3EEFF;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.C .soustitre{font:400 15px 'Instrument Serif',serif;letter-spacing:.34em;text-transform:uppercase;color:#B9C3F5;margin-top:12px}
+.C .rub{display:inline-block;border:1px solid #B9C3F5;color:#B9C3F5;font:400 12px 'Instrument Serif',serif;letter-spacing:.3em;padding:5px 14px;margin-bottom:16px}
+.C .corps{position:relative}
+.C .salut{color:#F2A0B8}
+.C .chapo{color:#fff}
+.C .corps > p:not(.salut):not(.chapo):not(.question){color:#D9D4EA}
+.C .lettrine{font:400 92px/.8 'UnifrakturMaguntia',serif;color:#B9C3F5;padding:6px 6px 0;text-shadow:0 0 24px rgba(185,195,245,.5)}
+.C .fig img{border:1px solid rgba(185,195,245,.6);outline:1px solid rgba(185,195,245,.25);outline-offset:8px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.C .leg{color:#9aa3d6}.C .leg b{color:#F2A0B8}
+.C .vagues{height:150px;margin:40px -180px 10px;background:url('https://upload.wikimedia.org/wikipedia/commons/b/b0/Sea_Creatures_-_Pamela_Colman_Smith.jpg') center 58%/100% auto;mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);opacity:.9}
+.C .inter{text-align:center;margin:20px 0 22px}
+.C .inter span{display:block;font:400 30px 'Instrument Serif',serif;color:#F2A0B8}
+.C .inter h2{font:400 15px 'Instrument Serif',serif;letter-spacing:.34em;text-transform:uppercase;margin:4px 0 0;color:#E6E1F2}
+.C .cit{clear:both;margin:50px -80px;display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:center}
+.C .cit img{border-radius:50%;aspect-ratio:1;object-fit:cover;object-position:60% 20%;box-shadow:0 0 0 1px rgba(185,195,245,.5),0 0 60px rgba(185,195,245,.25)}
+.C .cit q{display:block;font:400 40px/1.15 'Instrument Serif',serif;color:#fff;quotes:none}
+.C .cit span{display:block;margin-top:14px;font:400 22px 'Princess Sofia',cursive;color:#F2A0B8}
+.C .fiche{margin:36px auto;width:440px;border-top:1px solid rgba(185,195,245,.5);border-bottom:1px solid rgba(185,195,245,.5);padding:18px 0}
+.C .fiche h3{margin:0 0 8px;text-align:center;font:400 28px 'Princess Sofia',cursive;color:#F2A0B8}
+.C .fiche p{display:flex;gap:8px;align-items:baseline;color:#E6E1F2}.C .fiche b{font:400 11px 'Instrument Serif',serif;letter-spacing:.24em;text-transform:uppercase;color:#9aa3d6}.C .fiche i{flex:1;border-bottom:1px dotted rgba(185,195,245,.4)}
+.C .question{color:#F2A0B8}
+</style></head>
+<body>
+<div id="racine"></div>
+<script>
+var V = (location.hash || "#A").slice(1);
+var W = "https://upload.wikimedia.org/wikipedia/commons/";
+var T = "https://64.media.tumblr.com/";
+var IM = {magicien:"https://64.media.tumblr.com/a4902b64496622dd031c78a131fce0ee/6610c415332b4d8e-ef/s1280x1920/9a6f0e9c626411925a07183cdcb9b31df189d3e9.jpg",portrait:"https://64.media.tumblr.com/2533fc9a45359d15288aed644831b59a/6610c415332b4d8e-9b/s500x750/7961bd51e547242dbd2ca6a5d1131393eec2d66e.jpg",pretresse:"https://64.media.tumblr.com/289c9c7417cb32b803827b886948f3ff/6610c415332b4d8e-d5/s1280x1920/c3741d48add45a00c424b24e4332879b8c2e497f.jpg",lune:"https://64.media.tumblr.com/a5889dac0a7cdc112c0205a1cafc3441/6610c415332b4d8e-cc/s1280x1920/16c9fb02c848cc7f61567afa6d4188372e07c252.jpg",epees:"https://64.media.tumblr.com/f78cf92e4827dd3df232a4c338e23361/6610c415332b4d8e-dd/s1280x1920/9782088d14115f6c342e9b8c3d86718445350c9e.jpg"}; IM.portrait2 = IM.portrait;
+function fig(src, n, leg, cl) { return '<div class="fig ' + (cl || '') + '"><img src="' + src + '"><div class="leg"><b>pl. ' + n + '</b>' + leg + '</div></div>'; }
+var corps =
+  '<p class="salut">Gather round, coven.</p>' +
+  '<p class="chapo">If you own a tarot deck, the pictures probably come from her.</p>' +
+  '<p><span class="lettrine">H</span>er name was Pamela Colman Smith. She was born in London in 1878 to American parents and grew up between London, Brooklyn and Kingston, Jamaica. Her friends called her Pixie.</p>' +
+  fig(IM.portrait, 'I', 'Pamela Colman Smith, around 1912', 'd') +
+  '<p>She studied art at the Pratt Institute in Brooklyn. In 1907 the photographer Alfred Stieglitz showed her watercolours at his gallery in New York. Until then he had only ever shown photographs there.</p>' +
+  '<div class="fiche"><h3>the file</h3>' + [["name", "Pamela Colman Smith"], ["also called", "Pixie"], ["born", "London, 1878"], ["drew", "78 tarot cards, 1909"], ["signature", "PCS"], ["died", "Bude, Cornwall, 1951"]].map(function (r) { return '<p><b>' + r[0] + '</b><i></i>' + r[1] + '</p>'; }).join('') + '</div>' +
+  (V === 'C' ? '<div class="vagues"></div>' : '') +
+  '<div class="inter"><span>I</span><h2>78 cards in six months</h2></div>' +
+  '<p>In 1909 the occultist Arthur Edward Waite asked her to draw a tarot deck. Waite wrote the meanings, the publisher Rider printed the cards, and Smith drew all 78 of them in about six months.</p>' +
+  (V === 'B' ? '<div class="cit"><div class="cn">0</div><q>a big job for very little cash</q><span>PIXIE, TO STIEGLITZ</span></div>' :
+   V === 'C' ? '<div class="cit"><img src="' + IM.portrait2 + '"><div><q>“a big job for very little cash”</q><span>Pixie, in a letter to Stieglitz, 1909</span></div></div>' :
+   '<div class="cit"><q>“a big job for very little cash”</q><span>Pixie, in a letter to Stieglitz, 1909</span></div>') +
+  '<p>Before her, most decks only had pictures on the 22 major cards. The other cards showed symbols, like six cups in a row. She drew a scene on every single card, with people doing something. That’s why you can read her cards without a book.</p>' +
+  '<div class="tri">' + fig(IM.magicien, 'II', 'the Magician') + fig(IM.pretresse, 'III', 'the High Priestess') + fig(IM.lune, 'IV', 'the Moon') + '</div>' +
+  '<p>Look at the bottom corner of some of them. There’s a tiny monogram, PCS. That’s her signature.</p>' +
+  (V === 'C' ? '<div class="vagues"></div>' : '') +
+  '<div class="inter"><span>II</span><h2>spinster of independent means</h2></div>' +
+  fig(IM.epees, 'V', 'Three of Swords', 'g') +
+  '<p>She never made money from the deck. She moved to Cornwall, ran into money problems and died in Bude in 1951. Her death certificate didn’t say artist. It said “spinster of independent means”. She couldn’t afford a headstone, and nobody knows exactly where she’s buried.</p>' +
+  '<p>For most of the last century the deck was called the Rider-Waite, after the publisher and the writer. More and more people now call it the Waite-Smith.</p>' +
+  '<p>I can’t look at these cards the same way since I learned this.</p>' +
+  '<p class="question">Do you call it Rider-Waite or Waite-Smith?</p>';
+
+var tete;
+if (V === 'A') tete = '<div class="tete"><span>the witching hour</span><span>III · the arcana</span><span>no. 3</span></div><div class="titre"><div class="gerbe"></div><h1>the woman who drew your tarot deck</h1><div class="soustitre">on Pixie, and the 78 cards</div></div><img class="bandeau" src="' + W + 'e/e3/Sheaf-31_Spanish_ladies.png">';
+if (V === 'B') tete = '<div class="num">III</div><div class="titre"><h1>the woman who drew your tarot deck</h1><div class="soustitre">on Pixie, and the 78 cards</div></div><div class="eventail"><img src="' + IM.magicien + '"><img src="' + IM.pretresse + '"><img src="' + IM.lune + '"><div class="bandeau-nom">THE ARTIST</div></div>';
+if (V === 'C') tete = '<div class="hero"><div class="titre"><div class="rub">III · THE ARCANA</div><h1>the woman who drew<br>your tarot deck</h1><div class="soustitre">on Pixie, and the 78 cards</div></div></div>';
+
+document.body.className = V;
+document.getElementById('racine').innerHTML = (V === 'B' ? '<div class="tapis"></div>' : '') + '<div class="page">' + (V === 'C' ? '<div class="etoiles"></div>' : '') + (V === 'B' ? '<div class="carte-int">' + tete + '<div class="corps">' + corps + '<div class="clear"></div></div></div>' : tete + '<div class="corps">' + corps + '<div class="clear"></div></div>') + '</div>';
+</script>
+</body></html>

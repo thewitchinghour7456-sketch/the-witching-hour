@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>body fonts</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Princess+Sofia&family=Homemade+Apple&family=Instrument+Serif&family=EB+Garamond:wght@400;500&family=Cormorant+Garamond:wght@500&family=Libre+Caslon+Text&family=Spectral:wght@300&family=Newsreader:opsz,wght@6..72,400&family=Crimson+Pro:wght@400&family=Lora&display=swap">
+<style>
+body{margin:0;background:#09080a;color:#efe9df;padding:40px 5vw}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:50px 5vw;max-width:1400px;margin:0 auto}
+.c{border-top:1px solid rgba(239,233,223,.15);padding-top:18px}
+.n{font:400 15px 'Homemade Apple',cursive;color:#c9a24a;margin:0 0 10px}
+h2{font:400 52px/1.08 'Princess Sofia',cursive;margin:0 0 16px}
+p{margin:0 0 1em}
+</style></head><body>
+<div class="g" id="g"></div>
+<script>
+const F=[["A","actuelle : Instrument Serif","'Instrument Serif'",21,400,1.6],["B","EB Garamond","'EB Garamond'",20,400,1.65],["C","Cormorant Garamond","'Cormorant Garamond'",22,500,1.55],["D","Libre Caslon Text","'Libre Caslon Text'",18,400,1.75],["E","Spectral","'Spectral'",19,300,1.7],["F","Newsreader","'Newsreader'",20,400,1.65],["G","Crimson Pro","'Crimson Pro'",21,400,1.6],["H","Lora","'Lora'",18,400,1.75]];
+const t=`<h2>Ophelia, 1827</h2><p>On 11 September 1827, an English theatre company played Hamlet at the Odéon in Paris. In English. Berlioz didn't speak English. He went anyway, and Ophelia was played by an Irish actress called Harriet Smithson.</p><p>That was it for him. He fell for Shakespeare and for her in the same evening, and he never really got over either.</p>`;
+document.getElementById('g').innerHTML=F.map(f=>`<div class="c" style="font:${f[4]} ${f[3]}px/${f[5]} ${f[2]},serif"><p class="n">${f[0]} · ${f[1]}</p>${t}</div>`).join('');
+</script>
+</body></html>

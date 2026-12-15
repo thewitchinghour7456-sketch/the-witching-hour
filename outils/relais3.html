@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset="utf-8"><title>relais</title><body style="background:#0b0708;color:#EDE3CF;font:16px serif">relais<script>
+(async()=>{const q=new URLSearchParams(location.search);const b=q.get('b'),a=+q.get('a'),z=+q.get('z'),dest=q.get('d');const parts=[];
+for(let i=a;i<=z;i++){const buf=new Uint8Array(await (await fetch(b+'s'+String(i).padStart(2,'0')+'.jpg')).arrayBuffer());let s='';for(let k=0;k<buf.length;k+=32768)s+=String.fromCharCode.apply(null,buf.subarray(k,k+32768));parts.push(btoa(s));}
+location.href=dest+'#tw'+a+'-'+z+'='+parts.join('|');})();
+</script>

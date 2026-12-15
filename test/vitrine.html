@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vitrine test</title>
+<style>body{margin:0;background:#0b0708;color:#eee;font:16px Georgia}#vitrine{position:relative;height:64vh;min-height:440px;overflow:hidden;background:#060405}#vitrine canvas{position:absolute;inset:0;display:block}#vitrine .tete{position:absolute;left:32px;bottom:34px;z-index:5}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head><body class="index tag">
+<div hidden><div id="bloc"><div id="num3d"></div><h1 id="titre3d"></h1><p id="desc3d"></p><a id="entrer"></a></div><span id="compte"></span><button id="prec"></button><button id="suiv"></button></div>
+<section id="vitrine"><header class="tete"><p class="num">IX · a room of the midnight coven</p><h1>the room</h1></header></section>
+<script>
+window.PIECES=[["I","the grimoire"],["II","the tales"],["III","the arcana"],["IV","the altar"],["V","the kitchen"],["VI","the library"],["VII","the magic lantern"],["VIII","the sky"]].map(function(r){return{num:r[0],piece:r[1],slug:r[1].replace(/ /g,"-"),desc:"",coul:0x553333}});
+window.ICI = +(new URLSearchParams(location.search).get("i") || 8);
+</script>
+<script type="module" src="../site/entree.js"></script>
+</body></html>

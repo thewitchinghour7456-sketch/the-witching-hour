@@ -1,0 +1,35 @@
+.billet.livre{background:radial-gradient(ellipse at 50% 40%,rgba(255,250,235,.55),rgba(255,250,235,0) 60%),radial-gradient(circle at 0 0,rgba(150,100,50,.22),transparent 22%),radial-gradient(circle at 100% 0,rgba(150,100,50,.18),transparent 20%),radial-gradient(circle at 0 100%,rgba(150,100,50,.2),transparent 24%),radial-gradient(circle at 100% 100%,rgba(150,100,50,.24),transparent 22%),radial-gradient(circle at 12% 63%,rgba(170,120,60,.08) 0,transparent 3%),radial-gradient(circle at 86% 31%,rgba(170,120,60,.07) 0,transparent 2.5%),var(--grain),#EBDFC4 !important}
+.tete-courante{display:flex;justify-content:space-between;align-items:center;margin:-18px 0 22px;padding-bottom:8px;border-bottom:1px solid #B8262E;box-shadow:0 3px 0 -2px #C8963E;font:400 11px 'Instrument Serif',serif;letter-spacing:.32em;text-transform:uppercase;color:#6b4a40}
+.tete-courante .tc-mil{color:#B8262E}
+.livre .sous-titre{margin:12px 0 0;font:400 15px 'Instrument Serif',serif;letter-spacing:.3em;text-transform:uppercase;color:#B8262E;text-align:center}
+.filet-losange{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 0;width:340px}
+.filet-losange i{flex:1;height:5px;border-top:1px solid #2a1c1e;border-bottom:1px solid #C8963E}
+.filet-losange b{width:9px;height:9px;background:#B8262E;transform:rotate(45deg);outline:1px solid #C8963E;outline-offset:2px}
+.tampon{position:absolute;right:-6px;top:-150px;width:118px;color:#B8262E;opacity:.82;transform:rotate(-11deg);mix-blend-mode:multiply;filter:url(#encre)}
+.planche{display:flex;gap:10px;justify-content:center;align-items:baseline;margin:12px auto 0;max-width:92%;font:400 13px/1.35 'Instrument Serif',serif;color:#3a2a26;text-align:center}
+.planche b{flex:none;font-weight:400;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#B8262E}
+.livre .une .planche{margin-top:16px}
+.livre .corps .npf_row.large{display:flex;gap:14px;align-items:flex-start}
+.livre .corps .npf_row.large > *{flex:1}
+.livre .corps .npf_row.large .planche b{display:block}
+.livre .corps .npf_row.large .planche{flex-direction:column;align-items:center;gap:2px;font-size:12px}
+.livre .corps.justifie > p:not(.chapo):not(.npf_quirky){text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.livre .corps p.avec-lettrine::first-line{font-variant:small-caps;letter-spacing:.06em}
+.livre .corps .lettrine{background:url("https://upload.wikimedia.org/wikipedia/commons/9/91/Ivan_Bilibin_026.jpg") 52% 55%/330% auto,#B8262E !important;color:#EBDFC4 !important;text-shadow:0 0 1px #2a1c1e,2px 2px 0 #B8262E,-2px -2px 0 #B8262E,2px -2px 0 #B8262E,-2px 2px 0 #B8262E,0 0 10px #B8262E;border:3px double #C8963E !important}
+.fiche-livre{clear:both;margin:30px auto 26px;width:440px;padding:22px 30px 20px;background:#F3EAD3;border-style:solid;border-width:14px 14px 33px 14px;border-image:url("__F3__") 140 97 250 98 / 14px 14px 33px 14px round;box-shadow:0 8px 20px rgba(42,28,30,.18)}
+.fl-titre{font:400 30px 'UnifrakturMaguntia',serif;color:#B8262E;text-align:center;margin-bottom:10px;border-bottom:1px solid #C8963E;padding-bottom:6px}
+.fl-ligne{display:flex;align-items:baseline;gap:8px;margin:7px 0;font:400 15px 'Instrument Serif',serif;color:#2a1c1e}
+.fl-ligne span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#6b4a40}
+.fl-ligne i{flex:1;border-bottom:1px dotted #B8262E;transform:translateY(-4px)}
+.bande-lotus{clear:both;height:52px;margin:34px -6px 0;background:url("__F3__") 0 0/100% auto no-repeat}
+.inter{clear:both;display:flex;align-items:center;gap:14px;margin:22px 0 18px;color:#2a1c1e}
+.inter .n{flex:none;display:grid;place-items:center;width:40px;height:40px;background:#B8262E;color:#EBDFC4;font:400 22px 'UnifrakturMaguntia',serif;outline:1px solid #C8963E;outline-offset:3px}
+.inter .tx{font:400 17px 'Instrument Serif',serif;letter-spacing:.26em;text-transform:uppercase}
+.inter::after{content:'';flex:1;height:5px;border-top:1px solid #2a1c1e;border-bottom:1px solid #C8963E}
+.livre .corps p.vide{display:none}
+.livre .corps p.a-note{position:relative}
+.manchette{position:absolute;top:.2em;width:96px;font:400 12px/1.3 'Instrument Serif',serif;color:#6b4a40;text-align:right}
+.manchette b{display:block;font:400 21px 'UnifrakturMaguntia',serif;color:#B8262E;margin-bottom:2px}
+.manchette.g{left:-122px;padding-right:12px;border-right:1px solid #B8262E}
+.manchette.d{right:-122px;left:auto;text-align:left;padding-left:12px;border-left:1px solid #B8262E}
+.livre .corps p.chapo::before,.livre .corps p.chapo::after{content:'❦';font-size:18px;top:.25em}
