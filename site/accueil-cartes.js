@@ -54,6 +54,6 @@ J.appendChild(wrap);
 var acc=cols.map(function(){return 0});cards.forEach(function(c){var col=cols.indexOf(c.parentNode);c.dataset.r=1});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var c=e.target,col=cols.indexOf(c.parentNode),idx=[].indexOf.call(c.parentNode.children,c);c.style.transitionDelay=(col*.12)+"s";c.classList.add("in");setTimeout(function(){c.style.transitionDelay=""},1600);io.unobserve(c)}})},{threshold:.12});
 cards.forEach(function(c){io.observe(c)});setTimeout(function(){cards.forEach(function(c){if(c.getBoundingClientRect().top<innerHeight)c.classList.add("in")})},2500);
-var sp=[0,-70,40],tick=false;function par(){tick=false;if(innerWidth<=820)return;var r=wrap.getBoundingClientRect(),p=(innerHeight-r.top)/(innerHeight+r.height);p=Math.max(0,Math.min(1,p))-.5;cols.forEach(function(c,i){c.style.transform="translate3d(0,"+(p*sp[i]*2).toFixed(1)+"px,0)"})}
+var sp=[0,-70,40],tick=false;function par(){tick=false;cards.forEach(function(c){if(!c.classList.contains("in")&&c.getBoundingClientRect().top<innerHeight*.94)c.classList.add("in")});if(innerWidth<=820)return;var r=wrap.getBoundingClientRect(),p=(innerHeight-r.top)/(innerHeight+r.height);p=Math.max(0,Math.min(1,p))-.5;cols.forEach(function(c,i){c.style.transform="translate3d(0,"+(p*sp[i]*2).toFixed(1)+"px,0)"})}
 addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});par();
 })();
