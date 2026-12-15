@@ -16,7 +16,7 @@ var D={
 "836064534494117888":{i:"https://i.pinimg.com/736x/0d/6c/94/0d6c94c771a66089f9fe969398fc9234.jpg",by:"jan246632",w:735,h:723,s:"A paper theatre, and a troubadour who pays in sand."}
 };
 var J=document.getElementById("journal");if(!J||J.dataset.v7)return;J.dataset.v7=1;
-if(!document.getElementById("v7font")){var l=document.createElement("link");l.id="v7font";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&display=swap";document.head.appendChild(l)}
+
 var css=document.createElement("style");css.textContent=
 "#journal.v7{display:block!important;max-width:1280px;margin:0 auto;padding:40px 32px 120px}"+
 "#journal.v7 .v7cols{display:flex;gap:30px;align-items:flex-start}"+
@@ -29,13 +29,13 @@ var css=document.createElement("style");css.textContent=
 ".v7c .mt{position:absolute;left:22px;right:22px;top:20px;z-index:2;display:flex;justify-content:space-between;font:600 10px 'Instrument Sans',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,243,246,.86)}"+
 ".v7c .mt b{font-weight:600;color:#F2A0B8}"+
 ".v7c .ov{position:absolute;left:22px;right:22px;bottom:22px;z-index:2}"+
-".v7c h3{margin:0;font:400 clamp(44px,4.2vw,64px)/.95 'Monsieur La Doulaise',cursive;color:#fff3f6;text-shadow:0 0 16px rgba(242,160,184,.75),0 0 40px rgba(242,160,184,.35);transition:text-shadow .8s,transform 1s cubic-bezier(.2,.7,.2,1)}"+
+".v7c h3{margin:0;font:400 clamp(36px,3.1vw,48px)/.98 'Princess Sofia',cursive;color:#F2A0B8;text-shadow:0 2px 18px rgba(0,0,0,.6);transition:text-shadow .8s,transform 1s cubic-bezier(.2,.7,.2,1)}"+
 ".v7c .sb{margin:0;max-height:0;opacity:0;overflow:hidden;font:500 14.5px/1.4 'Instrument Sans',Helvetica,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9);transition:max-height .8s cubic-bezier(.2,.7,.2,1),opacity .6s,margin .8s}"+
 ".v7c .cr{position:absolute;right:12px;bottom:8px;z-index:2;font:500 9px 'Instrument Sans',sans-serif;letter-spacing:.12em;color:rgba(255,255,255,.38)}"+
 ".v7c:hover img{transform:scale(1.12);filter:brightness(.72)}"+
-".v7c:hover h3{text-shadow:0 0 20px rgba(242,160,184,1),0 0 60px rgba(242,160,184,.6);transform:translateY(-4px)}"+
+".v7c:hover h3{text-shadow:0 0 18px rgba(242,160,184,.55),0 2px 18px rgba(0,0,0,.6);transform:translateY(-4px)}"+
 ".v7c:hover .sb{max-height:80px;opacity:1;margin-top:12px}"+
-"@media(max-width:820px){#journal.v7{padding:24px 16px 80px}#journal.v7 .v7cols{display:block}#journal.v7 .v7col{gap:22px;transform:none!important}#journal.v7 .v7col+.v7col{margin-top:22px}.v7c h3{font-size:48px}.v7c .sb{max-height:80px;opacity:1;margin-top:10px}}";
+"@media(max-width:820px){#journal.v7{padding:24px 16px 80px}#journal.v7 .v7cols{display:block}#journal.v7 .v7col{gap:22px;transform:none!important}#journal.v7 .v7col+.v7col{margin-top:22px}.v7c h3{font-size:40px}.v7c .sb{max-height:80px;opacity:1;margin-top:10px}}";
 document.head.appendChild(css);
 var bill=[].slice.call(J.querySelectorAll("article.billet"));var ids=Object.keys(D).filter(function(k){return k!=="835828502407364608"}).sort();
 var cards=bill.map(function(b){var a=b.querySelector("a.carte");if(!a)return null;var m=a.href.match(/post\/(\d+)/);if(!m||!D[m[1]])return null;var d=D[m[1]],t=a.getAttribute("aria-label")||"";var f=b.querySelector(".folio"),room=f?f.textContent.split("·").pop().trim():"the hall";
