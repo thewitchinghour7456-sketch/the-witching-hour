@@ -54,14 +54,13 @@ var LI=new Image();LI.crossOrigin="anonymous";LI.onload=function(){
  var sw=LI.naturalWidth,sh=LI.naturalHeight,k=document.createElement("canvas");k.width=sw;k.height=sh;var x=k.getContext("2d");x.drawImage(LI,0,0);var id;try{id=x.getImageData(0,0,sw,sh)}catch(e){return}var p=id.data,top=sh,bot=0;
  for(var i=0;i<p.length;i+=4){var l=(p[i]*.3+p[i+1]*.59+p[i+2]*.11)/255,al=Math.max(0,Math.min(1,(l-.2)/.2));p[i]=255;p[i+1]=Math.round(214+l*34);p[i+2]=Math.round(226+l*24);p[i+3]=Math.round(al*215);if(al>.5){var yy=(i/4/sw)|0;if(yy<top)top=yy;if(yy>bot)bot=yy}}
  x.putImageData(id,0,0);var band=Math.max(20,bot-top);
- function ring(c){var cv=c.querySelector(".lc"),W=c.clientWidth,H=c.clientHeight;if(!W)return;var dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;var g=cv.getContext("2d");g.scale(dpr,dpr);
-  var ov=c.querySelector(".ov"),cx=W/2,cy=H*.09+H*.68/2,rx=W*.76/2,ry=H*.68/2,T=Math.max(30,W*.12),N=120,off=0,per=0,pts=[];
-  for(var j=0;j<=N;j++){var a=j/N*Math.PI*2;pts.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)])}for(j=0;j<N;j++)per+=Math.hypot(pts[j+1][0]-pts[j][0],pts[j+1][1]-pts[j][1]);
-  var scale=T/band;for(j=0;j<N;j++){var a0=j/N*Math.PI*2,p0=pts[j],p1=pts[j+1],ds=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]),th=Math.atan2(p1[1]-p0[1],p1[0]-p0[0]);
-   var nx=Math.cos(a0)*ry,ny=Math.sin(a0)*rx,ln=Math.hypot(nx,ny);nx/=ln;ny/=ln;var ly=[-Math.sin(th),Math.cos(th)],flip=(ly[0]*nx+ly[1]*ny)<0;
-   var srcW=ds/scale*1.08,sx=off%(sw-srcW);off+=ds/scale;g.save();g.translate((p0[0]+p1[0])/2-nx*2,(p0[1]+p1[1])/2-ny*2);g.rotate(th);if(flip)g.scale(1,-1);
-   g.drawImage(k,sx,top,srcW,band,-ds*.54,0,ds*1.08,T);g.restore()}
- }
+ var cache={};
+ function ring(c){var cv=c.querySelector(".lc"),W=c.clientWidth,H=c.clientHeight;if(!W)return;var dpr=Math.min(2,devicePixelRatio||1),PW=Math.round(W*dpr),PH=Math.round(H*dpr),key=PW+"x"+PH;cv.width=PW;cv.height=PH;var g=cv.getContext("2d");
+  if(!cache[key]){var cx=PW/2,cy=PH*.09+PH*.68/2,rx=PW*.76/2,ry=PH*.68/2,T=Math.max(30,PW*.13),rm=(rx+ry)/2,inner=.985,outer=1+T/rm,per=Math.PI*(3*(rx+ry)-Math.sqrt((3*rx+ry)*(rx+3*ry))),sc=T/band,reps=Math.max(1,Math.round(per/(sw*sc))),dst=g.createImageData(PW,PH),dd=dst.data,src=x.getImageData(0,0,sw,sh).data;
+   var y0=Math.max(0,Math.floor(cy-ry*outer-2)),y1=Math.min(PH,Math.ceil(cy+ry*outer+2));
+   for(var py=y0;py<y1;py++){var ny=(py-cy)/ry;for(var px=0;px<PW;px++){var nx=(px-cx)/rx,r=Math.sqrt(nx*nx+ny*ny);if(r<inner||r>outer)continue;var v=(r-inner)/(outer-inner),aa=Math.atan2(ny,nx),u=((aa/(2*Math.PI)+1)%1)*reps*sw;var sx2=(u|0)%sw,sy2=(top+v*band)|0;var si=(sy2*sw+sx2)*4,di=(py*PW+px)*4;dd[di]=src[si];dd[di+1]=src[si+1];dd[di+2]=src[si+2];dd[di+3]=src[si+3]}}
+   cache[key]=dst}
+  g.putImageData(cache[key],0,0)}
  cards.forEach(ring);var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){cards.forEach(ring)},200)});};
 LI.src=LACE;
 /* titres pailletés : l'écriture rose du site, remplie de paillettes */
