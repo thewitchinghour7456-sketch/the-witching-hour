@@ -14,7 +14,7 @@ async function demarre(mode) {
 
 const PIECES = window.PIECES, N = PIECES.length;
 const zone = document.getElementById(mode);
-if (mode === "entree") { const st = document.createElement("style"); const B = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@v1/images/entree/";
+if (mode === "entree") { const st = document.createElement("style"); const B = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809e/images/entree/";
   st.textContent = "#entree canvas{opacity:0;transition:opacity 1.2s}#entree.pret canvas{opacity:1}@media (max-width:760px){#entree{background:#060405 url(" + B + "dehors-mobile.webp) center bottom/cover no-repeat}}"; document.head.appendChild(st); }
 const AIDES = { tarot: "Click a card to draw it", apothicaire: "Click a jar to take it down", autel: "Click an object on the altar", vitrine: "" };
 const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -158,7 +158,7 @@ const fab = [
 const annexe = { toile: null, boite: null };
 async function chargeAnnexes() {
   if (!annexe.boite) annexe.boite = (await gltf.loadAsync(BOITE)).scene;
-  if (!annexe.toile) { annexe.toile = await texL.loadAsync("https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@v1/images/fuseli/nightmare1790.jpg"); annexe.toile.colorSpace = THREE.SRGBColorSpace; annexe.toile.flipY = false; }
+  if (!annexe.toile) { annexe.toile = await texL.loadAsync("https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809e/images/fuseli/nightmare1790.jpg"); annexe.toile.colorSpace = THREE.SRGBColorSpace; annexe.toile.flipY = false; }
 }
 
 /* scènes */
@@ -325,7 +325,7 @@ SCENES.vitrine = {
 };
 
 /* ---------- outside: the pyre, the forest and the castle ---------- */
-const DEPOT = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@v1/models/";
+const DEPOT = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809e/models/";
 const feuT = { value: 0 };
 let hauteur = () => 0;
 function haloTex() { const [c, g] = toile(128, 128); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,.55)"); gr.addColorStop(.4, "rgba(255,255,255,.12)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); }
@@ -456,7 +456,7 @@ SCENES.dehors = {
   ambiance: { fond: null, brume: new THREE.FogExp2(0x0b0e17, .0042), expo: 1.0, env: "nuit", fov: 38, loin: 900, pres: .1, sansBougie: true, bloom: true, parallaxe: .8, arrivee: V(0, 0, 0) },
   async prepare() {
     if (!envs.nuit) envs.nuit = pm.fromEquirectangular(await new RGBELoader(manager).loadAsync(PH + "HDRIs/hdr/1k/moonless_golf_1k.hdr")).texture;
-    this.chateau = (await gltf.loadAsync("https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@v1/models/castle-l/castle.gltf")).scene;
+    this.chateau = (await gltf.loadAsync("https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809e/models/castle-l/castle.gltf")).scene;
   },
   init() {
     const g = this.g;
@@ -564,7 +564,7 @@ SCENES.salle = {
 
 
 /* ---------- the music box ---------- */
-const BOITE = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@v1/models/music_box/music_box.gltf";
+const BOITE = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809e/models/music_box/music_box.gltf";
 const CHANSONS = [
   ["on screen", [
     ["I Put a Spell on You", "Hocus Pocus · Bette Midler", "DCTbr3vjb6I"], ["Come Little Children", "Hocus Pocus · Sarah's song", "gEYgyWC_BpM"], ["One Way or Another (Until the End)", "Hocus Pocus 2", "VzzcraqQIgc"],
@@ -717,7 +717,7 @@ SCENES.boite = {
 
 
 /* ---------- the witches' ball ---------- */
-const BAL = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@v1/models/ballroom/ballroom.gltf";
+const BAL = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@30f809e/models/ballroom/ballroom.gltf";
 const INVITEES = [
   ["Circe", "circe"], ["Medea", "medea"], ["Hecate", "hecate"], ["Morgan le Fay", "morgan le fay"], ["Baba Yaga", "baba yaga"], ["La Befana", "la befana"],
   ["Yamauba", "yamauba"], ["Tituba", "tituba"], ["Marie Laveau", "marie laveau"], ["Pamela Colman Smith", "pamela colman smith"],
