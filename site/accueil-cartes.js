@@ -27,8 +27,8 @@ var css=document.createElement("style");css.textContent=
 ".v9c .ov img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 2s cubic-bezier(.16,.8,.2,1),filter 1s;filter:saturate(.92) contrast(1.04)}"+
 ".v9c .lc{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}"+
 ".v9c .mt{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;font:600 10px 'Instrument Sans',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,243,246,.7)}.v9c .mt b{font-weight:600;color:#F2A0B8}"+
-".v9c .tt{position:absolute;left:-4%;right:-4%;top:66%;display:flex;justify-content:center;pointer-events:none}"+
-".v9c .tt canvas{width:100%;height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.75))}"+
+".v9c .tt{position:absolute;left:-2%;right:-2%;top:66%;display:flex;justify-content:center;pointer-events:none}"+
+""+
 ".v9c .tt h3{margin:0;font:400 44px/1 'Princess Sofia',cursive;color:#F7A9C4;text-align:center}"+
 ".v9c .sb{position:absolute;left:8%;right:8%;bottom:0;margin:0;text-align:center;font:500 13px/1.45 'Instrument Sans',sans-serif;color:rgba(255,255,255,.82);opacity:.0;transition:opacity .7s}"+
 ".v9c .cr{position:absolute;right:0;bottom:-22px;font:500 9px 'Instrument Sans',sans-serif;letter-spacing:.12em;color:rgba(255,255,255,.32)}"+
@@ -52,10 +52,10 @@ addEventListener("scroll",reveal,{passive:true});reveal();setTimeout(reveal,600)
 /* dentelle : vraie dentelle de Valenciennes (LACMA), le fond sombre devient transparent, posée le long de l'ovale */
 var LI=new Image();LI.crossOrigin="anonymous";LI.onload=function(){
  var sw=LI.naturalWidth,sh=LI.naturalHeight,k=document.createElement("canvas");k.width=sw;k.height=sh;var x=k.getContext("2d");x.drawImage(LI,0,0);var id;try{id=x.getImageData(0,0,sw,sh)}catch(e){return}var p=id.data,top=sh,bot=0;
- for(var i=0;i<p.length;i+=4){var l=(p[i]*.3+p[i+1]*.59+p[i+2]*.11)/255,al=Math.max(0,Math.min(1,(l-.2)/.2));p[i]=255;p[i+1]=Math.round(232+l*20);p[i+2]=Math.round(238+l*14);p[i+3]=Math.round(al*235);if(al>.5){var yy=(i/4/sw)|0;if(yy<top)top=yy;if(yy>bot)bot=yy}}
+ for(var i=0;i<p.length;i+=4){var l=(p[i]*.3+p[i+1]*.59+p[i+2]*.11)/255,al=Math.max(0,Math.min(1,(l-.2)/.2));p[i]=255;p[i+1]=Math.round(214+l*34);p[i+2]=Math.round(226+l*24);p[i+3]=Math.round(al*215);if(al>.5){var yy=(i/4/sw)|0;if(yy<top)top=yy;if(yy>bot)bot=yy}}
  x.putImageData(id,0,0);var band=Math.max(20,bot-top);
  function ring(c){var cv=c.querySelector(".lc"),W=c.clientWidth,H=c.clientHeight;if(!W)return;var dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;var g=cv.getContext("2d");g.scale(dpr,dpr);
-  var ov=c.querySelector(".ov"),cx=W/2,cy=H*.09+H*.68/2,rx=W*.76/2,ry=H*.68/2,T=Math.max(22,W*.085),N=120,off=0,per=0,pts=[];
+  var ov=c.querySelector(".ov"),cx=W/2,cy=H*.09+H*.68/2,rx=W*.76/2,ry=H*.68/2,T=Math.max(30,W*.12),N=120,off=0,per=0,pts=[];
   for(var j=0;j<=N;j++){var a=j/N*Math.PI*2;pts.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)])}for(j=0;j<N;j++)per+=Math.hypot(pts[j+1][0]-pts[j][0],pts[j+1][1]-pts[j][1]);
   var scale=T/band;for(j=0;j<N;j++){var a0=j/N*Math.PI*2,p0=pts[j],p1=pts[j+1],ds=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]),th=Math.atan2(p1[1]-p0[1],p1[0]-p0[0]);
    var nx=Math.cos(a0)*ry,ny=Math.sin(a0)*rx,ln=Math.hypot(nx,ny);nx/=ln;ny/=ln;var ly=[-Math.sin(th),Math.cos(th)],flip=(ly[0]*nx+ly[1]*ny)<0;
@@ -64,15 +64,16 @@ var LI=new Image();LI.crossOrigin="anonymous";LI.onload=function(){
  }
  cards.forEach(ring);var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){cards.forEach(ring)},200)});};
 LI.src=LACE;
-/* titres en strass : l'écriture rose du site, perlée de strass */
-function strass(c){var h=c.querySelector(".tt h3");if(!h)return;var txt=c._t,F="140px 'Princess Sofia'";
- var m=document.createElement("canvas").getContext("2d");m.font=F;var words=txt.split(" "),lines=[],cur="";words.forEach(function(w){var tst=cur?cur+" "+w:w;if(m.measureText(tst).width>1050&&cur){lines.push(cur);cur=w}else cur=tst});lines.push(cur);
- var W=1200,LH=150,H=LH*lines.length+60,mc=document.createElement("canvas");mc.width=W;mc.height=H;var mx=mc.getContext("2d");mx.font=F;mx.fillStyle="#fff";mx.textAlign="center";mx.textBaseline="middle";lines.forEach(function(L,i){mx.fillText(L,W/2,40+LH*(i+.5))});
- var d=mx.getImageData(0,0,W,H).data,out=document.createElement("canvas");out.width=W;out.height=H;var o=out.getContext("2d"),st=9,r=4.6;
- for(var y=0;y<H;y+=st*.87)for(var x=((y/(st*.87))|0)%2?st/2:0;x<W;x+=st){var ix=(x|0),iy=(y|0);if(d[(iy*W+ix)*4+3]<120)continue;var big=Math.random()<.06,rr=big?r*1.25:r*(0.9+Math.random()*.2);
-  var gr=o.createRadialGradient(x-rr*.35,y-rr*.35,rr*.1,x,y,rr);if(big){gr.addColorStop(0,"#fff");gr.addColorStop(.45,"#ffe6ef");gr.addColorStop(1,"#d9799c")}else{gr.addColorStop(0,"#fff7fa");gr.addColorStop(.35,"#f7a9c4");gr.addColorStop(.85,"#b44f78");gr.addColorStop(1,"#5c1f37")}
-  o.fillStyle=gr;o.beginPath();o.arc(x,y,rr,0,7);o.fill();o.fillStyle="rgba(255,255,255,.85)";o.beginPath();o.arc(x-rr*.4,y-rr*.4,rr*.22,0,7);o.fill()}
- var url=out.toDataURL();var wrap=c.querySelector(".tt");wrap.innerHTML="";var img=new Image();img.src=url;img.alt="";img.style.width="100%";wrap.appendChild(img);var shn=document.createElement("div");shn.className="sh";shn.style.setProperty("--m","url("+url+")");wrap.style.position="absolute";wrap.appendChild(shn);
- c.querySelector(".tt").style.top=(66-(lines.length-1)*4)+"%";}
-(document.fonts&&document.fonts.load?document.fonts.load("140px 'Princess Sofia'"):Promise.resolve()).then(function(){cards.forEach(strass)});
+/* titres pailletés : l'écriture rose du site, remplie de paillettes */
+function strass(c){var h=c.querySelector(".tt h3");if(!h)return;var txt=c._t,FS=124,F=FS+"px 'Princess Sofia'";
+ var m=document.createElement("canvas").getContext("2d");m.font=F;var words=txt.split(" "),lines=[],cur="";words.forEach(function(w){var tst=cur?cur+" "+w:w;if(m.measureText(tst).width>820&&cur){lines.push(cur);cur=w}else cur=tst});lines.push(cur);
+ var W=900,LH=FS*1.02,H=Math.ceil(LH*lines.length+50),mc=document.createElement("canvas");mc.width=W;mc.height=H;var mx=mc.getContext("2d");mx.font=F;mx.textAlign="center";mx.textBaseline="middle";mx.fillStyle="#fff";mx.strokeStyle="#fff";mx.lineWidth=3.5;mx.lineJoin="round";
+ lines.forEach(function(L,i){mx.strokeText(L,W/2,25+LH*(i+.5));mx.fillText(L,W/2,25+LH*(i+.5))});
+ var d=mx.getImageData(0,0,W,H).data,out=document.createElement("canvas");out.width=W;out.height=H;var o=out.getContext("2d");
+ var gr=o.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#ffc3d6");gr.addColorStop(.5,"#f39abb");gr.addColorStop(1,"#d26d96");o.drawImage(mc,0,0);o.globalCompositeOperation="source-in";o.fillStyle=gr;o.fillRect(0,0,W,H);o.globalCompositeOperation="source-over";
+ var P=["255,255,255","255,222,234","247,169,196","210,92,140","255,240,246"];
+ for(var y=0;y<H;y+=2)for(var x=0;x<W;x+=2){if(d[(y*W+x)*4+3]<128)continue;var q=Math.random();if(q<.38){o.fillStyle="rgba("+P[(Math.random()*P.length)|0]+","+(.55+Math.random()*.45).toFixed(2)+")";var z=.8+Math.random()*1.6;o.fillRect(x,y,z,z)}else if(q<.392){var rr=2.4+Math.random()*1.8,g2=o.createRadialGradient(x,y,0,x,y,rr*2.6);g2.addColorStop(0,"rgba(255,255,255,1)");g2.addColorStop(.35,"rgba(255,228,238,.85)");g2.addColorStop(1,"rgba(255,200,220,0)");o.fillStyle=g2;o.beginPath();o.arc(x,y,rr*2.6,0,7);o.fill()}}
+ var url=out.toDataURL();var wrap=c.querySelector(".tt");wrap.innerHTML="";var img=new Image();img.src=url;img.alt="";img.style.width="100%";img.style.filter="drop-shadow(0 0 6px rgba(247,169,196,.55)) drop-shadow(0 4px 12px rgba(0,0,0,.8))";wrap.appendChild(img);var shn=document.createElement("div");shn.className="sh";shn.style.setProperty("--m","url("+url+")");wrap.appendChild(shn);
+ wrap.style.top=(68-(lines.length-1)*5)+"%";}
+(document.fonts&&document.fonts.load?document.fonts.load("124px 'Princess Sofia'"):Promise.resolve()).then(function(){cards.forEach(strass)});
 })();
