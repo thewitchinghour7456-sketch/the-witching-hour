@@ -49,7 +49,7 @@ var head=[].slice.call(J.children).filter(function(x){return !x.matches("article
 J.classList.add("v7");J.innerHTML="";head.forEach(function(h){J.appendChild(h)});
 var wrap=document.createElement("div");wrap.className="v7cols";var N=3,cols=[];for(var i=0;i<N;i++){var cl=document.createElement("div");cl.className="v7col";wrap.appendChild(cl);cols.push(cl)}
 var hts=[0,90,30];cols.forEach(function(c,i){c.style.paddingTop=hts[i]+"px"});
-cards.forEach(function(c){var k=0;for(var i=1;i<N;i++)if(cols[i].offsetHeight+hts[i]<cols[k].offsetHeight+hts[k])k=i;cols[k].appendChild(c);c._w=cols[k]});
+var hh=hts.slice();cards.forEach(function(c){var k=0;for(var i=1;i<N;i++)if(hh[i]<hh[k])k=i;cols[k].appendChild(c);hh[k]+=400/parseFloat(c.style.aspectRatio)+30});
 J.appendChild(wrap);
 var acc=cols.map(function(){return 0});cards.forEach(function(c){var col=cols.indexOf(c.parentNode);c.dataset.r=1});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var c=e.target,col=cols.indexOf(c.parentNode),idx=[].indexOf.call(c.parentNode.children,c);c.style.transitionDelay=(col*.12)+"s";c.classList.add("in");setTimeout(function(){c.style.transitionDelay=""},1600);io.unobserve(c)}})},{threshold:.12});
