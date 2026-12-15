@@ -45,7 +45,12 @@ const ENV = 0.35;
 /* chargement : les objets viennent directement de Poly Haven */
 const manager = new THREE.LoadingManager();
 const correspondances = {};
-manager.setURLModifier((u) => correspondances[u] || u);
+const neutre = (r, g, b) => { const c = document.createElement("canvas"); c.width = c.height = 1; const x = c.getContext("2d"); x.fillStyle = "rgb(" + r + "," + g + "," + b + ")"; x.fillRect(0, 0, 1, 1); return c.toDataURL(); };
+const PLAT = { nor: neutre(128, 128, 255), arm: neutre(255, 217, 0) };
+/* outdoor props are seen at night from far away: their heavy detail maps are swapped for flat ones */
+const ALLEGES = /\/(dead_quiver_trunk|dead_tree_trunk_02|tree_stump_01|rock_moss_set_01|dead_tree_trunk|dry_branches_medium_01)_(arm|nor_gl)_1k\.jpg$/;
+const GARDE_NORMALE = /\/(dead_tree_trunk|dry_branches_medium_01)_nor_gl_1k\.jpg$/;
+manager.setURLModifier((u) => { const v = correspondances[u] || u; const m = ALLEGES.exec(v); if (m && !GARDE_NORMALE.test(v)) return m[2] === "arm" ? PLAT.arm : PLAT.nor; return v; });
 manager.onProgress = (u, a, b) => { const e = document.getElementById("pct"); if (e) e.textContent = Math.round(a / b * 100) + " %"; };
 const gltf = new GLTFLoader(manager), texL = new THREE.TextureLoader(manager);
 gltf.setMeshoptDecoder(MeshoptDecoder);
@@ -452,11 +457,12 @@ function foret(n, hMin, hMax, zMin, zMax) {
 }
 SCENES.dehors = {
   g: new THREE.Group(), attente: "lighting the pyre…",
-  besoins: ["dead_tree_trunk", "dead_quiver_trunk", "root_cluster_02", "bark_debris_01", "rock_moss_set_01", "dead_tree_trunk_02", "tree_stump_01", "dry_branches_medium_01"],
+  besoins: ["dead_tree_trunk", "dead_quiver_trunk", "dry_branches_medium_01"],
   ambiance: { fond: null, brume: new THREE.FogExp2(0x0b0e17, .0042), expo: 1.0, env: "nuit", fov: 38, loin: 900, pres: .1, sansBougie: true, bloom: true, parallaxe: .8, arrivee: V(0, 0, 0) },
   async prepare() {
-    if (!envs.nuit) envs.nuit = pm.fromEquirectangular(await new RGBELoader(manager).loadAsync(PH + "HDRIs/hdr/1k/moonless_golf_1k.hdr")).texture;
-    this.chateau = (await gltf.loadAsync("https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@27e3b9589acccf042ed3821b7fdecc625b1dc0dc/models/castle-l/castle.gltf")).scene;
+    const [hdr, chateau] = await Promise.all([envs.nuit ? null : new RGBELoader(manager).loadAsync(PH + "HDRIs/hdr/1k/moonless_golf_1k.hdr"), gltf.loadAsync("https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@27e3b9589acccf042ed3821b7fdecc625b1dc0dc/models/castle-l/castle.gltf")]);
+    if (hdr) envs.nuit = pm.fromEquirectangular(hdr).texture;
+    this.chateau = chateau.scene;
   },
   init() {
     const g = this.g;
@@ -485,16 +491,16 @@ SCENES.dehors = {
       log.quaternion.setFromUnitVectors(V(1, 0, 0), dir); log.rotateX(Math.random() * 6); log.position.copy(bas).addScaledVector(dir, Lg / 2); b.add(log);
     }
     for (let k = 0; k < 7; k++) { const br = centre(copie("dry_branches_medium_01")); br.scale.setScalar(1.6 + Math.random()); br.rotation.set(Math.random() * .6, k * .9, Math.random() * .6); const a = k * .9, r = 1.2 + Math.random() * .8; br.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); auSol(br, Math.random() * .4); b.add(br); }
-    const rac = centre(copie("root_cluster_02")); rac.scale.setScalar(.7); auSol(rac); b.add(rac);
-    const ec = centre(copie("bark_debris_01")); ec.scale.setScalar(1.4); ec.position.set(1.2, 0, 1); auSol(ec); b.add(ec);
     const fl = grandesFlammes(); fl.scale.set(1.6, 1.7, 1.6); b.add(fl); this.flammes = fl;
     this.etinc = etincelles(); this.etinc.position.y = .3; b.add(this.etinc);
     this.fumee = fumees(); b.add(this.fumee);
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: 0xff7a30, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .18, fog: false })); halo.scale.set(26, 26, 1); halo.position.y = 5; b.add(halo);
     const feu = new THREE.PointLight(0xff7a2a, 160, 38, 2); feu.castShadow = true; feu.shadow.mapSize.set(2048, 2048); feu.shadow.bias = -.002; feu.shadow.radius = 3; feu.position.set(3.2, 3.2, -10); g.add(feu); this.feu = feu;
-    const roc = centre(copie("rock_moss_set_01", "rock_moss_set_01_rock01")); roc.scale.setScalar(1.2); roc.position.set(-4.2, 0, -3.5); auSol(roc); g.add(roc);
-    const tr = centre(copie("dead_tree_trunk_02")); tr.scale.setScalar(1.3); tr.rotation.y = .6; tr.position.set(-6, 0, -12); auSol(tr); g.add(tr);
-    const st = centre(copie("tree_stump_01")); st.position.set(7, 0, -9); auSol(st); g.add(st);
+    Promise.all(["rock_moss_set_01", "dead_tree_trunk_02", "tree_stump_01"].map(modele)).then(() => {
+      const roc = centre(copie("rock_moss_set_01", "rock_moss_set_01_rock01")); roc.scale.setScalar(1.2); roc.position.set(-4.2, 0, -3.5); auSol(roc); g.add(roc);
+      const tr = centre(copie("dead_tree_trunk_02")); tr.scale.setScalar(1.3); tr.rotation.y = .6; tr.position.set(-6, 0, -12); auSol(tr); g.add(tr);
+      const st = centre(copie("tree_stump_01")); st.position.set(7, 0, -9); auSol(st); g.add(st);
+    }).catch(() => {});
     const c = this.chateau, S = 2.4; c.scale.setScalar(S);
     c.traverse((o) => { if (o.isMesh) { o.material.envMapIntensity = .5; o.userData.chateau = true; } });
     const ch = new THREE.Group(); ch.add(c); g.add(ch);
@@ -935,24 +941,24 @@ let attente = null;
 const charges = {};
 function charge(nom) {
   const S = SCENES[nom]; if (!S || S.pret) return Promise.resolve();
-  return charges[nom] || (charges[nom] = (async () => { await Promise.all((S.besoins || []).map(modele)); if (S.prepare) await S.prepare(); if (!S.pret) { S.init(); S.pret = true; } })());
+  return charges[nom] || (charges[nom] = (async () => { await Promise.all([...(S.besoins || []).map(modele), nom === "dehors" ? null : cave()]); if (S.prepare) await S.prepare(); if (!S.pret) { S.init(); S.pret = true; } })());
 }
 const PIECES3D = ["tarot", "apothicaire", "autel", "boite", "bal"];
 let chauffe = false;
-async function prechauffe(nom) { if (chauffe) return; chauffe = true; try { await charge("salle").catch(() => {}); await Promise.all(PIECES3D.map((n) => charge(n).catch(() => {}))); } finally { chauffe = false; } }
+async function prechauffe(nom) { if (chauffe) return; chauffe = true; try { await charge("salle").catch(() => {}); if (nom !== "dehors") for (const n of PIECES3D) await charge(n).catch(() => {}); } finally { chauffe = false; } }
 async function montre(nom) {
   document.querySelectorAll(".onglets button").forEach((b) => b.setAttribute("aria-selected", b.dataset.s === nom));
   const aide = el("aide"); if (aide) aide.textContent = AIDES[nom] || "";
   const S = SCENES[nom];
+  attente = nom;
   if (!S.pret) {
-    attente = nom;
     const ch = el("chargement"); if (ch) { ch.firstChild.textContent = S.attente || "lighting the candles…"; ch.hidden = false; }
     await charge(nom);
     if (ch) ch.hidden = true;
     if (attente !== nom) return;
   }
   if (actuelle) { scene.remove(SCENES[actuelle].g); if (SCENES[actuelle].quitte) SCENES[actuelle].quitte(); }
-  actuelle = nom; scene.add(S.g);
+  actuelle = nom; scene.add(S.g); zone.classList.add("pret");
   const a = S.ambiance || AMB_PIECE;
   scene.background = a.fond; scene.fog = a.brume; renderer.toneMappingExposure = a.expo;
   scene.environment = a.env ? envs[a.env] : null;
@@ -987,11 +993,13 @@ addEventListener("resize", () => { renderer.setSize(L(), H()); composer.setSize(
 
 /* démarrage */
 if (mode === "vitrine") zone.classList.add("allume");
+if (mode === "entree" && !(location.hash || "").slice(1)) document.body.classList.add("v-dehors");
 try { await Promise.all([document.fonts.load("96px 'Princess Sofia'"), document.fonts.load("40px 'EB Garamond'")]); } catch (e) {}
 majTexte();
 const pm = new THREE.PMREMGenerator(renderer);
 const envs = {};
-envs.cave = pm.fromEquirectangular(await new RGBELoader(manager).loadAsync(PH + "HDRIs/hdr/1k/castle_zavelstein_cellar_1k.hdr")).texture;
+let caveP = null;
+const cave = () => caveP || (caveP = new RGBELoader(manager).loadAsync(PH + "HDRIs/hdr/1k/castle_zavelstein_cellar_1k.hdr").then((t) => { envs.cave = pm.fromEquirectangular(t).texture; }));
 const AMB_PIECE = { fond: new THREE.Color(0x060405), brume: new THREE.Fog(0x060405, 2.8, 7), expo: 1.1, env: "cave" };
 const depart = (location.hash || "").slice(1);
 document.querySelectorAll("[data-aller]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); const n = b.dataset.aller; if (n === "salle" && actuelle === "dehors") voyage("salle", () => SCENES.dehors.avance()); else voyage(n); }));
