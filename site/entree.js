@@ -486,11 +486,12 @@ SCENES.dehors = {
     g.add(foret(3200, 12, 30, -330, -120));
     const b = new THREE.Group(); b.position.set(3.2, 0, -10); g.add(b); this.bucher = b;
     const pieu = centre(copie("dead_quiver_trunk", "dead_quiver_trunk_LOD0")); pieu.scale.set(1.6, 2.4, 1.6); auSol(pieu); b.add(pieu);
-    for (let k = 0; k < 46; k++) {
+    const nb = etroit() ? 28 : 46;
+    for (let k = 0; k < nb; k++) {
       const a = k * 2.399, ch = k % 3, r = 2.3 - ch * .55 + Math.random() * .3, pente = .25 + ch * .25 + Math.random() * .15, Lg = 1.8 + Math.random() * .9;
       const dir = V(-Math.cos(a), pente, -Math.sin(a)).normalize(), bas = V(Math.cos(a) * r, .05 + ch * .35, Math.sin(a) * r);
       const log = centre(copie("dead_tree_trunk")); log.scale.set(Lg / 3.05, .6 + Math.random() * .4, .6 + Math.random() * .4);
-      log.quaternion.setFromUnitVectors(V(1, 0, 0), dir); log.rotateX(Math.random() * 6); log.position.copy(bas).addScaledVector(dir, Lg / 2); b.add(log);
+      log.quaternion.setFromUnitVectors(V(1, 0, 0), dir); log.rotateX(Math.random() * 6); log.position.copy(bas).addScaledVector(dir, Lg / 2); if (k % 4) log.traverse((o) => { o.castShadow = false; }); b.add(log);
     }
     for (let k = 0; k < 7; k++) { const br = centre(copie("dry_branches_medium_01")); br.scale.setScalar(1.6 + Math.random()); br.rotation.set(Math.random() * .6, k * .9, Math.random() * .6); const a = k * .9, r = 1.2 + Math.random() * .8; br.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); auSol(br, Math.random() * .4); b.add(br); }
     const fl = grandesFlammes(); fl.scale.set(1.6, 1.7, 1.6); b.add(fl); this.flammes = fl;
