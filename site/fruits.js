@@ -137,7 +137,7 @@
     ".ff-shut .gate i{position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 38px,rgba(0,0,0,.35) 38px 40px,rgba(255,255,255,.18) 40px 41px),linear-gradient(180deg,rgba(0,0,0,.2),rgba(255,255,255,.06) 45%,rgba(0,0,0,.3))}",
     ".ff-shut .gate:after{content:'';position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(#55585d,#2a2c30)}",
     ".ff-shut .sign{position:absolute;left:50%;bottom:18%;width:min(460px,72vw);aspect-ratio:818/607;overflow:hidden;transform:translateX(-50%) rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.45);opacity:0;transition:opacity .6s;border-radius:3px}",
-    ".ff-shut .sign img{position:absolute;width:146.7%;max-width:none;left:-12.2%;top:-62.3%}",
+    ".ff-shut .sign img{position:absolute;width:146.7%;max-width:none;left:-13%;top:-64.6%}",
     ".ff-shut .sign.on{opacity:1}",
     ".ff-rec .tk{clip-path:inset(0 0 100% 0);transition:clip-path 2.4s steps(14)}",
     ".ff-rec.vu .tk{clip-path:inset(0 0 -40px 0)}",
