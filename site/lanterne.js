@@ -4,8 +4,6 @@
   var b = document.getElementById("p" + ID); if (!b) return;
   var c = b.querySelector(".corps"); if (!c) return;
   var paras = Array.prototype.slice.call(c.querySelectorAll("p")).map(function (p) { return p.textContent.replace(/\s+/g, " ").trim(); });
-  var RETOUCHES = [[" In 1922 nobody had seen anything like it.", ""], [" Either way it’s the kind of detail that makes the film feel less like a costume drama and more like something you shouldn’t be watching. When she looks into the camera you believe her completely, and that’s a lot of what makes the middle of the film so hard to shake off.", ""], [" Most of the possessed nuns are played straight, which makes it worse.", " Most of the possessed nuns are played straight."], [", and a hundred years later it’s still one of the strangest films ever made about us.", "."]];
-  paras = paras.map(function (t) { RETOUCHES.forEach(function (r) { t = t.split(r[0]).join(r[1]); }); return t; });
   function norm(x) { return x.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"'); }
   function trouve(d) { for (var i = 0; i < paras.length; i++) if (norm(paras[i]).indexOf(norm(d)) === 0) return paras[i]; return null; }
   var T = { salut: trouve("Gather round"), chapo: trouve("In September 1922"), livre: trouve("It started"), cours: trouve("The film starts"), horreur: trouve("Then it turns"), diable: trouve("Christensen played"), maren: trouve("The old weaver"), clara: trouve("Clara Pontoppidan"), censure: trouve("It was too much"), fin: trouve("The last part"), burroughs: trouve("In 1968"), voir: trouve("The film is in"), q: trouve("Have you seen") };
