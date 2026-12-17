@@ -178,26 +178,28 @@ function pearls() {
 
 // ---------- on dresse la table (modèles Sketchfab : photogrammétrie, musées) ----------
 const loading = stage.querySelector('.load');
-Promise.all(['pack', 'pome', 'fig', 'cherries', 'grapes', 'grapefruit', 'pumpkin', 'pearls', 'tazza', 'candle'].map(n => sk(n).catch(() => null)).concat(['brass_goblets'].map(id => model(id).catch(() => null)))).then(([pack, pome, fig, cher, grapes, gfruit, pump, pearls, tazza, candle, goblets]) => {
+Promise.all(['pack', 'pome', 'fig', 'cherries', 'grapes', 'grapefruit', 'pearls', 'tazza', 'candle'].map(n => sk(n).catch(() => null)).concat(['brass_goblets'].map(id => model(id).catch(() => null)))).then(([pack, pome, fig, cher, grapes, gfruit, pearls, tazza, candle, goblets]) => {
   let dish = TOP + 0.16;
   if (tazza) { const t = fit(tazza, 0.21); t.position.set(-0.06, TOP, -0.22); sc.add(t); dish = new THREE.Box3().setFromObject(t).max.y - 0.012; }
   const put = (o, size, x, y, z, ry = 0, axis = 'y', seed = 1, amp = 0.004, rx = 0, rz = 0) => { if (!o) return null; const g = rotify(fit(o, size, axis), seed, amp); g.position.set(x, y, z); g.rotation.set(rx, ry, rz); sc.add(g); return g; };
   // sur la coupe
-  put(grapes, 0.17, -0.13, dish - 0.035, -0.2, 0.6, 'y', 2.4, 0.003, -1.25, 0.2);
+  put(grapes, 0.16, -0.46, TOP + 0.035, 0.1, 0.9, 'y', 2.4, 0.003, -1.45, 0.1);
   put(pome, 0.1, -0.02, dish - 0.01, -0.25, 1.2, 'y', 2.2, 0.005);
   if (pack) { put(pick(pack, 'Apple'), 0.085, -0.1, dish - 0.012, -0.14, 2.0, 'y', 1.3, 0.004); }
   // sur le velours et la table
   if (pack) {
     put(pick(pack, 'Apple'), 0.085, 0.13, TOP, 0.05, 2.6, 'y', 1.1, 0.004);
     put(pick(pack, 'Peach'), 0.075, 0.33, TOP, -0.1, 0.4, 'y', 3.1, 0.004);
-    put(pick(pack, 'Cut Yellow Peach'), 0.07, 0.25, TOP, 0.02, 2.4, 'y', 3.7, 0.003);
+    put(pick(pack, 'Cut_Yellow_Peach'), 0.07, 0.24, TOP, 0.06, 2.4, 'y', 3.7, 0.003);
+    put(pick(pack, 'Red_Pear'), 0.11, 0.4, TOP, -0.02, 0.8, 'y', 4.4, 0.004);
+    put(pick(pack, 'Pumpkin'), 0.15, 0.54, TOP, -0.22, 0.5, 'x', 5.5, 0.005);
   }
   put(fig, 0.065, -0.22, TOP, 0.17, 0.6, 'y', 7.7, 0.003);
   if (fig) { put(fig.clone(true), 0.06, -0.3, TOP, 0.06, 2.6, 'y', 8.1, 0.003); }
   put(cher, 0.07, 0.36, TOP, 0.2, -0.5, 'y', 3.3, 0.0025);
   put(gfruit, 0.1, -0.36, TOP, -0.06, 0.3, 'y', 6.6, 0.004);
-  if (pump) { pump.traverse(o => { if (o.isMesh && /floor/i.test(o.name + (o.material && o.material.name || ''))) o.visible = false; }); put(pump, 0.16, 0.54, TOP, -0.22, 0.5, 'x', 5.5, 0.005); }
-  if (pearls) { const p = fit(pearls, 0.2, 'x'); p.rotation.x = -Math.PI / 2; p.position.set(0.04, TOP + 0.004, 0.13); p.rotation.z = 0.4; sc.add(p); }
+  
+  if (pearls) { pearls.traverse(o => { if (o.isMesh) { o.material.clearcoat = 0.35; o.material.envMapIntensity = 0.25; o.material.color.multiplyScalar(0.72); o.material.roughness = 0.35; } }); const p = fit(pearls, 0.16, 'x'); p.rotation.x = -Math.PI / 2; p.position.set(0.05, TOP + 0.004, 0.15); sc.add(p); }
   if (goblets) { const g = fit(goblets, 0.27); g.position.set(-0.52, TOP, -0.36); g.rotation.y = 0.5; sc.add(g); }
   if (candle) {
     const c = fit(candle, 0.44); c.position.set(0.7, TOP, -0.44); c.rotation.y = -0.3; sc.add(c); c.updateMatrixWorld(true);
