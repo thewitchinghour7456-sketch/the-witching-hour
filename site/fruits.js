@@ -136,8 +136,8 @@
     ".ff-shut .gate:before{content:'';position:absolute;left:50%;top:50%;width:220vh;height:220vw;transform:translate(-50%,-50%) rotate(90deg);background:url(https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron/corrugated_iron_diff_1k.jpg) 0 0/260px}",
     ".ff-shut .gate i{position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 38px,rgba(0,0,0,.35) 38px 40px,rgba(255,255,255,.18) 40px 41px),linear-gradient(180deg,rgba(0,0,0,.2),rgba(255,255,255,.06) 45%,rgba(0,0,0,.3))}",
     ".ff-shut .gate:after{content:'';position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(#55585d,#2a2c30)}",
-    ".ff-shut .sign{position:absolute;left:50%;bottom:16%;transform:translateX(-50%) rotate(-2deg);background:#fbfaf6;color:#222;padding:20px 30px 18px;font:400 30px/1.15 'Permanent Marker',cursive;color:#1a1a1a;box-shadow:0 10px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .6s;text-align:center;white-space:nowrap}",
-    ".ff-shut .sign small{display:block;font:400 19px/1.2 'Permanent Marker',cursive;margin-top:8px;color:#9e1b3c}",
+    ".ff-shut .sign{position:absolute;left:50%;bottom:18%;width:min(460px,72vw);aspect-ratio:818/607;overflow:hidden;transform:translateX(-50%) rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.45);opacity:0;transition:opacity .6s;border-radius:3px}",
+    ".ff-shut .sign img{position:absolute;width:146.7%;max-width:none;left:-12.2%;top:-62.3%}",
     ".ff-shut .sign.on{opacity:1}",
     ".ff-rec .tk{clip-path:inset(0 0 100% 0);transition:clip-path 2.4s steps(14)}",
     ".ff-rec.vu .tk{clip-path:inset(0 0 -40px 0)}",
@@ -389,7 +389,7 @@
       "The butterfly is different. A caterpillar turning into a butterfly was a symbol of the soul rising after death, so the rot and the promise sit on the same ledge.",
       "And the museum’s own label says something I love: paintings like this one reminded you that eating could easily lead to sin. Basically, Eden on a stone ledge. Keep scrolling, the table is still here."]) + "</div></div></div></div>";
 
-  var SHUT = "<div class='ff-film ff-shut'><div class='st'><div class='gate'><i></i></div><div class='sign'>sorry, we’re closed<small>see you tomorrow, 10am</small></div></div></div>";
+  var SHUT = "<div class='ff-film ff-shut'><div class='st'><div class='gate'><i></i></div><div class='sign'><img src='" + PO + "1a/45/47/1a4547454ccdd8ae4d4dfe3fde0e99d8.jpg' alt='Sorry, we’re closed'></div></div></div>";
   var PAR = "<div class='ff-film ff-night'><div class='st'><div class='stage'><img src='" + FILM.coven + "' alt=''></div><div class='curt l'></div><div class='curt r'></div>"
     + "<div class='ttl'>paradise</div>"
     + "<div class='credits'><span class='sc2'>after closing · the coven’s chant</span><p class='ch'>goat’s milk · thigh gaps · rose petals · bone casts</p><span class='hand'>from the film</span></div><span class='more hand'>one last thing ↓</span></div></div>";
@@ -444,6 +444,7 @@
     ["Snails, moths and spiders", "https://www.nga.gov/features/slideshows/dutch-still-lifes-and-landscapes-of-the-1600s.html", "National Gallery of Art"],
     ["The butterfly", "https://www.nationalgallery.org.uk/exhibitions/past/dutch-flowers/dutch-flower-painting-in-detail?viewPage=6", "The National Gallery"],
     ["Film stills via Pinterest: The Craft (1996)", "https://www.pinterest.com/pin/225954106298426733/", "pin"], ["Mean Girls (2004)", "https://www.pinterest.com/pin/634796510007845644/", "pin"], ["Jennifer’s Body (2009)", "https://www.pinterest.com/pin/799177896379709075/", "pin"], ["The Love Witch (2016)", "https://www.pinterest.com/pin/218846863121337492/", "pin"],
+    ["The closed sign, via Pinterest", "https://www.pinterest.com/pin/327848047889757779/", "pin"],
     ["The Free Eden set, via Pinterest", "https://www.pinterest.com/pin/722616702755371325/", "fandomshelter"], ["The back room, via Pinterest", "https://www.pinterest.com/pin/367536019615285508/", "elainadaisy"],
     ["Free Eden still, via Pinterest", "https://www.pinterest.com/pin/696369161183385544/", "purplemoonluna"],
     ["Sequins photo, via Pinterest", "https://www.pinterest.com/pin/1151866042228935867/", "pin"],
