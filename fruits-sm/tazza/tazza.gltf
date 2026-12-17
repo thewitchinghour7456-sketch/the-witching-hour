@@ -1,0 +1,474 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0",
+    "extras": {
+      "author": "The Hunt Museum (https://sketchfab.com/TheHuntMuseum)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/lapis-lazuli-tazza-7a594b2f727c4c579e6b0baf0b9afd6c",
+      "title": "Lapis Lazuli Tazza"
+    }
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 83745,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 22842,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 49983,
+      "normalized": false,
+      "byteOffset": 167490,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 11084,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 119961,
+      "normalized": false,
+      "byteOffset": 267456,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 30942,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 22842,
+      "max": [
+        32623,
+        32767,
+        25439
+      ],
+      "min": [
+        -32623,
+        -32767,
+        -25439
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 4
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 22842,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 5
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 11084,
+      "max": [
+        32763,
+        32767,
+        3500
+      ],
+      "min": [
+        -32763,
+        -32767,
+        -3500
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 6
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 30942,
+      "max": [
+        32767,
+        32639,
+        23474
+      ],
+      "min": [
+        -32767,
+        -32639,
+        -23474
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 7
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 507378,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 100093,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 253689
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 507380,
+      "byteLength": 91368,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 100096,
+          "byteLength": 30907,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 22842
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 598748,
+      "byteLength": 44336,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 131004,
+          "byteLength": 20245,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 11084
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 643084,
+      "byteLength": 123768,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 151252,
+          "byteLength": 60261,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 30942
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 766852,
+      "byteLength": 182736,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 211516,
+          "byteLength": 101082,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 22842
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 949588,
+      "byteLength": 91368,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 312600,
+          "byteLength": 63812,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 22842
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 1040956,
+      "byteLength": 88672,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 376412,
+          "byteLength": 49957,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 11084
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 1129628,
+      "byteLength": 247536,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 426372,
+          "byteLength": 131961,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 30942
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "source": 0,
+      "sampler": 0
+    }
+  ],
+  "images": [
+    {
+      "mimeType": "image/jpeg",
+      "uri": "baseColor.jpg"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "tazza.bin",
+      "byteLength": 558336
+    },
+    {
+      "byteLength": 1377164,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "CG_020_Lapis_Lazuli_Tazzamaterial_0",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "roughnessFactor": 0.19694993356170232,
+        "metallicFactor": 0,
+        "baseColorTexture": {
+          "index": 0
+        }
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.08380977922980336
+        }
+      }
+    },
+    {
+      "name": "aiStandardSurface1SG",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.03239364931695277,
+          0.05387908999381441,
+          0.00045302948052474557,
+          1
+        ],
+        "roughnessFactor": 0.020187490095207927
+      }
+    },
+    {
+      "name": "aiStandardSurface2SG",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.037599950591478616,
+          0.06251138330072868,
+          0.0005317436532623994,
+          1
+        ],
+        "roughnessFactor": 0.12380685350660126
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.4556204361765674
+        }
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Object_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 6,
+            "TEXCOORD_0": 7
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    },
+    {
+      "name": "Object_2",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 3,
+            "POSITION": 8
+          },
+          "mode": 4,
+          "material": 1,
+          "indices": 2
+        }
+      ]
+    },
+    {
+      "name": "Object_3",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 5,
+            "POSITION": 9
+          },
+          "mode": 4,
+          "material": 2,
+          "indices": 4
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Object_2",
+      "translation": [
+        1.1032218933105469,
+        6.903358459472655,
+        2.3571052551269545
+      ],
+      "rotation": [
+        -0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        87.16790390014648,
+        87.16790390014648,
+        87.16790390014648
+      ],
+      "mesh": 0
+    },
+    {
+      "name": "Object_4",
+      "translation": [
+        1.58035167472081,
+        -59.42380745378104,
+        1.0812061669082969
+      ],
+      "rotation": [
+        -0.7071067811865474,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        42.946656381919816,
+        42.946656381919816,
+        42.946656381919816
+      ],
+      "mesh": 1
+    },
+    {
+      "name": "Object_5",
+      "translation": [
+        1.3178171141596489,
+        11.754067878398336,
+        0.7348923877149479
+      ],
+      "rotation": [
+        -0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        89.2594064696284,
+        89.2594064696284,
+        89.2594064696284
+      ],
+      "mesh": 2
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Sketchfab_Scene",
+      "nodes": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "KHR_materials_specular",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization"
+  ]
+}
