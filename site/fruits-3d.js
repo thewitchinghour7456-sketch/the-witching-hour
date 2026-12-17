@@ -221,7 +221,7 @@ addEventListener('resize', size); size();
 let vis = true, T = 0, t0 = performance.now(), sm_t = 0;
 new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) requestAnimationFrame(loop); }, { threshold: 0 }).observe(stage.parentElement);
 const mouse = { x: 0, y: 0 }; addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; });
-const fogC = new THREE.Color();
+const fogC = new THREE.Color(); const cartelEl = stage.querySelector('.cartel');
 function loop(now) {
   if (!vis) return;
   const dt = Math.min(0.05, (now - t0) / 1000); t0 = now; T += dt;
@@ -237,6 +237,7 @@ function loop(now) {
   bloom.strength = 0.35 + pink * 0.15; R.toneMappingExposure = 1.05 + pink * 0.12;
   window.FF_STATE && window.FF_STATE(STATES[Math.min(STATES.length - 1, Math.round(rotv * 4) + (pink > .5 ? 1 : 0))]);
   if (flameS) { const k = 1 + Math.sin(T * 13) * .06 + Math.sin(T * 7.3) * .05; flameS.scale.y = 0.052 * k; rim.intensity = 1.1 + Math.sin(T * 11) * .15; }
+  if (cartelEl) cartelEl.style.opacity = sm(0.4, 0.8, sm_t);
   comp.render();
   requestAnimationFrame(loop);
 }
