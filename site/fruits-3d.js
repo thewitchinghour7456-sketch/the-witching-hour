@@ -283,7 +283,7 @@ function loop(now) {
   window.FF_STATE && window.FF_STATE(STATES[Math.min(STATES.length - 1, Math.round(rotv * 4) + (pink > .5 ? 1 : 0))]);
   flames.forEach((f, i) => { f.scale.y = 0.03 * (1 + Math.sin(T * 13 + i) * .07 + Math.sin(T * 7.3 + i * 2) * .05); }); if (flames.length) rim.intensity = 1.3 + Math.sin(T * 11) * .15;
   if (cartelEl) cartelEl.style.opacity = sm(0.4, 0.8, sm_t);
-  comp.render();
+  if (!(window.FF_COVER && window.FF_COVER())) comp.render();
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
