@@ -216,13 +216,15 @@ Promise.all(['pack', 'pome', 'fig', 'cherries', 'grapes', 'grapefruit', 'pearls'
 
 // ---------- caméra ----------
 const K = [
-  { p: V(0.08, TOP + 0.24, 1.12), l: V(0.06, TOP + 0.09, -0.12) },           // 0 la nature morte entière
+  { p: V(0.08, TOP + 0.24, 1.12), l: V(0.06, TOP + 0.09, -0.12) },         // 0 la nature morte entière
   { p: V(-0.62, TOP + 0.22, 0.85), l: V(0.05, TOP + 0.08, -0.1) },         // 1 le marché
-  { p: V(0.3, TOP + 0.14, 0.5), l: V(0.0, TOP + 0.08, -0.08) },            // 2 la pomme et la figue
-  { p: V(-0.62, TOP + 0.36, 0.62), l: V(-0.06, TOP + 0.15, -0.2) },          // 3 la grenade sur la coupe
-  { p: V(0.58, TOP + 0.06, 0.62), l: V(0.3, TOP + 0.02, 0.18) },           // 4 les cerises
-  { p: V(0.05, TOP + 0.22, 0.7), l: V(0.34, TOP + 0.05, -0.16) },          // 5 la citrouille, tout pourrit
-  { p: V(0.02, TOP + 0.55, 1.25), l: V(0.02, TOP + 0.04, -0.12) }          // 6 fin, dans le rose
+  { p: V(-0.2, TOP + 0.5, 0.95), l: V(-0.1, TOP + 0.08, -0.15) },          // 2 la cave (vue plongeante)
+  { p: V(0.3, TOP + 0.14, 0.5), l: V(0.0, TOP + 0.08, -0.08) },            // 3 la pomme et la figue
+  { p: V(-0.62, TOP + 0.36, 0.62), l: V(-0.06, TOP + 0.15, -0.2) },        // 4 la grenade sur la coupe
+  { p: V(0.58, TOP + 0.06, 0.62), l: V(0.3, TOP + 0.02, 0.18) },           // 5 les cerises
+  { p: V(-0.5, TOP + 0.1, 0.55), l: V(-0.2, TOP + 0.04, 0.1) },            // 6 vanité : les figues, le raisin
+  { p: V(0.05, TOP + 0.22, 0.7), l: V(0.34, TOP + 0.05, -0.16) },          // 7 verdict, tout pourrit
+  { p: V(0.02, TOP + 0.55, 1.25), l: V(0.02, TOP + 0.04, -0.12) }          // 8 fin, dans le rose
 ];
 const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const look = V(0, 1, 0);
@@ -247,7 +249,7 @@ function loop(now) {
   const target = progress(); sm_t += (target - sm_t) * Math.min(1, dt * 6); camAt(sm_t);
   cam.position.x += mouse.x * 0.05; cam.position.y -= mouse.y * 0.03; cam.lookAt(look);
   // la pourriture avance avec la lecture, le rose arrive à la fin
-  const rotv = sm(1.6, 5.0, sm_t), pink = sm(5.0, 6, sm_t);
+  const rotv = sm(2.4, 7.0, sm_t), pink = sm(7.0, 8, sm_t);
   U.uRot.value = rotv; U.uPink.value = pink;
   key.color.lerpColors(KEY0, KEY1, pink); key.intensity = (mobile ? 26 : 34) * (1 - pink * 0.35);
   pinkA.intensity = pink * 3.2; pinkB.intensity = pink * 2.2;
