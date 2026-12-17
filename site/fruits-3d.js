@@ -35,7 +35,7 @@ const pbr = (id, rep, extra) => new THREE.MeshStandardMaterial(Object.assign({ m
 const map = {}; const mgr = new THREE.LoadingManager(); mgr.setURLModifier(u => map[u] || u);
 const gl = new GLTFLoader(mgr);
 const gl2 = new GLTFLoader(); gl2.setMeshoptDecoder(MeshoptDecoder);
-const MB = 'https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@d7f7882c1ef5af447903b21c89ab7e4e8f6a1e62/fruits/';
+const MB = 'https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@dd9445f1acd4983244292d61f6a1b7d3ba0813ef/fruits/';
 async function sk(n) { const s = (await gl2.loadAsync(MB + n + '/' + n + '.gltf')).scene; s.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; if (o.material) o.material.envMapIntensity = 0.6; } }); return s; }
 function pick(root, word) { let f = null; root.traverse(o => { if (!f && o.isMesh && o.name.indexOf(word) === 0) f = o; }); if (!f) return null; const m = new THREE.Mesh(f.geometry, f.material); m.castShadow = m.receiveShadow = true; return m; }
 async function model(id) {
