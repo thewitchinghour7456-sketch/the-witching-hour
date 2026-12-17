@@ -20,6 +20,7 @@
     "#p" + ID + " > .une{display:none!important}",
     ".ff-w{position:relative;width:100vw;margin-left:calc(50% - 50vw);background:" + INK + ";color:" + IV + ";font-family:'EB Garamond',serif;box-sizing:border-box}",
     ".ff-w *{box-sizing:border-box}",
+    ".ff-scene{position:relative}",
     ".ff-w .hand{font-family:'Homemade Apple',cursive;color:" + PK + "}",
     ".ff-w .sc{font:500 12px/1.4 'EB Garamond',serif;letter-spacing:.32em;text-transform:uppercase;color:" + GR + "}",
     ".ff-stage{position:sticky;top:0;height:100vh;margin-bottom:-100vh;overflow:hidden;z-index:0}",
@@ -103,13 +104,13 @@
   ];
 
   var w = document.createElement("div"); w.className = "ff-w";
-  var h = "<div class='ff-stage'><div class='vig'></div><div class='grain'></div><div class='load hand'>polishing the fruit…</div><div class='room sc'>the magic lantern</div><div class='cartel'><b>still life with forbidden fruit</b><span class='st'>fresh, Dallas, 2026</span></div></div>";
+  var h = "<div class='ff-scene'><div class='ff-stage'><div class='vig'></div><div class='grain'></div><div class='load hand'>polishing the fruit…</div><div class='room sc'>the magic lantern</div><div class='cartel'><b>still life with forbidden fruit</b><span class='st'>fresh, Dallas, 2026</span></div></div>";
   h += "<div class='ff-flow'><section class='ff-hero' data-k='0'><div class='top'><span class='sc'>the witching hour</span></div><h1>the girls who<span>ate the apple</span></h1><span class='n1 hand'>a coven in a fitting room, and a very old verse</span><span class='cue'>scroll ↓</span></section>";
   S.forEach(function (s) {
     h += "<section class='ff-sec " + s.side + "' data-k='" + s.k + "'><div class='ff-col'><span class='lat sc'>" + s.lat + "</span><span class='fr'>" + s.fr + "</span><h3>" + s.h + "</h3>" + s.p.map(function (x, i) { return /^<(span|blockquote)/.test(x) ? x : "<p" + (i === 0 ? " class='first'" : "") + ">" + x + "</p>"; }).join("") + (s.n ? "<span class='note hand'>" + s.n + "</span>" : "") + "</div></section>";
   });
   h += "<section class='ff-end' data-k='6'><h3>so tell me, coven</h3><div><p class='q'>If you had to join a coven named after a fruit, which fruit would you be? And be honest, who would be your Apple?</p><span class='hand'>answers in the replies, I read all of them</span></div></section>";
-  h += "</div>";
+  h += "</div></div>";
   h += "<section class='ff-src'><h4>sources</h4>" + [
     ["The film, cast and premise", "https://tv.apple.com/us/movie/umc.cmc.46y76rsmrb3qpvc3ny3f2k65e", "Apple TV"],
     ["Credits", "https://www.boxofficemojo.com/title/tt30691214/credits", "Box Office Mojo"],

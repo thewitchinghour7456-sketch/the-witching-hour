@@ -144,11 +144,11 @@ function halfFig() {
 function cherries(n = 3) {
   const o = new THREE.Group(); const mat = rot(new THREE.MeshPhysicalMaterial({ color: 0x7a0614, roughness: .18, clearcoat: 1, clearcoatRoughness: .08 }), 3.3, 0.0025);
   const stm = new THREE.MeshStandardMaterial({ color: 0x3e4a1e, roughness: .8 });
-  const top = V(0, 0.11, 0);
+  const top = V(0.012, 0.07, -0.008);
   for (let i = 0; i < n; i++) {
     const a = (i / n) * 6.283 + .4, end = V(Math.cos(a) * 0.035, 0.012, Math.sin(a) * 0.03);
-    const cv = new THREE.QuadraticBezierCurve3(top, V(end.x * 0.4, 0.08, end.z * 0.4 + 0.01), V(end.x, end.y + 0.012, end.z));
-    o.add(new THREE.Mesh(new THREE.TubeGeometry(cv, 16, 0.0015, 5), stm));
+    const cv = new THREE.QuadraticBezierCurve3(top, V(end.x * 0.9, 0.06, end.z * 0.9), V(end.x, end.y + 0.012, end.z));
+    o.add(new THREE.Mesh(new THREE.TubeGeometry(cv, 16, 0.0012, 5), stm));
     const ch = new THREE.Mesh(new THREE.SphereGeometry(0.0125, 28, 20), mat); ch.scale.set(1, .92, 1.04); ch.position.copy(end); o.add(ch);
   }
   o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } }); return o;
@@ -219,7 +219,7 @@ const STATES = ['fresh, Dallas, 2026', 'ripe', 'overripe', 'bruised', 'rotting',
 function size() { const w = stage.clientWidth, h = stage.clientHeight; R.setSize(w, h, false); comp.setSize(w, h); cam.aspect = w / h; cam.fov = w < h ? 54 : 34; cam.updateProjectionMatrix(); }
 addEventListener('resize', size); size();
 let vis = true, T = 0, t0 = performance.now(), sm_t = 0;
-new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) requestAnimationFrame(loop); }, { threshold: 0 }).observe(stage.parentElement.querySelector('.ff-flow'));
+new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) requestAnimationFrame(loop); }, { threshold: 0 }).observe(stage.parentElement);
 const mouse = { x: 0, y: 0 }; addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; });
 const fogC = new THREE.Color();
 function loop(now) {
