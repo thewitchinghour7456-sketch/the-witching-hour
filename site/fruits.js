@@ -162,6 +162,7 @@
     ".ff-film .lat{display:block;margin-bottom:6px;font:500 12px/1.4 'EB Garamond',serif;letter-spacing:.32em;text-transform:uppercase;color:" + GR + "}",
     ".ff-film .fr{display:block;font:400 22px/1 'Homemade Apple',cursive;color:" + PK + ";margin:0 0 20px;transform:rotate(-2deg);transform-origin:left}",
     ".ff-film h3{margin:0 0 22px;font:400 58px/.95 'Princess Sofia',serif;color:" + PK + "}",
+    ".ff-dz .tp p{font-size:20.5px!important;line-height:1.6!important}",
     ".ff-film .tp p{margin:0 0 15px;font:400 19px/1.62 'EB Garamond',serif;color:" + IV + "}",
     ".ff-film .tp .gloss{display:flex;gap:26px;margin:18px 0 10px;flex-wrap:wrap}",
     ".ff-film .tp .gloss span{font:400 17px 'Homemade Apple',cursive;color:" + PK + "}",
@@ -171,7 +172,7 @@
     ".ff-dz{height:600vh;background:#0e0b09}",
     ".ff-dz .st{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:minmax(0,42%) minmax(0,58%)}",
     ".ff-dz .txt{position:relative;height:100vh}",
-    ".ff-dz .pn{position:absolute;left:56px;right:48px;top:50%;transform:translateY(-44%);opacity:0;transition:opacity .6s,transform .6s;pointer-events:none}",
+    ".ff-dz .pn{position:absolute;left:64px;right:56px;top:50%;transform:translateY(-44%);opacity:0;transition:opacity .6s,transform .6s;pointer-events:none}",
     ".ff-dz .pn.on{opacity:1;transform:translateY(-50%);pointer-events:auto}",
     ".ff-dz .view{position:relative;overflow:hidden;height:100vh;background:#0e0b09}",
     ".ff-dz .view img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;filter:sepia(.18) contrast(1.05)}",
@@ -198,8 +199,8 @@
     ".ff-fam .track{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;gap:7vw;padding:0 9vw 0 7vw;will-change:transform}",
     ".ff-fam .intro{flex:0 0 min(500px,82vw)}",
     ".ff-fam .film{flex:0 0 auto;width:min(44vw,720px);position:relative}",
-    ".ff-fam .film:nth-child(odd){margin-top:-12vh}",
-    ".ff-fam .film:nth-child(even){margin-top:14vh}",
+    ".ff-fam .film:nth-child(odd){margin-top:-2vh}",
+    ".ff-fam .film:nth-child(even){margin-top:12vh}",
     ".ff-fam .film img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}",
     ".ff-fam .film .yr{position:absolute;left:-.12em;top:-.58em;z-index:2;font:400 clamp(80px,10vw,160px)/1 'Princess Sofia',serif;color:#F2A0B8;text-shadow:0 6px 30px rgba(0,0,0,.6)}",
     ".ff-fam .film .nm{display:flex;justify-content:space-between;border-top:1px solid rgba(237,227,207,.4);margin-top:14px;padding-top:10px;font:500 12px/1.4 'EB Garamond',serif;letter-spacing:.26em;text-transform:uppercase;color:#EDE3CF}",
@@ -297,22 +298,22 @@
       "A store called Eden, a queen called Apple. Everyone gets the reference. What’s funny is that the apple isn’t in the Bible.",
       "Genesis only ever says “the fruit”. The Hebrew word is peri, and it could be any fruit at all. The old Jewish and Christian commentators argued about it for centuries, and their favourites were the fig and the grape, then the pomegranate and the citron. The apple wasn’t even on the list.",
       "<span class='gloss'><span>peri<em>hebrew · any fruit</em></span><span>malum<em>latin · apple</em></span><span>malus<em>latin · bad, evil</em></span></span>"]) },
-    { f: [.5, .5, 1.08], tag: "Albrecht Dürer · Adam and Eve · 1504", t: tp([
+    { f: [.5, .5, 1.08], tag: "Albrecht Dürer · Adam and Eve · 1504", t: "<span class='fr'>the latin pun</span>" + tp([
       "The usual explanation is a Latin pun. When Jerome translated the Bible into Latin around 382, he used malum, which means apple, and malus also means bad, evil. It’s a great story, and you’ll find it everywhere.",
       "Careful though. Azzan Yadin-Israel, who wrote a whole book on how the forbidden fruit became an apple, went through the medieval Latin commentators and says the pun theory has no support in them. So the honest answer is that the apple won slowly, and pictures helped a lot.",
       "Like this one. It’s Albrecht Dürer’s Adam and Eve, an engraving from 1504, a bit smaller than a sheet of printer paper, and it changed how everyone pictured Adam and Eve. Now let’s zoom in."]) },
-    { f: [.57, .25, 2.7], tag: "the tree of knowledge · a fig tree", t: tp([
+    { f: [.57, .31, 2.45], tag: "the tree of knowledge · a fig tree", t: "<span class='fr'>an apple on a fig tree</span>" + tp([
       "Look at the leaves on the tree behind the serpent. Those are fig leaves. The Met and the Cleveland Museum of Art, which both own a copy, agree: Dürer’s tree of knowledge is a fig tree.",
       "And what is Eve taking from it? An apple. Dürer put the two oldest suspects on the same branch, the fig as the tree and the apple as the fruit, and let you pick.",
       "She has a second fruit in the hand behind her back, and the leafy branch covering her is a fig branch she has already broken off. She’s not hesitating."]) },
-    { f: [.6, .8, 2.1], tag: "cat · rabbit · elk · ox", t: tp([
+    { f: [.63, .8, 2.1], tag: "cat · rabbit · elk · ox", t: "<span class='fr'>the four temperaments</span>" + tp([
       "Then look down. The cat, the rabbit, the elk and the ox are the four temperaments. In medieval medicine your body was ruled by four humours, and each animal is one of them: the cat is choleric, the rabbit sanguine, the elk melancholic, the ox phlegmatic.",
       "In this second, before the bite, everything is in balance, the animals and the two humans too. That’s why it’s so calm. The cat is right there with its tail around Eve’s feet, a mouse sits by Adam’s foot, and nobody has pounced yet.",
       "One bite and the balance breaks. From then on, one humour wins in each of us. That’s the medieval explanation for bad moods, and it’s also blamed on the fruit."]) },
-    { f: [.22, .2, 3], tag: "the parrot & the sign", t: tp([
+    { f: [.22, .2, 3], tag: "the parrot & the sign", t: "<span class='fr'>the parrot & the signature</span>" + tp([
       "Up on Adam’s side there’s a parrot sitting on a branch of mountain ash. Adam is holding that branch, and the museums read it as the tree of life, the other tree in Eden. LACMA says the parrot is wisdom, and it’s looking away from what’s about to happen.",
       "A little sign hangs from the same branch. It says Albert Dürer Noricus faciebat 1504, Albrecht Dürer of Nuremberg made this. The V&A says it’s the longest and most prominent signature he ever put on an engraving. He spent years on this plate, and he knew exactly what he had."]) },
-    { f: [.5, .5, 1], tag: "", t: tp([
+    { f: [.5, .5, 1], tag: "", t: "<span class='fr'>after dürer</span>" + tp([
       "After Dürer the apple took over European art. Milton calls it an apple in Paradise Lost, and by then nobody argued.",
       "But the fig never really left. Right after eating, Adam and Eve discover they’re naked and sew themselves aprons out of fig leaves. That’s why some people thought the fruit had to come from the same tree. In the Sistine Chapel, Michelangelo coiled the serpent around a fig tree.",
       "So Apple and Fig, standing side by side behind the counter of Free Eden, are the two oldest suspects of the oldest story about a woman who ate something she shouldn’t have. Dürer already put them together in 1504. I don’t know if the writers did it on purpose. I really hope they did."]) }
@@ -354,17 +355,17 @@
   // Mignon : étiquettes posées sur le tableau (en % de l'image) et leur trait
   var MIG_A = [
     [66, 50, 80, 30, "the pear, gone to mould", 0],
-    [56, 64, 38, 80, "a caterpillar on the good side", 0],
+    [56, 64, 38, 80, "a caterpillar", 0],
     [48, 46, 30, 32, "a butterfly", 1],
-    [15, 84, 10, 98, "a snail", 1],
-    [90, 95, 76, 108, "a spider", 1]
+    [15, 84, 26, 94, "a snail", 1],
+    [90, 95, 72, 88, "a spider", 1]
   ];
   var MIG = "<div class='ff-film ff-mig'><div class='st'><div class='pic'><img src='" + ART.mignon + "' alt='Abraham Mignon, Still life with rotting fruit and nuts on a stone ledge, c. 1670'>"
     + MIG_A.map(function (a) { var y1 = a[1] * 1.264, y2 = a[3] * 1.264; return "<svg class='an' data-g='" + a[5] + "' viewBox='0 0 100 126.4' preserveAspectRatio='none'><path d='M" + a[2] + " " + y2 + " Q" + ((a[0] + a[2]) / 2 + 4) + " " + ((y1 + y2) / 2 - 3) + " " + a[0] + " " + y1 + "'/></svg><span class='lb' data-g='" + a[5] + "' style='left:" + a[2] + "%;top:" + (a[3] * 100 / 100) + "%;transform:translate(" + (a[2] > 50 ? "-60%" : "-20%") + "," + (a[3] > a[1] ? "4px" : "-130%") + ")'>" + a[4] + "</span>"; }).join("")
     + "</div><div class='txt'><div class='pn on'><span class='lat'>abraham mignon · utrecht, c. 1670</span><span class='fr'>the real one</span><h3>the table, painted</h3>" + tp([
       "This is the painting the table on this page comes from. Abraham Mignon, Still life with rotting fruit and nuts on a stone ledge, around 1670, at the Fitzwilliam Museum in Cambridge. It’s small, only 34 by 27 centimetres.",
-      "Take a minute with it, the way people did back then. The peach is perfect on one side and bruised on the other. The pear behind it isn’t really a pear any more, it’s mould. The plums are spotted, the chestnut has split out of its shell."]) + "</div>"
-    + "<div class='pn'>" + tp([
+      "Take a minute with it, the way people did back then. The peach looks perfect, until you notice the caterpillar crawling on it. The pear behind it isn’t really a pear any more, it’s mould. The plums are spotted, the chestnut has split out of its shell."]) + "</div>"
+    + "<div class='pn'><span class='fr'>the little animals</span>" + tp([
       "Then come the animals. A snail on the ledge, a spider in the corner. For the National Gallery of Art, creatures like snails, moths and spiders stood for night and decay.",
       "The butterfly is different. A caterpillar turning into a butterfly was a symbol of the soul rising after death, so the rot and the promise sit on the same ledge.",
       "And the museum’s own label says something I love: paintings like this one reminded you that eating could easily lead to sin. Basically, Eden on a stone ledge. Keep scrolling, the table is still here."]) + "</div></div></div></div>";
