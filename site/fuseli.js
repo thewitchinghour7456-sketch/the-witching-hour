@@ -214,7 +214,7 @@
 
   // zoom tour: [x, y, zoom] in fractions of the painting, and the side the text sits on
   var STOPS = [
-    {v: [.5, .5, 1], s: "r", k: "i", t: "she falls asleep", p: "A young woman has gone to sleep on her back, in a white nightdress, in a room hung with red curtains. Nothing is wrong yet. Keep scrolling.", h: "quiet, for now"},
+    {v: [.5, .5, 1], s: "r", k: "i", t: "she falls asleep", p: "A young woman has gone to sleep on her back, in a white nightdress, in a room hung with red curtains.", h: "quiet, for now"},
     {v: [.62, .32, 1.35], s: "l", k: "ii", t: "then the weight", p: "Something settles on her chest. A small, heavy demon, chin in his hand. People who lived through it described a weight that started at the feet and ended on the chest, and the impossibility of moving.", h: "he wasn’t there a second ago"},
     {v: [.29, .22, 2.4], s: "r", k: "iii", t: "the horse", p: "Then a horse’s head pushes through the curtains, with blank white eyes. A chalk study for the painting has no horse at all, so Fuseli may have added it late, as a pun on the word.", h: "eyes with no pupils"},
     {v: [.84, .64, 2.7], s: "l", k: "iv", t: "the sleeper", p: "Her head and arm hang over the edge of the bed, the back of her hand almost touching the floor. She sleeps on her back, the position people then believed brought on nightmares.", h: "wrist bent, fingers loose"},

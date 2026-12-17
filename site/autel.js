@@ -4,9 +4,11 @@
   var b = document.getElementById("p" + ID); if (!b) return;
   var c = b.querySelector(".corps"); if (!c) return;
   var paras = Array.prototype.slice.call(c.querySelectorAll("p")).map(function (p) { return p.textContent.replace(/\s+/g, " ").trim(); });
+  var RETOUCHES = [["Before brooms were for flying they were for sweeping. Somehow both stuck. This one is about where it started, and it’s earlier than you’d think.", "Before brooms were for flying they were for sweeping. This one is about where the flying broom started."], ["The funny part is that Le Franc didn’t believe it.", "Le Franc didn’t believe it."], ["He wasn’t just anyone either, he was a doctor", "He was a doctor"], [" It’s one of the simplest things you can do.", ""]];
+  paras = paras.map(function (t) { RETOUCHES.forEach(function (r) { t = t.split(r[0]).join(r[1]); }); return t; });
   function norm(x) { return x.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"'); }
   function trouve(d) { for (var i = 0; i < paras.length; i++) if (norm(paras[i]).indexOf(norm(d)) === 0) return paras[i]; return null; }
-  var T = { salut: trouve("Gather round"), chapo: trouve("Before brooms"), p1: trouve("The oldest picture"), p2: trouve("Above them"), p3: trouve("The funny part"), p4: trouve("The same manuscript"), p5: trouve("Two years later"), p6: trouve("Why a broom"), p7: trouve("Goya drew"), p8: trouve("A lot of witches today"), q: trouve("Do you have") };
+  var T = { salut: trouve("Gather round"), chapo: trouve("Before brooms"), p1: trouve("The oldest picture"), p2: trouve("Above them"), p3: trouve("Le Franc didn"), p4: trouve("The same manuscript"), p5: trouve("Two years later"), p6: trouve("Why a broom"), p7: trouve("Goya drew"), p8: trouve("A lot of witches today"), q: trouve("Do you have") };
   for (var k in T) if (!T[k]) return;
   var ims = [];
   Array.prototype.forEach.call(b.querySelectorAll(".une img, .corps img"), function (im) { var s = im.currentSrc || im.src; if (!ims.some(function (x) { return x.s === s; })) ims.push({ s: s, a: im.getAttribute("alt") || "" }); });
