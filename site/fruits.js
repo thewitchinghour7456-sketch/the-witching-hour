@@ -104,9 +104,13 @@
     ".ff-shop .lbl b{font:400 18px 'Homemade Apple',cursive;letter-spacing:0;text-transform:none;color:#F2A0B8}",
     // C. le ticket de caisse
     ".ff-rec{background:transparent;padding:16vh 5vw 20vh;overflow:hidden;pointer-events:none}",
-    ".ff-rec .in>div:first-child{pointer-events:auto;position:relative;text-shadow:0 1px 18px rgba(10,6,7,.9)}",
-    ".ff-rec .in>div:first-child:before{content:'';position:absolute;inset:-70px -90px;z-index:-1;background:radial-gradient(ellipse at 50% 45%,rgba(10,6,7,.88) 35%,rgba(10,6,7,0) 72%)}",
-    ".ff-rec .in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr minmax(0,420px);gap:6vw;align-items:center}",
+    ".ff-rec .tx{pointer-events:auto;position:relative;text-shadow:0 1px 18px rgba(10,6,7,.9)}",
+    ".ff-rec .tx:before{content:'';position:absolute;inset:-70px -90px;z-index:-1;background:radial-gradient(ellipse at 50% 45%,rgba(10,6,7,.88) 35%,rgba(10,6,7,0) 72%)}",
+    ".ff-rec .in{max-width:760px;margin:0 auto;display:block}",
+    ".ff-rec .rl{list-style:none;counter-reset:r;margin:34px 0 0;padding:0;position:relative}",
+    ".ff-rec .rl li{counter-increment:r;position:relative;padding:14px 0 14px 70px;border-top:1px solid rgba(242,160,184,.35);font:400 18px/1.5 'EB Garamond',serif;color:#d8cbc2}",
+    ".ff-rec .rl li:before{content:counter(r);position:absolute;left:0;top:2px;font:400 46px/1 'Princess Sofia',serif;color:#F2A0B8}",
+    ".ff-rec .rl b{display:block;font:400 26px/1.25 'EB Garamond',serif;color:#fff}",
     ".ff-rec h4{margin:0 0 20px;font:400 clamp(46px,5vw,84px)/.95 'Princess Sofia',serif;color:#F2A0B8}",
     ".ff-rec p{font:400 20px/1.6 'EB Garamond',serif;color:#EDE3CF;margin:0 0 1em}",
     ".ff-rec .tk{background:#fbfaf6;color:#222;font:400 14px/1.7 'Courier Prime','Courier New',monospace;padding:34px 30px 40px;transform:rotate(2deg);box-shadow:0 30px 60px rgba(0,0,0,.7);pointer-events:auto;-webkit-mask:radial-gradient(circle 7px at 7px 100%,transparent 6px,#000 7px) 0 0/14px 100% repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 7px) no-repeat;mask:radial-gradient(circle 7px at 7px 100%,transparent 6px,#000 7px) 0 100%/14px 14px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 7px) no-repeat}",
@@ -227,10 +231,8 @@
   var GIRLS = "<div class='ff-film ff-shop' style='--bg:url(" + FILM.sequins + ")'><div class='in'><h4>shop the look</h4><p class='was'>In the play they were <s>Bluebell</s>, <s>Sweet Pea</s> and <s>Bleeding Heart</s>. In the film, they’re fruit.</p>"
     + "<div class='row'>" + [[FILM.g1, FILM.o1, "look 01"], [FILM.g2, FILM.o2, "look 02"], [FILM.g3, FILM.o3, "look 03"], [FILM.g4, FILM.o4, "look 04"]].map(function (g) { return "<div class='look'><img class='p' src='" + g[0] + "' alt=''><img class='o' src='" + g[1] + "' alt=''><div class='lbl'><span>" + g[2] + "</span><b>not for sale</b></div></div>"; }).join("") + "</div>"
     + "<span class='hand' style='display:block;margin-top:5vh;font-size:18px;color:#F2A0B8'>stills from the film, outfits found on pinterest</span></div></div>";
-  var RULES = "<div class='ff-film ff-rec'><div class='in'><div><h4>how to become a fruit</h4><p>Getting into Paradise works like getting a job at Free Eden, because it is a job at Free Eden. You need a fruit name, you need the store, and you need Apple to like you. Pumpkin gets in partly because her name is a fruit, and apparently a pumpkin counts.</p><p>After that, Apple’s rules decide what you eat and when you’re allowed to see men. Sisterhood, but with a dress code for your whole life.</p></div>"
-    + "<div class='tk'><div class='c'>FREE EDEN<br>DALLAS, TX<br>* PARADISE *</div><hr>"
-    + "<div class='l'><span>1 FRUIT NAME</span><span>REQ</span></div><div class='l'><span>1 JOB, FREE EDEN</span><span>REQ</span></div><div class='l'><span>1 APPROVAL, APPLE</span><span>PENDING</span></div><div class='l'><span>FOOD RULES</span><span>INCL</span></div><div class='l'><span>RULES ABOUT MEN</span><span>INCL</span></div><hr>"
-    + "<div class='l'><span>TOTAL</span><span>EVERYTHING</span></div><hr><div class='c'>NO REFUNDS<br>NO EXCHANGES</div><div class='bar'></div><span class='pen'>welcome, pumpkin</span></div></div></div>";
+  var RULES = "<div class='ff-film ff-rec'><div class='in'><div class='tx'><h4>how to become a fruit</h4><p>Getting into Paradise works like getting a job at Free Eden, because it is a job at Free Eden. You need a fruit name, you need the store, and you need Apple to like you. Pumpkin gets in partly because her name is a fruit, and apparently a pumpkin counts.</p><p>After that, Apple’s rules decide what you eat and when you’re allowed to see men. Sisterhood, but with a dress code for your whole life.</p></div>"
+    + "<ol class='rl'><li><b>a fruit name</b> pumpkin counts, apparently</li><li><b>a job at Free Eden</b> the coven and the store are the same thing</li><li><b>Apple’s approval</b> she decides who comes in</li><li><b>her rules</b> what you eat, and when you can see men</li></ol></div></div>";
   var SHUT = "<div class='ff-film ff-shut'><div class='st'><div class='gate'><i></i></div><div class='sign'>sorry, we’re closed<small>SEE YOU TOMORROW · 10AM</small></div></div></div>";
   var PAR = "<div class='ff-film ff-night'><div class='st'><div class='stage'><img src='" + FILM.coven + "' alt=''></div><div class='curt l'></div><div class='curt r'></div>"
     + "<div class='ttl'>paradise</div>"
