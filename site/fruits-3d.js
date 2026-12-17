@@ -68,14 +68,14 @@ function rot(mat, seed, amp) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uRot; uniform float uSeed; varying vec3 vRp;' + NOISE)
       .replace('#include <color_fragment>', `#include <color_fragment>
         float nn=fb(vRp*28.+uSeed);
-        float th=1.05-uRot*1.25;
-        float spot=smoothstep(th,th+.12,nn);
-        float bruise=smoothstep(th-.25,th,nn)*.6;
-        vec3 brown=vec3(.16,.085,.035);
+        float th=.95-uRot*.5;
+        float spot=smoothstep(th,th+.07,nn);
+        float bruise=smoothstep(th-.22,th,nn)*.7;
+        vec3 brown=mix(vec3(.13,.06,.025),vec3(.3,.17,.06),fb(vRp*140.+uSeed));
         diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.62,.5,.42),bruise*uRot);
         diffuseColor.rgb=mix(diffuseColor.rgb,brown,spot);
-        float mold=smoothstep(.62,.8,fb(vRp*95.+uSeed*3.))*smoothstep(.45,1.,uRot)*spot;
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.74,.66),mold*.85);`)
+        float mold=smoothstep(.55,.75,fb(vRp*45.+uSeed*3.))*smoothstep(.55,1.,uRot)*smoothstep(th+.03,th+.2,nn);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.66,.56),mold*.7);`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
         roughnessFactor=mix(roughnessFactor,1.,smoothstep(0.,1.,uRot)*.7);`);
   };
@@ -228,7 +228,7 @@ function loop(now) {
   const target = progress(); sm_t += (target - sm_t) * Math.min(1, dt * 6); camAt(sm_t);
   cam.position.x += mouse.x * 0.05; cam.position.y -= mouse.y * 0.03; cam.lookAt(look);
   // la pourriture avance avec la lecture, le rose arrive à la fin
-  const rotv = sm(1.6, 5.2, sm_t), pink = sm(4.6, 6, sm_t);
+  const rotv = sm(1.6, 5.0, sm_t), pink = sm(5.0, 6, sm_t);
   U.uRot.value = rotv; U.uPink.value = pink;
   key.color.lerpColors(KEY0, KEY1, pink); key.intensity = (mobile ? 26 : 34) * (1 - pink * 0.35);
   pinkA.intensity = pink * 3.2; pinkB.intensity = pink * 2.2;
