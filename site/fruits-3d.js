@@ -90,7 +90,7 @@ const stone = pbr('dark_wood', [1.2, 0.6], { color: 0x5a463a, roughness: 0.7 });
 const ledge = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.9, 0.8), stone); ledge.position.set(0, TOP - 0.45, -0.1); ledge.receiveShadow = true; sc.add(ledge);
 const wall = new THREE.Mesh(new THREE.PlaneGeometry(14, 8), new THREE.MeshStandardMaterial({ color: 0x0b0807, roughness: 1 })); wall.position.set(0, 2, -1.2); wall.receiveShadow = true; sc.add(wall);
 // le velours : posé sur la corniche à gauche, retombe en plis devant
-const velvet = new THREE.MeshPhysicalMaterial({ color: 0x1e0309, roughness: 1, sheen: 0.45, sheenColor: new THREE.Color(0x6a1a30), sheenRoughness: 0.35, side: THREE.DoubleSide });
+const velvet = new THREE.MeshPhysicalMaterial({ color: 0x3c0711, roughness: 1, sheen: 0.25, sheenColor: new THREE.Color(0x5a1022), sheenRoughness: 0.3, side: THREE.DoubleSide, envMapIntensity: 0.1 });
 {
   const g = new THREE.PlaneGeometry(1.25, 1.3, 90, 90), p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
@@ -233,7 +233,7 @@ function loop(now) {
   key.color.lerpColors(KEY0, KEY1, pink); key.intensity = (mobile ? 26 : 34) * (1 - pink * 0.35);
   pinkA.intensity = pink * 3.2; pinkB.intensity = pink * 2.2;
   sc.background.lerpColors(BG0, BG1, pink * 0.8); fogC.lerpColors(BG0, BG1, pink); sc.fog.color.copy(fogC); sc.fog.density = 0.12 + pink * 0.18;
-  velvet.sheenColor.setRGB(0.42 + pink * 0.5, 0.1 + pink * 0.25, 0.19 + pink * 0.35);
+  velvet.sheenColor.setRGB(0.35 + pink * 0.5, 0.06 + pink * 0.25, 0.13 + pink * 0.35);
   bloom.strength = 0.35 + pink * 0.45; R.toneMappingExposure = 1.05 + pink * 0.12;
   window.FF_STATE && window.FF_STATE(STATES[Math.min(STATES.length - 1, Math.round(rotv * 4) + (pink > .5 ? 1 : 0))]);
   if (flameS) { const k = 1 + Math.sin(T * 13) * .06 + Math.sin(T * 7.3) * .05; flameS.scale.y = 0.052 * k; rim.intensity = 1.1 + Math.sin(T * 11) * .15; }
