@@ -114,7 +114,7 @@
     // D. la nuit : Paradise derrière le rideau rouge
     ".ff-night{height:220vh;background:#2a0207}",
     ".ff-night .st{position:sticky;top:0;height:100vh;overflow:hidden;background:#2a0207}",
-    ".ff-night .curt{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#3d020b 0,#7d0a1c 3.5%,#a5132a 5%,#6a0716 7.5%,#3d020b 10%);transition:none}",
+    ".ff-night .curt{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,0,4,.55),rgba(255,80,100,.08) 18%,rgba(20,0,4,.6) 30%,rgba(255,90,110,.1) 44%,rgba(20,0,4,.55) 58%,rgba(255,80,100,.08) 72%,rgba(20,0,4,.6) 86%,rgba(255,90,110,.06)) 0 0/38% 100%,url(https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_diff_1k.jpg) 0 0/420px,#8c0b20;background-blend-mode:normal,multiply,normal}",
     ".ff-night .curt.l{right:50%;transform-origin:left}",
     ".ff-night .curt.r{left:50%;transform-origin:right}",
     ".ff-night .curt:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 20%,transparent 75%,rgba(0,0,0,.5))}",
@@ -214,7 +214,7 @@
     + "<div class='tk'><div class='c'>FREE EDEN<br>DALLAS, TX<br>* PARADISE *</div><hr>"
     + "<div class='l'><span>1 FRUIT NAME</span><span>REQ</span></div><div class='l'><span>1 JOB, FREE EDEN</span><span>REQ</span></div><div class='l'><span>1 APPROVAL, APPLE</span><span>PENDING</span></div><div class='l'><span>FOOD RULES</span><span>INCL</span></div><div class='l'><span>RULES ABOUT MEN</span><span>INCL</span></div><hr>"
     + "<div class='l'><span>TOTAL</span><span>EVERYTHING</span></div><hr><div class='c'>NO REFUNDS<br>NO EXCHANGES</div><div class='bar'></div><span class='pen'>welcome, pumpkin</span></div></div></div>";
-  var PAR = "<div class='ff-film ff-night'><div class='st'><div class='stage'><img src='" + FILM.coven + "' alt=''></div><div class='glit'></div><div class='curt l'></div><div class='curt r'></div>"
+  var PAR = "<div class='ff-film ff-night'><div class='st'><div class='stage'><img src='" + FILM.coven + "' alt=''></div><div class='curt l'></div><div class='curt r'></div>"
     + "<div class='ttl'>paradise</div>"
     + "<div class='credits'><span class='sc2'>after closing · the coven’s chant</span><p class='ch'>goat’s milk · thigh gaps · rose petals · bone casts</p><span class='hand'>from the film</span></div></div></div>";
   S.forEach(function (s, i) {
