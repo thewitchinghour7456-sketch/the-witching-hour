@@ -90,14 +90,14 @@ const stone = pbr('dark_wood', [1.2, 0.6], { color: 0x5a463a, roughness: 0.7 });
 const ledge = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.9, 0.8), stone); ledge.position.set(0, TOP - 0.45, -0.1); ledge.receiveShadow = true; sc.add(ledge);
 const wall = new THREE.Mesh(new THREE.PlaneGeometry(14, 8), new THREE.MeshStandardMaterial({ color: 0x0b0807, roughness: 1 })); wall.position.set(0, 2, -1.2); wall.receiveShadow = true; sc.add(wall);
 // le velours : posé sur la corniche à gauche, retombe en plis devant
-const velvet = new THREE.MeshPhysicalMaterial({ color: 0x2a0610, roughness: 0.9, sheen: 0.7, sheenColor: new THREE.Color(0x8a2a44), sheenRoughness: 0.5, side: THREE.DoubleSide });
+const velvet = new THREE.MeshPhysicalMaterial({ color: 0x1e0309, roughness: 1, sheen: 0.45, sheenColor: new THREE.Color(0x6a1a30), sheenRoughness: 0.35, side: THREE.DoubleSide });
 {
   const g = new THREE.PlaneGeometry(1.25, 1.3, 90, 90), p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), y = p.getY(i); // y de +0.65 (fond) à -0.65 (bas du pli)
     const u = (0.65 - y); // distance depuis le fond
     let X = x, Y, Z;
-    const lay = 0.62; // longueur posée sur le dessus
+    const lay = 0.8; // longueur posée sur le dessus
     if (u < lay) { Y = TOP + 0.004 + Math.sin(x * 9) * 0.006 * (u / lay); Z = -0.48 + u; }
     else { const d = u - lay; const bend = Math.min(1, d / 0.08); Y = TOP + 0.004 - d * (0.95 + 0.05 * bend); Z = -0.48 + lay + 0.03 * Math.sin(Math.min(d, 0.08) / 0.08 * Math.PI / 2) + Math.sin(x * 14 + d * 3) * 0.022 * Math.min(1, d * 6); }
     p.setXYZ(i, X - 0.35, Y, Z);
@@ -166,7 +166,7 @@ function pearls() {
   // un rang de perles qui part du plat et retombe par-dessus le bord
   const cv = new THREE.CatmullRomCurve3([V(-0.02, TOP + 0.16, -0.12), V(0.06, TOP + 0.05, -0.02), V(0.16, TOP + 0.004, 0.12), V(0.12, TOP + 0.003, 0.26), V(0.2, TOP - 0.004, 0.3), V(0.23, TOP - 0.12, 0.305), V(0.19, TOP - 0.22, 0.31)]);
   const L = cv.getLength(), N = Math.floor(L / 0.0105);
-  const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0048, 16, 12), new THREE.MeshPhysicalMaterial({ color: 0xcfc4b6, roughness: .28, clearcoat: .6 }), N);
+  const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0048, 16, 12), new THREE.MeshPhysicalMaterial({ color: 0x9e9488, roughness: .3, clearcoat: .5 }), N);
   const d = new THREE.Object3D(); for (let i = 0; i < N; i++) { d.position.copy(cv.getPointAt(i / N)); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }
   im.castShadow = true; return im;
 }
@@ -197,7 +197,7 @@ Promise.all(['food_apple_01', 'food_pomegranate_01', 'food_pears_asian_01', 'lem
 
 // ---------- caméra ----------
 const K = [
-  { p: V(0.0, TOP + 0.3, 1.3), l: V(0.02, TOP + 0.08, -0.12) },           // 0 la nature morte entière
+  { p: V(0.08, TOP + 0.24, 1.12), l: V(0.06, TOP + 0.09, -0.12) },           // 0 la nature morte entière
   { p: V(-0.62, TOP + 0.22, 0.85), l: V(0.05, TOP + 0.08, -0.1) },         // 1 le marché
   { p: V(0.3, TOP + 0.14, 0.5), l: V(0.0, TOP + 0.08, -0.08) },            // 2 la pomme et la figue
   { p: V(-0.4, TOP + 0.3, 0.32), l: V(-0.07, TOP + 0.17, -0.2) },          // 3 la grenade sur la coupe
@@ -233,7 +233,7 @@ function loop(now) {
   key.color.lerpColors(KEY0, KEY1, pink); key.intensity = (mobile ? 26 : 34) * (1 - pink * 0.35);
   pinkA.intensity = pink * 3.2; pinkB.intensity = pink * 2.2;
   sc.background.lerpColors(BG0, BG1, pink * 0.8); fogC.lerpColors(BG0, BG1, pink); sc.fog.color.copy(fogC); sc.fog.density = 0.12 + pink * 0.18;
-  velvet.sheenColor.setRGB(0.54 + pink * 0.4, 0.16 + pink * 0.2, 0.27 + pink * 0.3);
+  velvet.sheenColor.setRGB(0.42 + pink * 0.5, 0.1 + pink * 0.25, 0.19 + pink * 0.35);
   bloom.strength = 0.35 + pink * 0.45; R.toneMappingExposure = 1.05 + pink * 0.12;
   window.FF_STATE && window.FF_STATE(STATES[Math.min(STATES.length - 1, Math.round(rotv * 4) + (pink > .5 ? 1 : 0))]);
   if (flameS) { const k = 1 + Math.sin(T * 13) * .06 + Math.sin(T * 7.3) * .05; flameS.scale.y = 0.052 * k; rim.intensity = 1.1 + Math.sin(T * 11) * .15; }
