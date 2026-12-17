@@ -1,0 +1,350 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0",
+    "extras": {
+      "author": "The Hunt Museum (https://sketchfab.com/TheHuntMuseum)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/lapis-lazuli-tazza-7a594b2f727c4c579e6b0baf0b9afd6c",
+      "title": "Lapis Lazuli Tazza"
+    }
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 239277,
+      "bufferView": 0,
+      "byteOffset": 0
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 142812,
+      "bufferView": 0,
+      "byteOffset": 478556
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5125,
+      "count": 342750,
+      "bufferView": 0,
+      "byteOffset": 764180
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 50350,
+      "normalized": true,
+      "bufferView": 1,
+      "byteOffset": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 50350,
+      "max": [
+        32623,
+        32767,
+        25439
+      ],
+      "min": [
+        -32623,
+        -32767,
+        -25439
+      ],
+      "normalized": true,
+      "bufferView": 1,
+      "byteOffset": 4
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 50350,
+      "normalized": true,
+      "bufferView": 1,
+      "byteOffset": 12
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 26973,
+      "normalized": true,
+      "bufferView": 2,
+      "byteOffset": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 26973,
+      "max": [
+        32763,
+        32767,
+        3504
+      ],
+      "min": [
+        -32763,
+        -32767,
+        -3504
+      ],
+      "normalized": true,
+      "bufferView": 2,
+      "byteOffset": 4
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 71355,
+      "normalized": true,
+      "bufferView": 3,
+      "byteOffset": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 71355,
+      "max": [
+        32767,
+        32631,
+        23470
+      ],
+      "min": [
+        -32767,
+        -32631,
+        -23470
+      ],
+      "normalized": true,
+      "bufferView": 3,
+      "byteOffset": 4
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 2135180,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2135180,
+      "byteLength": 805600,
+      "byteStride": 16,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2940780,
+      "byteLength": 323676,
+      "byteStride": 12,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3264456,
+      "byteLength": 856260,
+      "byteStride": 12,
+      "target": 34962
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "source": 0,
+      "sampler": 0
+    }
+  ],
+  "images": [
+    {
+      "mimeType": "image/jpeg",
+      "uri": "baseColor.jpg"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "tazza.bin",
+      "byteLength": 4120716
+    }
+  ],
+  "materials": [
+    {
+      "name": "CG_020_Lapis_Lazuli_Tazzamaterial_0",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "roughnessFactor": 0.19694993356170232,
+        "metallicFactor": 0,
+        "baseColorTexture": {
+          "index": 0
+        }
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.08380977922980336
+        }
+      }
+    },
+    {
+      "name": "aiStandardSurface1SG",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.03239364931695277,
+          0.05387908999381441,
+          0.00045302948052474557,
+          1
+        ],
+        "roughnessFactor": 0.020187490095207927
+      }
+    },
+    {
+      "name": "aiStandardSurface2SG",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.037599950591478616,
+          0.06251138330072868,
+          0.0005317436532623994,
+          1
+        ],
+        "roughnessFactor": 0.12380685350660126
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.4556204361765674
+        }
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Object_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 3,
+            "POSITION": 4,
+            "TEXCOORD_0": 5
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    },
+    {
+      "name": "Object_2",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 6,
+            "POSITION": 7
+          },
+          "mode": 4,
+          "material": 1,
+          "indices": 1
+        }
+      ]
+    },
+    {
+      "name": "Object_3",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 8,
+            "POSITION": 9
+          },
+          "mode": 4,
+          "material": 2,
+          "indices": 2
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Object_2",
+      "translation": [
+        1.1032218933105469,
+        6.903358459472655,
+        2.3571052551269545
+      ],
+      "rotation": [
+        -0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        87.16790390014648,
+        87.16790390014648,
+        87.16790390014648
+      ],
+      "mesh": 0
+    },
+    {
+      "name": "Object_4",
+      "translation": [
+        1.5777301788330078,
+        -59.42905044555664,
+        1.0785846710204947
+      ],
+      "rotation": [
+        -0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        42.94927787780762,
+        42.94927787780762,
+        42.94927787780762
+      ],
+      "mesh": 1
+    },
+    {
+      "name": "Object_5",
+      "translation": [
+        1.3450660705566406,
+        11.759517669677734,
+        0.7294425964355495
+      ],
+      "rotation": [
+        -0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        89.28665542602539,
+        89.28665542602539,
+        89.28665542602539
+      ],
+      "mesh": 2
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Sketchfab_Scene",
+      "nodes": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "KHR_materials_specular",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "KHR_mesh_quantization"
+  ]
+}
