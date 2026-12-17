@@ -93,7 +93,7 @@
     ".ff-girls figcaption{margin-top:16px;font:400 24px 'Homemade Apple',cursive;color:" + PK + ";transform:rotate(-2deg)}",
     ".ff-girls .note{font:400 17px/1.7 'Homemade Apple',cursive;color:" + PK + ";max-width:360px;text-align:right}",
     // C. paradise : le coven aux bougies, plein écran, voile rose
-    ".ff-par{height:150vh;background:#1a0910}",
+    ".ff-par{height:150vh;background:#1a0910;overflow:visible!important}",
     ".ff-par .st{position:sticky;top:0;height:100vh;overflow:hidden}",
     ".ff-par .st img{position:absolute;inset:0;width:100%;height:100%;filter:saturate(1.05)}",
     ".ff-par .st:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,9,16,.2),rgba(26,9,16,.05) 40%,rgba(60,8,30,.75));mix-blend-mode:normal}",
