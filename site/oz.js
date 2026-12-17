@@ -4,6 +4,8 @@
   var b = document.getElementById("p" + ID); if (!b) return;
   var c = b.querySelector(".corps"); if (!c) return;
   var paras = Array.prototype.slice.call(c.querySelectorAll("p")).map(function (p) { return p.textContent.replace(/\s+/g, " ").trim(); });
+  var RETOUCHES = [[", which I’ve always found very satisfying.", "."], [" Fans have been arguing about it for a century.", ""], [" It’s short, it’s stranger than the film, and the witches are much better.", " It’s short and stranger than the film."]];
+  paras = paras.map(function (t) { RETOUCHES.forEach(function (r) { t = t.split(r[0]).join(r[1]); }); return t; });
   function norm(x) { return x.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"'); }
   function trouve(d) { for (var i = 0; i < paras.length; i++) if (norm(paras[i]).indexOf(norm(d)) === 0) return paras[i]; return null; }
   var T = { salut: trouve("Gather round"), chapo: trouve("Most of us met"), quatre: trouve("In the book there"), ouest: trouve("The Wicked Witch of the West"), fonte: trouve("That's how it ends"), glinda: trouve("And then there"), gage: trouve("Good witches"), livre: trouve("The book itself"), carte: trouve("Baum's publisher"), film: trouve("A lot of what we"), lire: trouve("The book is in"), q: trouve("Which witch") };
