@@ -130,14 +130,14 @@ const flames = [];
 const bulbs = [];
 {
   const bm = new THREE.MeshBasicMaterial({ color: 0xffd9a0 });
-  [[-1.1, 1.0, 0.18, -1.14], [-0.2, 1.25, 0.22, -1.15]].forEach(([x0, x1, sag, z], k) => {
-    const y0 = TOP + 0.95 + k * 0.12, N = 26;
+  [[-1.1, 0.9, 0.12, -1.14], [-0.4, 1.25, 0.15, -1.15]].forEach(([x0, x1, sag, z], k) => {
+    const y0 = TOP + 0.62 + k * 0.1, N = 26;
     for (let i = 0; i <= N; i++) { const u = i / N, x = x0 + (x1 - x0) * u, y = y0 - Math.sin(u * Math.PI) * sag; const b = new THREE.Mesh(new THREE.SphereGeometry(0.009, 8, 6), bm.clone()); b.position.set(x, y, z); sc.add(b); bulbs.push(b); }
     const cv = new THREE.CatmullRomCurve3(Array.from({ length: 12 }, (_, i) => { const u = i / 11; return V(x0 + (x1 - x0) * u, y0 - Math.sin(u * Math.PI) * sag + 0.004, z - 0.005); }));
     sc.add(new THREE.Mesh(new THREE.TubeGeometry(cv, 60, 0.0018, 4), new THREE.MeshBasicMaterial({ color: 0x1a120c })));
   });
 }
-const neon = new THREE.Group(); neon.position.set(0.12, TOP + 0.62, -1.15);
+const neon = new THREE.Group(); neon.position.set(0.05, TOP + 0.36, -1.15);
 {
   const R = 0.2, pts = []; for (let i = 0; i < 5; i++) { const a = Math.PI / 2 + i * 4 * Math.PI / 5; pts.push(V(Math.cos(a) * R, Math.sin(a) * R, 0)); } pts.push(pts[0].clone());
   const nm = new THREE.MeshBasicMaterial({ color: 0xff4d8a, transparent: true, opacity: 0 });
@@ -145,7 +145,7 @@ const neon = new THREE.Group(); neon.position.set(0.12, TOP + 0.62, -1.15);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(R * 1.08, 0.0045, 6, 96), nm); neon.add(ring);
   neon.userData.m = nm; sc.add(neon);
 }
-const neonL = new THREE.PointLight(0xff4d8a, 0, 2.2, 1.6); neonL.position.set(0.12, TOP + 0.62, -1.0); sc.add(neonL);
+const neonL = new THREE.PointLight(0xff4d8a, 0, 2.2, 1.6); neonL.position.set(0.05, TOP + 0.36, -1.0); sc.add(neonL);
 
 // ---------- les fruits faits à la main (figues, cerises, citrouille, perles) ----------
 function fig(col = 0x3b1a33) {
@@ -245,8 +245,8 @@ const K = [
   { p: V(-0.62, TOP + 0.36, 0.62), l: V(-0.06, TOP + 0.15, -0.2) },        // 4 la grenade sur la coupe
   { p: V(0.58, TOP + 0.06, 0.62), l: V(0.3, TOP + 0.02, 0.18) },           // 5 les cerises
   { p: V(-0.5, TOP + 0.1, 0.55), l: V(-0.2, TOP + 0.04, 0.1) },            // 6 vanité : les figues, le raisin
-  { p: V(0.05, TOP + 0.22, 0.7), l: V(0.34, TOP + 0.05, -0.16) },          // 7 verdict, tout pourrit
-  { p: V(0.02, TOP + 0.55, 1.25), l: V(0.02, TOP + 0.04, -0.12) }          // 8 fin, dans le rose
+  { p: V(-0.15, TOP + 0.26, 0.95), l: V(0.15, TOP + 0.16, -0.5) },          // 7 verdict, tout pourrit
+  { p: V(0.02, TOP + 0.32, 1.45), l: V(0.03, TOP + 0.2, -0.6) }            // 8 fin, dans le rose
 ];
 const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const look = V(0, 1, 0);
