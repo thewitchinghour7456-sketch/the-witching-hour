@@ -64,44 +64,64 @@
     ".ff-src h4{column-span:all;margin:0 0 18px;font:400 40px/1 'Princess Sofia',serif;color:" + PK + "}",
     ".ff-src p{margin:0 0 10px;break-inside:avoid}",
     ".ff-src a{color:" + IV + "}",
-    // passages 2D : l'univers du film
-    ".ff-film{position:relative;z-index:2;overflow:hidden;pointer-events:auto}",
-    ".ff-film img{display:block;object-fit:cover}",
-    ".ff-film .hand{font-family:'Homemade Apple',cursive;color:#7a1430}",
-    // A. free eden : la boutique, rose poudré du film
-    ".ff-eden{background:#e7b3b8;color:#3a0c18;padding:16vh 6vw 18vh;min-height:150vh}",
-    ".ff-eden:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background-image:url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")}",
-    ".ff-eden .ttl{position:relative;z-index:1;font:400 min(24vw,300px)/.8 'Princess Sofia',serif;color:#8e1d3a;margin:0 0 0 -0.04em;white-space:nowrap}",
-    ".ff-eden .sub{position:relative;z-index:1;display:block;margin:7vh 0 0 6px;font:500 13px/1.5 'EB Garamond',serif;letter-spacing:.32em;text-transform:uppercase;color:#6d2a38}",
-    ".ff-eden .room{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;margin-top:8vh;align-items:start}",
-    ".ff-eden .big{width:100%;aspect-ratio:4/5;box-shadow:0 30px 60px rgba(90,20,40,.25)}",
-    ".ff-eden .tag{position:absolute;width:34%;aspect-ratio:3/4;right:-6%;bottom:-10%;transform:rotate(7deg);box-shadow:0 24px 40px rgba(60,10,25,.35)}",
-    ".ff-eden .side{display:flex;flex-direction:column;gap:5vh;padding-top:12vh}",
-    ".ff-eden .side p{margin:0;font-size:21px;line-height:1.55;color:#3a0c18;max-width:420px}",
-    ".ff-eden .mall{width:78%;aspect-ratio:3/4;margin-left:18%}",
-    ".ff-eden .charm{position:absolute;z-index:1;right:7vw;top:10vh;width:min(24vw,340px);aspect-ratio:1/1;border-radius:50%;box-shadow:0 24px 50px rgba(90,20,40,.3)}",
-    ".ff-eden .cn{position:absolute;z-index:1;right:7vw;top:calc(10vh + min(24vw,340px) + 22px);font-size:17px;line-height:1.7;transform:rotate(-4deg);text-align:right}",
-    ".ff-eden .n{font-size:17px;transform:rotate(-3deg);display:block;line-height:1.7}",
-    // B. les fruits : quatre portraits, des étiquettes à la main
-    ".ff-girls{background:#1a0910;padding:16vh 5vw 18vh}",
-    ".ff-girls .hd{display:flex;justify-content:space-between;align-items:end;margin-bottom:7vh}",
-    ".ff-girls h4{margin:0;font:400 min(9vw,110px)/.9 'Princess Sofia',serif;color:" + PK + "}",
-    ".ff-girls .row{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw}",
+    // passages 2D : l'univers du film, mis en page comme un magazine
+    ".ff-film{position:relative;z-index:2;pointer-events:auto;color:#EDE3CF}",
+    ".ff-film img{display:block;max-width:none}",
+    ".ff-film .hand{font-family:'Homemade Apple',cursive;color:" + PK + ";font-weight:400}",
+    ".ff-film svg.ink{position:absolute;overflow:visible;pointer-events:none;z-index:4}",
+    ".ff-film svg.ink path{fill:none;stroke:" + PK + ";stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1.6s ease}",
+    ".ff-film.vu svg.ink path{stroke-dashoffset:0}",
+    ".ff-film mark{background:linear-gradient(transparent 56%,rgba(242,160,184,.85) 56%,rgba(242,160,184,.85) 90%,transparent 90%);color:inherit}",
+    ".ff-film .sc{font:500 12px/1.4 'EB Garamond',serif;letter-spacing:.32em;text-transform:uppercase;color:#c9a9b0}",
+    // A. free eden : texte à gauche, planche de photos à droite
+    ".ff-eden{background:#14060b url(https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_diff_1k.jpg) 0 0/520px;background-blend-mode:multiply;padding:16vh 6vw 14vh}",
+    ".ff-eden:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(120,20,50,.35),rgba(20,6,11,.85) 70%);pointer-events:none}",
+    ".ff-eden .in{position:relative;z-index:2;max-width:1360px;margin:0 auto;display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:5vw}",
+    ".ff-eden .ttl{font:400 min(13vw,190px)/.82 'Princess Sofia',serif;color:" + PK + ";margin:0 0 4vh;white-space:nowrap}",
+    ".ff-eden p{font:400 21px/1.62 'EB Garamond',serif;margin:0 0 1em}",
+    ".ff-eden .pull{font:400 clamp(34px,3.4vw,52px)/1.08 'EB Garamond',serif;color:#fff;margin:44px 0 8px;letter-spacing:-.015em}",
+    ".ff-eden .qui{margin:0 0 40px}",
+    ".ff-eden .board{position:relative;min-height:1080px}",
+    ".ff-eden figure{position:absolute;margin:0}",
+    ".ff-eden figure img{width:100%;box-shadow:0 30px 60px rgba(0,0,0,.6)}",
+    ".ff-eden figcaption{font:400 13px/1.4 'EB Garamond',serif;color:#b9a8a6;margin-top:10px}",
+    ".ff-eden .f1{left:4%;top:0;width:48%;transform:rotate(-3deg)}",
+    ".ff-eden .f2{left:58%;top:8%;width:34%;transform:rotate(5deg)}",
+    ".ff-eden .f3{left:40%;top:46%;width:40%;transform:rotate(-2deg)}",
+    ".ff-eden .f4{left:0;top:62%;width:34%;transform:rotate(4deg)}",
+    ".ff-eden .t{position:absolute;z-index:5;font-size:19px;line-height:1.35;transform:rotate(-6deg);white-space:nowrap}",
+    // B. les fruits : la fiche de casting, des noms de fleurs barrés
+    ".ff-girls{background:#12050a;padding:14vh 6vw 16vh}",
+    ".ff-girls .in{max-width:1360px;margin:0 auto}",
+    ".ff-girls .hd{display:grid;grid-template-columns:1fr minmax(0,520px);gap:5vw;align-items:end;margin-bottom:9vh}",
+    ".ff-girls h4{margin:0;font:400 min(12vw,170px)/.85 'Princess Sofia',serif;color:" + PK + "}",
+    ".ff-girls .was{font:400 clamp(26px,2.6vw,38px)/1.3 'EB Garamond',serif;color:#9d8a8d;margin:0}",
+    ".ff-girls .was s{text-decoration:none;background:linear-gradient(transparent 52%," + PK + " 52%," + PK + " 60%,transparent 60%)}",
+    ".ff-girls .now{display:block;font:400 26px/1.4 'Homemade Apple',cursive;color:" + PK + ";transform:rotate(-2deg);margin-top:10px}",
+    ".ff-girls .row{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4vw}",
     ".ff-girls figure{margin:0;position:relative}",
-    ".ff-girls figure img{width:100%;aspect-ratio:3/4.3;filter:saturate(.92) contrast(1.05)}",
-    ".ff-girls figure:nth-child(2n){transform:translateY(9vh)}",
-    ".ff-girls figcaption{margin-top:16px;font:400 24px 'Homemade Apple',cursive;color:" + PK + ";transform:rotate(-2deg)}",
-    ".ff-girls .note{font:400 17px/1.7 'Homemade Apple',cursive;color:" + PK + ";max-width:360px;text-align:right}",
-    // C. paradise : le coven aux bougies, plein écran, voile rose
-    ".ff-par{height:150vh;background:#1a0910;overflow:visible!important}",
+    ".ff-girls figure:nth-child(2n){margin-top:12vh}",
+    ".ff-girls .num{display:block;font:400 104px/.9 'EB Garamond',serif;color:transparent;-webkit-text-stroke:1.2px " + PK + ";margin-bottom:-24px;position:relative;z-index:2}",
+    ".ff-girls figure img{width:100%;aspect-ratio:3/4.2;object-fit:cover;box-shadow:0 26px 50px rgba(0,0,0,.6)}",
+    ".ff-girls figcaption{font:400 15px/1.5 'EB Garamond',serif;color:#b9a8a6;margin-top:14px}",
+    // C. les règles de paradise : numéros pleins
+    ".ff-rules{background:#12050a;padding:6vh 6vw 16vh}",
+    ".ff-rules .in{max-width:1180px;margin:0 auto}",
+    ".ff-rules h4{font:400 clamp(44px,5vw,76px)/1 'Princess Sofia',serif;color:" + PK + ";margin:0 0 12px}",
+    ".ff-rules .grid{display:grid;grid-template-columns:1fr 1fr;gap:52px 64px;margin-top:56px}",
+    ".ff-rules .r{position:relative;padding-left:96px}",
+    ".ff-rules .nb{position:absolute;left:0;top:4px;width:72px;height:72px;background:" + PK + ";color:#12050a;font:400 60px/72px 'EB Garamond',serif;text-align:center}",
+    ".ff-rules .r p{font:400 19px/1.58 'EB Garamond',serif;margin:0}",
+    ".ff-rules .r b{display:block;font:500 12px/1.4 'EB Garamond',serif;letter-spacing:.3em;text-transform:uppercase;color:#c9a9b0;margin-bottom:8px;font-weight:400}",
+    // D. paradise : plein écran annoté
+    ".ff-par{height:170vh;background:#12050a}",
     ".ff-par .st{position:sticky;top:0;height:100vh;overflow:hidden}",
-    ".ff-par .st img{position:absolute;inset:0;width:100%;height:100%;filter:saturate(1.05)}",
-    ".ff-par .st:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,9,16,.2),rgba(26,9,16,.05) 40%,rgba(60,8,30,.75));mix-blend-mode:normal}",
-    ".ff-par .veil{position:absolute;inset:0;background:#ff7aa6;mix-blend-mode:soft-light;opacity:.55;z-index:1}",
-    ".ff-par .chant{position:absolute;left:6vw;bottom:12vh;z-index:2;font:400 min(5.4vw,64px)/1.15 'Princess Sofia',serif;color:#ffd2df;max-width:70vw;text-shadow:0 2px 30px rgba(40,0,15,.6)}",
-    ".ff-par .who{position:absolute;right:6vw;bottom:13vh;z-index:2;font:400 17px 'Homemade Apple',cursive;color:#ffd2df;transform:rotate(-3deg)}",
-    ".ff-par .sc2{position:absolute;left:6vw;top:6vh;z-index:2;font:500 12px 'EB Garamond',serif;letter-spacing:.32em;text-transform:uppercase;color:#ffd2df}",
-    "@media (max-width:760px){.ff-eden .room{grid-template-columns:1fr}.ff-eden .side{padding-top:6vh}.ff-girls .row{grid-template-columns:1fr 1fr}.ff-girls .hd{flex-direction:column;align-items:start;gap:16px}.ff-girls .note{text-align:left}}",
+    ".ff-par .st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}",
+    ".ff-par .st:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,5,10,.35),rgba(18,5,10,0) 30%,rgba(18,5,10,.15) 55%,rgba(18,5,10,.92))}",
+    ".ff-par .tx{position:absolute;z-index:3;left:6vw;bottom:9vh;max-width:min(860px,80vw)}",
+    ".ff-par .chant{font:400 clamp(38px,4.6vw,72px)/1.06 'EB Garamond',serif;color:#fff;letter-spacing:-.015em;margin:12px 0 0}",
+    ".ff-par .t{position:absolute;z-index:5;font-size:19px;transform:rotate(-5deg);white-space:nowrap}",
+    "@media (max-width:760px){.ff-eden .in,.ff-girls .hd{grid-template-columns:1fr}.ff-eden .board{min-height:900px}.ff-girls .row,.ff-rules .grid{grid-template-columns:1fr 1fr}.ff-rules .grid{grid-template-columns:1fr}.ff-par .t{display:none}}",
     "@media (max-width:760px){.ff-col{margin:0 22px}.ff-col h3{font-size:44px}.ff-col p{font-size:17.5px}.ff-hero h1{left:22px;font-size:16vw}.ff-hero .top,.ff-hero .n1,.ff-hero .cue{left:22px}.ff-end{grid-template-columns:1fr;padding:22vh 22px 12vh}.ff-src{padding:0 22px 12vh}.ff-stage .cartel{bottom:16px}.ff-stage .room{right:20px}}"
   ].join("\n");
   document.head.appendChild(css);
@@ -159,15 +179,50 @@
   var FILM = {
     fitting: PI("be/8f/f9/be8ff95e93e41a44328b46ee2264d7b9"), tag: PI("d8/25/b8/d825b81b22da9b497f5532c9047fc01f"), mall: PI("e9/af/34/e9af34ca3bf818176e83c04747fcbf60"), charm: PI("50/0a/70/500a704b73f3dc3450bc857bbe2956b6"),
     g1: PI("5d/28/16/5d2816cdee9278eb5a6d074e060d8529"), g2: PI("e3/65/9e/e3659ece67f22baa7b5027599197158d"), g3: PI("15/e8/da/15e8daae412a67f4439241028fd8ad14"), g4: PI("4a/a2/9a/4aa29ac573c9b58536b90ab12587a061"),
-    coven: PI("44/df/25/44df259e6713fe3799b7f98ab2e150f5")
+    coven: PI("44/df/25/44df259e6713fe3799b7f98ab2e150f5"), lights: PI("70/86/3e/70863e4b01aebf2b4beacf58b9a13380")
   };
+
+  // une flèche tracée à la main (svg), de (x1,y1) à (x2,y2) en px dans le repère du bloc
+  function ink(x1, y1, x2, y2, bend) {
+    var mx = (x1 + x2) / 2 + (bend || 30), my = (y1 + y2) / 2 - (bend || 30) * .6, a = Math.atan2(y2 - my, x2 - mx), L = Math.hypot(x2 - x1, y2 - y1) * 1.4 + 60;
+    var h1 = [x2 - 13 * Math.cos(a - .45), y2 - 13 * Math.sin(a - .45)], h2 = [x2 - 13 * Math.cos(a + .45), y2 - 13 * Math.sin(a + .45)];
+    return "<svg class='ink' style='left:0;top:0;width:1px;height:1px'><path style='--l:" + L + "' d='M" + x1 + " " + y1 + " Q" + mx + " " + my + " " + x2 + " " + y2 + " M" + h1[0].toFixed(1) + " " + h1[1].toFixed(1) + " L" + x2 + " " + y2 + " L" + h2[0].toFixed(1) + " " + h2[1].toFixed(1) + "'/></svg>";
+  }
   var w = document.createElement("div"); w.className = "ff-w";
   var h = "<div class='ff-scene'><div class='ff-stage'><div class='vig'></div><div class='grain'></div><div class='load hand'>polishing the fruit…</div><div class='room sc'>the magic lantern</div><div class='cartel'><b>still life with forbidden fruit</b><span class='st'>fresh, Dallas, 2026</span></div></div>";
   h += "<div class='ff-flow'><section class='ff-hero' data-k='0'><div class='top'><span class='sc'>the witching hour</span></div><h1>the girls who<span>ate the apple</span></h1><span class='n1 hand'>a coven in a fitting room, and a very old verse</span><span class='cue'>scroll ↓</span></section>";
+  var EDEN = "<div class='ff-film ff-eden'><div class='in'><div><div class='ttl'>free eden</div><span class='sc'>dallas, texas · the store</span>"
+    + "<p style='margin-top:4vh'>The film never leaves the mall for long. Free Eden is the store where the Fruits work, and its logo is so close to the real Free People one that the Austin Chronicle said you recognise it immediately.</p>"
+    + "<p>Critics described it as a bubble of overpriced accessories, gingham, sequined boots and candy colours. The girls are very good at their job: they use the customers’ insecurities to sell them expensive clothes. After closing, the coven meets in the fitting rooms.</p>"
+    + "<div class='pull'>a <mark>Brandy Melville-meets-Anthropologie</mark> womenswear store</div><span class='sc qui'>Salon, on Free Eden</span>"
+    + "<p>Which, if you were a teenager anywhere near a mall in the last ten years, you can picture perfectly. Linen dresses you can’t afford, a candle that costs more than your lunch, and girls behind the counter who look like they know something you don’t.</p></div>"
+    + "<div class='board'><figure class='f1'><img src='" + FILM.fitting + "' alt=''><figcaption>a fitting room at Free Eden</figcaption></figure>"
+    + "<figure class='f2'><img src='" + FILM.tag + "' alt=''><figcaption>the tag, on sequins</figcaption></figure>"
+    + "<figure class='f3'><img src='" + FILM.lights + "' alt=''><figcaption>the back room, fairy lights</figcaption></figure>"
+    + "<figure class='f4'><img src='" + FILM.charm + "' alt=''><figcaption>the charm bracelets</figcaption></figure>"
+    + "<span class='hand t' style='left:56%;top:-4%'>the hanger is the altar</span>"
+    + "<span class='hand t' style='left:62%;top:41%'>fairy lights, like Lily’s basement</span>"
+    + "<span class='hand t' style='left:36%;top:92%'>little fruit charms. of course</span>"
+    + "</div></div></div>";
+  var GIRLS = "<div class='ff-film ff-girls'><div class='in'><div class='hd'><h4>the fruits</h4><div><p class='was'><s>bluebell</s>, <s>sweet pea</s>, <s>bleeding heart</s></p><span class='now'>apple, cherry, fig… and pumpkin</span></div></div>"
+    + "<div class='row'>" + [[FILM.g1, "lipstick before the shift"], [FILM.g2, "the scream"], [FILM.g3, "veiled for the ritual"], [FILM.g4, "a lighter in the dark"]].map(function (g, i) { return "<figure><span class='num'>0" + (i + 1) + "</span><img src='" + g[0] + "' alt=''><figcaption>" + g[1] + "</figcaption></figure>"; }).join("") + "</div></div></div>";
+  var RULES = "<div class='ff-film ff-rules'><div class='in'><span class='sc'>paradise · house rules</span><h4>how to become a fruit</h4>"
+    + "<div class='grid'>"
+    + "<div class='r'><span class='nb'>1</span><b>the name</b><p>You need a fruit name. Pumpkin gets in partly because hers is one, and apparently a pumpkin counts.</p></div>"
+    + "<div class='r'><span class='nb'>2</span><b>the job</b><p>You have to work at Free Eden. The coven and the store are the same thing.</p></div>"
+    + "<div class='r'><span class='nb'>3</span><b>the queen</b><p>You have to impress Apple, the self-appointed leader. She decides who comes in.</p></div>"
+    + "<div class='r'><span class='nb'>4</span><b>the body</b><p>Apple’s rules decide what you eat and when you’re allowed to see men. Sisterhood, but with a dress code for your whole life.</p></div>"
+    + "</div></div></div>";
+  var PAR = "<div class='ff-film ff-par'><div class='st'><img src='" + FILM.coven + "' alt=''>"
+    + "<span class='hand t' style='left:7vw;top:54vh'>candles, always candles</span>" 
+    + "<span class='hand t' style='right:9vw;top:12vh'>black lace veils</span>"
+    + "<div class='tx'><span class='sc'>paradise · after closing</span><p class='chant'>“goat’s milk, <mark>thigh gaps</mark>, rose petals, bone casts…”</p><span class='hand' style='display:block;margin-top:14px;font-size:18px'>the coven’s chant, in the film</span></div></div></div>";
   S.forEach(function (s, i) {
-    if (i === 6) h += "<div class='ff-film ff-par'><div class='st'><img src='" + FILM.coven + "' alt=''><div class='veil'></div><span class='sc2'>paradise · after closing</span><div class='chant'>goat’s milk, thigh gaps, rose petals, bone casts…</div><span class='who'>the coven’s chant</span></div></div>";
+    if (i === 6) h += PAR;
     h += "<section class='ff-sec " + s.side + "' data-k='" + s.k + "'><div class='ff-col'><span class='lat sc'>" + s.lat + "</span><span class='fr'>" + s.fr + "</span><h3>" + s.h + "</h3>" + s.p.map(function (x, i) { return /^<(span|blockquote)/.test(x) ? x : "<p" + (i === 0 ? " class='first'" : "") + ">" + x + "</p>"; }).join("") + (s.n ? "<span class='note hand'>" + s.n + "</span>" : "") + "</div></section>";
-    if (i === 0) h += "<div class='ff-film ff-eden'><div class='ttl'>free eden</div><span class='sub'>dallas, texas · a store that is definitely not free people</span><div class='room'><div style='position:relative'><img class='big' src='" + FILM.fitting + "' alt=''><img class='tag' src='" + FILM.tag + "' alt=''></div><div class='side'><p>By day it sells boho dresses, gingham and overpriced accessories. After closing, the fitting rooms are where the coven meets.</p><img class='mall' src='" + FILM.mall + "' alt=''></div></div><img class='charm' src='" + FILM.charm + "' alt=''><span class='hand cn'>the charm bracelets are little fruits.<br>of course they are</span></div>" + "<div class='ff-film ff-girls'><div class='hd'><h4>the fruits</h4><span class='note'>apple, cherry, fig. then pumpkin from the pretzel stand. and pickle, who isn’t there anymore</span></div><div class='row'><figure><img src='" + FILM.g1 + "' alt=''></figure><figure><img src='" + FILM.g2 + "' alt=''></figure><figure><img src='" + FILM.g3 + "' alt=''></figure><figure><img src='" + FILM.g4 + "' alt=''></figure></div></div>";
+    if (i === 0) h += EDEN;
+    if (i === 1) h += GIRLS;
+    if (i === 4) h += RULES;
   });
   h += "<section class='ff-end' data-k='6'><h3>so tell me, coven</h3><div><p class='q'>If you had to join a coven named after a fruit, which fruit would you be? And be honest, who would be your Apple?</p><span class='hand'>tell me in the replies</span></div></section>";
   h += "</div></div>";
@@ -199,6 +254,7 @@
     ["Paradise Lost and the apple", "https://www.npr.org/sections/thesalt/2017/04/30/526069512/paradise-lost-how-the-apple-became-the-for", "NPR"],
     ["Was it really an apple?", "https://www.livescience.com/what-was-forbidden-fruit-in-eden.html", "Live Science"],
     ["The coven’s chant", "https://www.npr.org/transcripts/nx-s1-5761317", "NPR"],
+    ["How to join the Fruits", "https://www.pluggedin.com/movie-reviews/forbidden-fruits-2026/", "Plugged In"],
     ["Film stills, Forbidden Fruits (2026), dir. Meredith Alloway, IFC / Shudder, via Pinterest", "https://www.pinterest.com/pin/1126744400546555343/", "1"],
     ["", "https://www.pinterest.com/pin/722616702756714653/", "2"], ["", "https://www.pinterest.com/pin/799389002654359489/", "3"], ["", "https://www.pinterest.com/pin/722616702758371641/", "4"], ["", "https://www.pinterest.com/pin/522910206756825707/", "5"], ["", "https://www.pinterest.com/pin/722616702756192342/", "6"], ["", "https://www.pinterest.com/pin/799389002654359524/", "7"], ["", "https://www.pinterest.com/pin/728527677262124465/", "8"], ["", "https://www.pinterest.com/pin/722616702756177482/", "9"],
     ["3D: Game Ready Fruit Asset Pack & Grapefruit", "https://sketchfab.com/meerschaumdigital", "Meerschaum Digital, CC BY 4.0"],
@@ -217,6 +273,8 @@
   // le cartel suit l'état de la nature morte
   var st = w.querySelector(".cartel .st");
   window.FF_STATE = function (s) { if (st.textContent !== s) st.textContent = s; };
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("vu"); }); }, { threshold: .25 });
+  Array.prototype.forEach.call(w.querySelectorAll(".ff-film"), function (el) { io.observe(el); });
   window.FF_SECS = Array.prototype.slice.call(w.querySelectorAll(".ff-flow section"));
   window.FF_STAGE = w.querySelector(".ff-stage");
   var m = document.createElement("script"); m.type = "module"; m.src = BASE + "site/fruits-3d.js"; document.body.appendChild(m);
