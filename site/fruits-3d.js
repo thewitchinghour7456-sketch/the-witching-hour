@@ -234,7 +234,7 @@ function loop(now) {
   pinkA.intensity = pink * 3.2; pinkB.intensity = pink * 2.2;
   sc.background.lerpColors(BG0, BG1, pink * 0.8); fogC.lerpColors(BG0, BG1, pink); sc.fog.color.copy(fogC); sc.fog.density = 0.12 + pink * 0.18;
   velvet.sheenColor.setRGB(0.35 + pink * 0.5, 0.06 + pink * 0.25, 0.13 + pink * 0.35);
-  bloom.strength = 0.35 + pink * 0.45; R.toneMappingExposure = 1.05 + pink * 0.12;
+  bloom.strength = 0.35 + pink * 0.15; R.toneMappingExposure = 1.05 + pink * 0.12;
   window.FF_STATE && window.FF_STATE(STATES[Math.min(STATES.length - 1, Math.round(rotv * 4) + (pink > .5 ? 1 : 0))]);
   if (flameS) { const k = 1 + Math.sin(T * 13) * .06 + Math.sin(T * 7.3) * .05; flameS.scale.y = 0.052 * k; rim.intensity = 1.1 + Math.sin(T * 11) * .15; }
   comp.render();
