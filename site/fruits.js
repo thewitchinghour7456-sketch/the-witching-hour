@@ -12,7 +12,7 @@
   for (var an = b; an && an !== document.body; an = an.parentElement) { var ov = getComputedStyle(an); if (/(hidden|auto|scroll)/.test(ov.overflowX + ov.overflowY)) { an.style.overflow = "visible"; an.style.overflowX = "clip"; } }
 
   var F = "https://cdn.jsdelivr.net/npm/@fontsource/";
-  [["EB Garamond", "eb-garamond/files/eb-garamond-latin-400-normal.woff2", "400"], ["EB Garamond", "eb-garamond/files/eb-garamond-latin-500-normal.woff2", "500"], ["Princess Sofia", "princess-sofia/files/princess-sofia-latin-400-normal.woff2", "400"], ["Homemade Apple", "homemade-apple/files/homemade-apple-latin-400-normal.woff2", "400"], ["Courier Prime", "courier-prime/files/courier-prime-latin-400-normal.woff2", "400"]].forEach(function (f) { try { var ff = new FontFace(f[0], "url(" + F + f[1] + ")", { weight: f[2] }); ff.load().then(function (x) { document.fonts.add(x); }); } catch (e) { } });
+  [["EB Garamond", "eb-garamond/files/eb-garamond-latin-400-normal.woff2", "400"], ["EB Garamond", "eb-garamond/files/eb-garamond-latin-500-normal.woff2", "500"], ["Princess Sofia", "princess-sofia/files/princess-sofia-latin-400-normal.woff2", "400"], ["Homemade Apple", "homemade-apple/files/homemade-apple-latin-400-normal.woff2", "400"], ["Courier Prime", "courier-prime/files/courier-prime-latin-400-normal.woff2", "400"], ["Permanent Marker", "permanent-marker/files/permanent-marker-latin-400-normal.woff2", "400"]].forEach(function (f) { try { var ff = new FontFace(f[0], "url(" + F + f[1] + ")", { weight: f[2] }); ff.load().then(function (x) { document.fonts.add(x); }); } catch (e) { } });
 
   var INK = "#0a0607", IV = "#EDE3CF", PK = "#F2A0B8", GR = "#9a8d85";
   var css = document.createElement("style");
@@ -126,8 +126,8 @@
     ".ff-shut .gate:before{content:'';position:absolute;left:50%;top:50%;width:220vh;height:220vw;transform:translate(-50%,-50%) rotate(90deg);background:url(https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron/corrugated_iron_diff_1k.jpg) 0 0/260px}",
     ".ff-shut .gate i{position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 38px,rgba(0,0,0,.35) 38px 40px,rgba(255,255,255,.18) 40px 41px),linear-gradient(180deg,rgba(0,0,0,.2),rgba(255,255,255,.06) 45%,rgba(0,0,0,.3))}",
     ".ff-shut .gate:after{content:'';position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(#55585d,#2a2c30)}",
-    ".ff-shut .sign{position:absolute;left:50%;bottom:16%;transform:translateX(-50%) rotate(-2deg);background:#fbfaf6;color:#222;padding:18px 26px;font:400 22px/1.3 'Homemade Apple',cursive;box-shadow:0 10px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .6s;text-align:center;white-space:nowrap}",
-    ".ff-shut .sign small{display:block;font:400 13px 'Courier Prime','Courier New',monospace;letter-spacing:.2em;margin-top:8px}",
+    ".ff-shut .sign{position:absolute;left:50%;bottom:16%;transform:translateX(-50%) rotate(-2deg);background:#fbfaf6;color:#222;padding:20px 30px 18px;font:400 30px/1.15 'Permanent Marker',cursive;color:#1a1a1a;box-shadow:0 10px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .6s;text-align:center;white-space:nowrap}",
+    ".ff-shut .sign small{display:block;font:400 19px/1.2 'Permanent Marker',cursive;margin-top:8px;color:#9e1b3c}",
     ".ff-shut .sign.on{opacity:1}",
     ".ff-rec .tk{clip-path:inset(0 0 100% 0);transition:clip-path 2.4s steps(14)}",
     ".ff-rec.vu .tk{clip-path:inset(0 0 -40px 0)}",
@@ -375,7 +375,7 @@
       "The butterfly is different. A caterpillar turning into a butterfly was a symbol of the soul rising after death, so the rot and the promise sit on the same ledge.",
       "And the museum’s own label says something I love: paintings like this one reminded you that eating could easily lead to sin. Basically, Eden on a stone ledge. Keep scrolling, the table is still here."]) + "</div></div></div></div>";
 
-  var SHUT = "<div class='ff-film ff-shut'><div class='st'><div class='gate'><i></i></div><div class='sign'>sorry, we’re closed<small>SEE YOU TOMORROW · 10AM</small></div></div></div>";
+  var SHUT = "<div class='ff-film ff-shut'><div class='st'><div class='gate'><i></i></div><div class='sign'>sorry, we’re closed<small>see you tomorrow, 10am</small></div></div></div>";
   var PAR = "<div class='ff-film ff-night'><div class='st'><div class='stage'><img src='" + FILM.coven + "' alt=''></div><div class='curt l'></div><div class='curt r'></div>"
     + "<div class='ttl'>paradise</div>"
     + "<div class='credits'><span class='sc2'>after closing · the coven’s chant</span><p class='ch'>goat’s milk · thigh gaps · rose petals · bone casts</p><span class='hand'>from the film</span></div><span class='more hand'>one last thing ↓</span></div></div>";
