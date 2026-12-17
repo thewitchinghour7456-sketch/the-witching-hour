@@ -151,6 +151,10 @@
     // sections pleines (la 3D est cachée derrière)
     ".ff-sec.solid{z-index:2;pointer-events:auto;overflow:hidden;background:#120509;min-height:0;padding:22vh 0 24vh}",
     ".ff-sec.solid:after{content:'';position:absolute;inset:-60px;background:var(--bg) 50% 50%/cover;filter:blur(16px) saturate(1.25) brightness(.42);z-index:-2}",
+    ".ff-sec.solid .side{position:absolute;left:7vw;top:50%;margin:0;width:min(40vw,640px);transform:translateY(-50%) rotate(-1.5deg)}",
+    ".ff-sec.solid .side img{width:100%;display:block;box-shadow:0 40px 90px rgba(0,0,0,.7)}",
+    ".ff-sec.solid .side figcaption{display:block;margin-top:14px;font-size:17px;transform:rotate(-2deg)}",
+    "@media (max-width:760px){.ff-sec.solid{flex-direction:column}.ff-sec.solid .side{position:static;transform:none;width:auto;margin:0 22px 8vh;order:-1}}",
     ".ff-shop .rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;margin-top:14vh;align-items:start}",
     ".ff-shop .rules h4{font-size:clamp(46px,5vw,84px);line-height:.95;margin-bottom:20px}",
     ".ff-shop .rules p{font:400 20px/1.6 'EB Garamond',serif;margin:0 0 1em}",
@@ -376,7 +380,7 @@
     + "<div class='credits'><span class='sc2'>after closing · the coven’s chant</span><p class='ch'>goat’s milk · thigh gaps · rose petals · bone casts</p><span class='hand'>from the film</span></div></div></div>";
 
   function sec(s, id) {
-    return "<section class='ff-sec " + s.side + (s.solid ? " solid" : "") + "'" + (s.solid ? " style='--bg:url(" + FILM.lights + ")'" : "") + " id='" + id + "'><div class='ff-col'><span class='lat sc'>" + s.lat + "</span><span class='fr'>" + s.fr + "</span><h3>" + s.h + "</h3>" + s.p.map(function (x, i) { return /^<(span|blockquote)/.test(x) ? x : "<p" + (i === 0 ? " class='first'" : "") + ">" + x + "</p>"; }).join("") + (s.n ? "<span class='note hand'>" + s.n + "</span>" : "") + "</div></section>";
+    return "<section class='ff-sec " + s.side + (s.solid ? " solid" : "") + "'" + (s.solid ? " style='--bg:url(" + FILM.lights + ")'" : "") + " id='" + id + "'><div class='ff-col'><span class='lat sc'>" + s.lat + "</span><span class='fr'>" + s.fr + "</span><h3>" + s.h + "</h3>" + s.p.map(function (x, i) { return /^<(span|blockquote)/.test(x) ? x : "<p" + (i === 0 ? " class='first'" : "") + ">" + x + "</p>"; }).join("") + (s.n ? "<span class='note hand'>" + s.n + "</span>" : "") + "</div>" + (s.solid ? "<figure class='side'><img src='" + FILM.lights + "' alt=''><figcaption class='hand'>the back room, in the film</figcaption></figure>" : "") + "</section>";
   }
   // l'ordre : la 3D ne revient que trois fois (début, vanité, fin en rose)
   h += sec(S[0], "ff-a0") + EDEN + sec(S[1], "ff-a1") + GIRLS + DZ + SIR + FAM + MIG + sec(S[2], "ff-a2") + SHUT + PAR + sec(S[3], "ff-a3");
