@@ -78,7 +78,7 @@
     ".ff-look .issue{font:500 12px/1.6 'EB Garamond',serif;letter-spacing:.3em;text-transform:uppercase;text-align:right}",
     ".ff-look .spread{display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;align-items:start}",
     ".ff-look .hero{position:relative}",
-    ".ff-look .hero img{width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 30px 70px rgba(0,0,0,.6)}",
+    ".ff-look .hero img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;box-shadow:0 30px 70px rgba(0,0,0,.6)}",
     ".ff-look .hero .tg{position:absolute;right:-5%;bottom:-6%;width:44%;aspect-ratio:4/5;object-fit:cover;transform:rotate(6deg);box-shadow:0 24px 50px rgba(0,0,0,.6)}",
     ".ff-look .copy p{font:400 20px/1.6 'EB Garamond',serif;margin:0 0 1em}",
     ".ff-look .copy .kick{font:500 12px/1.4 'EB Garamond',serif;letter-spacing:.3em;text-transform:uppercase;display:block;margin-bottom:18px}",
@@ -97,9 +97,8 @@
     ".ff-shop .row{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw}",
     ".ff-shop .look{position:relative}",
     ".ff-shop .look .p{width:100%;aspect-ratio:3/4;object-fit:cover}",
-    ".ff-shop .look .o{width:78%;aspect-ratio:1/1;object-fit:cover;margin:-14% 0 0 22%;position:relative;border:6px solid #f4ede4;box-shadow:0 20px 40px rgba(0,0,0,.55)}",
-    ".ff-shop .look:nth-child(2n) .o{margin-left:0;transform:rotate(-3deg)}",
-    ".ff-shop .look:nth-child(2n+1) .o{transform:rotate(3deg)}",
+    ".ff-shop .look .o{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;margin-top:1vw}",
+    "",
     ".ff-shop .lbl{display:flex;justify-content:space-between;border-top:1px solid rgba(237,227,207,.4);margin-top:16px;padding-top:10px;font:500 12px/1.4 'EB Garamond',serif;letter-spacing:.24em;text-transform:uppercase}",
     ".ff-shop .lbl b{font:400 18px 'Homemade Apple',cursive;letter-spacing:0;text-transform:none;color:#F2A0B8}",
     // C. le ticket de caisse
@@ -207,8 +206,8 @@
     ".ff-fam .film:nth-child(even){margin-top:12vh}",
     ".ff-fam .film img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}",
     ".ff-fam .film .yr{position:absolute;left:-.12em;top:-.58em;z-index:2;font:400 clamp(80px,10vw,160px)/1 'Princess Sofia',serif;color:#F2A0B8;text-shadow:0 6px 30px rgba(0,0,0,.6)}",
-    ".ff-fam .film .nm{display:flex;justify-content:space-between;border-top:1px solid rgba(237,227,207,.4);margin-top:14px;padding-top:10px;font:500 12px/1.4 'EB Garamond',serif;letter-spacing:.26em;text-transform:uppercase;color:#EDE3CF}",
-    ".ff-fam .film .nm b{font:400 17px 'Homemade Apple',cursive;letter-spacing:0;text-transform:none;color:#F2A0B8}",
+    ".ff-fam .film .nm{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font:400 28px/1.1 'EB Garamond',serif;color:#fff}",
+    ".ff-fam .film .nm b{font:400 17px 'Homemade Apple',cursive;color:#F2A0B8}",
     ".ff-fam .film p{margin:12px 0 0;max-width:600px;font:400 18px/1.55 'EB Garamond',serif;color:#EDE3CF}",
     ".ff-fam .film.now img{box-shadow:0 0 0 1px rgba(242,160,184,.5),0 0 80px rgba(242,160,184,.25)}",
     ".ff-fam .bar{position:absolute;left:7vw;right:7vw;bottom:5vh;height:1px;background:rgba(237,227,207,.18)}",
@@ -264,7 +263,7 @@
     fitting: PI("be/8f/f9/be8ff95e93e41a44328b46ee2264d7b9"), tag: PI("d8/25/b8/d825b81b22da9b497f5532c9047fc01f"), mall: PI("e9/af/34/e9af34ca3bf818176e83c04747fcbf60"), charm: PI("50/0a/70/500a704b73f3dc3450bc857bbe2956b6"),
     g1: PI("5d/28/16/5d2816cdee9278eb5a6d074e060d8529"), g2: PI("e3/65/9e/e3659ece67f22baa7b5027599197158d"), g3: PI("15/e8/da/15e8daae412a67f4439241028fd8ad14"), g4: PI("4a/a2/9a/4aa29ac573c9b58536b90ab12587a061"),
     coven: PI("44/df/25/44df259e6713fe3799b7f98ab2e150f5"), lights: PI("70/86/3e/70863e4b01aebf2b4beacf58b9a13380"),
-    o1: PI("d9/56/f3/d956f398da4f9b9151224fd3da3afa31"), o2: PI("2e/b0/9d/2eb09da58f70c043aa722742b2a264cb"), o3: PI("9e/90/6c/9e906c6d945ccdb6f1ad879708a4fe01"), o4: PI("1b/8c/3b/1b8c3b2f23dc275a70fbf26476f549aa"), sequins: PI("8b/eb/d6/8bebd605a5ddbb300e6d26c18c144311"), suitcase: PI("bf/da/d8/bfdad8db73d0bde3ddf0c816e106a837"),
+    o1: PI("d9/56/f3/d956f398da4f9b9151224fd3da3afa31"), o2: PI("2e/b0/9d/2eb09da58f70c043aa722742b2a264cb"), o3: PI("9e/90/6c/9e906c6d945ccdb6f1ad879708a4fe01"), o4: PI("1b/8c/3b/1b8c3b2f23dc275a70fbf26476f549aa"), sequins: PI("8b/eb/d6/8bebd605a5ddbb300e6d26c18c144311"), suitcase: PI("bf/da/d8/bfdad8db73d0bde3ddf0c816e106a837"), store: "https://i.pinimg.com/originals/8f/c8/f0/8fc8f0661f58cd76b8eeed0e4a6b71e9.jpg",
     craft: PI("78/07/ef/7807ef5832ed8fdab5ad523839774483"), mean: PI("a1/65/3e/a1653eff671ad5d3086a44e69057a0bc"), jbody: PI("fa/87/0d/fa870de59640be42ef86fd523cb81725"), lovew: PI("47/ed/c2/47edc296674f7258f68e6aea3e667450")
   };
   var ART = {
@@ -281,7 +280,7 @@
   h += "<div class='ff-flow'><section class='ff-hero'><div class='top'><span class='sc'>the witching hour</span></div><h1>the girls who<span>ate the apple</span></h1><span class='n1 hand'>a coven in a fitting room, and a very old verse</span><span class='cue'>scroll ↓</span></section>";
 
   var EDEN = "<div class='ff-film ff-look' style='--bg:url(" + FILM.mall + ")'><div class='in'><div class='mast'><div class='logo'>free eden</div><div class='issue'>the fall edit<br>dallas, texas</div></div>"
-    + "<div class='spread'><div class='hero'><img src='" + FILM.fitting + "' alt=''><img class='tg' src='" + FILM.tag + "' alt=''></div>"
+    + "<div class='spread'><div class='hero'><img src='" + FILM.store + "' alt=''></div>"
     + "<div class='copy'><span class='kick'>where the fruits work</span>"
     + "<p>The film never leaves the mall for long. Free Eden is the store where the Fruits work, and its logo is so close to the real Free People one that the Austin Chronicle said you recognise it immediately.</p>"
     + "<p>Critics described it as a bubble of overpriced accessories, gingham, sequined boots and candy colours. The girls are very good at their job: they use the customers’ insecurities to sell them expensive clothes.</p>"
@@ -291,7 +290,7 @@
     + "</div></div></div></div>";
 
   var GIRLS = "<div class='ff-film ff-shop' style='--bg:url(" + FILM.sequins + ")'><div class='in'><h4>shop the look</h4><p class='was'>In the play they were <s>Bluebell</s>, <s>Sweet Pea</s> and <s>Bleeding Heart</s>. In the film, they’re fruit.</p>"
-    + "<div class='row'>" + [[FILM.g1, FILM.o1, "look 01"], [FILM.g2, FILM.o2, "look 02"], [FILM.g3, FILM.o3, "look 03"], [FILM.g4, FILM.o4, "look 04"]].map(function (g) { return "<div class='look'><img class='p' src='" + g[0] + "' alt=''><img class='o' src='" + g[1] + "' alt=''><div class='lbl'><span>" + g[2] + "</span><b>not for sale</b></div></div>"; }).join("") + "</div>"
+    + "<div class='row'>" + [[FILM.g1, FILM.o1, "look 01"], [FILM.g2, FILM.o2, "look 02"], [FILM.g3, FILM.o3, "look 03"], [FILM.g4, FILM.o4, "look 04"]].map(function (g) { return "<div class='look'><img class='p' src='" + g[0] + "' alt=''><img class='o' src='" + g[1] + "' alt=''></div>"; }).join("") + "</div>"
     + "<span class='hand' style='display:block;margin-top:5vh;font-size:18px;color:#F2A0B8'>stills from the film, outfits found on pinterest</span>"
     + "<div class='rules'><div><h4>how to become a fruit</h4><p>Getting into Paradise works like getting a job at Free Eden, because it is a job at Free Eden. You need a fruit name, you need the store, and you need Apple to like you. Pumpkin gets in partly because her name is a fruit, and apparently a pumpkin counts.</p><p>After that, Apple’s rules decide what you eat and when you’re allowed to see men. Sisterhood, but with a dress code for your whole life.</p></div>"
     + "<ol class='rl'><li><b>a fruit name</b> pumpkin counts, apparently</li><li><b>a job at Free Eden</b> the coven and the store are the same thing</li><li><b>Apple’s approval</b> she decides who comes in</li><li><b>her rules</b> what you eat, and when you can see men</li></ol></div></div></div>";
@@ -429,6 +428,7 @@
     ["Snails, moths and spiders", "https://www.nga.gov/features/slideshows/dutch-still-lifes-and-landscapes-of-the-1600s.html", "National Gallery of Art"],
     ["The butterfly", "https://www.nationalgallery.org.uk/exhibitions/past/dutch-flowers/dutch-flower-painting-in-detail?viewPage=6", "The National Gallery"],
     ["Film stills via Pinterest: The Craft (1996)", "https://www.pinterest.com/pin/225954106298426733/", "pin"], ["Mean Girls (2004)", "https://www.pinterest.com/pin/634796510007845644/", "pin"], ["Jennifer’s Body (2009)", "https://www.pinterest.com/pin/799177896379709075/", "pin"], ["The Love Witch (2016)", "https://www.pinterest.com/pin/218846863121337492/", "pin"],
+    ["Free Eden still, via Pinterest", "https://www.pinterest.com/pin/696369161183385544/", "purplemoonluna"],
     ["Sequins photo, via Pinterest", "https://www.pinterest.com/pin/1151866042228935867/", "pin"],
     ["Outfit pictures, via Pinterest", "https://www.pinterest.com/pin/652247958579460419/", "1"], ["", "https://www.pinterest.com/pin/1106126358472668124/", "2"], ["", "https://www.pinterest.com/pin/1114148395342661870/", "3"], ["", "https://www.pinterest.com/pin/979884831447443002/", "4"],
     ["Film stills, Forbidden Fruits (2026), dir. Meredith Alloway, IFC / Shudder, via Pinterest", "https://www.pinterest.com/pin/1126744400546555343/", "1"],
