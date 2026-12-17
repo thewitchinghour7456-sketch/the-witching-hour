@@ -1,7 +1,7 @@
 /* IX the gallery : the hat, the nose and the wart. Acte I la loge (3D), acte II le cabinet de curiosités (3D), acte III le collage. */
 (function () {
   var me = document.currentScript && document.currentScript.src || "";
-  var ID = (me.match(/[?&]id=(\d+)/) || [])[1] || window.CHAPEAU_ID || "";
+  var ID = (me.match(/[?&]id=(\d+)/) || [])[1] || window.CHAPEAU_ID || "836276376343658496";
   var b = ID ? document.getElementById("p" + ID) : document.querySelector("[data-chapeau]");
   if (!b || b.querySelector(".ch-w")) return;
   var BASE = me.replace(/site\/chapeau\.js.*$/, "");
