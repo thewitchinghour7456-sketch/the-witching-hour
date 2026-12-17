@@ -137,7 +137,7 @@
     ["3D objects", "https://polyhaven.com", "Poly Haven, CC0"]
   ].map(function (s) { return "<p>" + s[0] + " · <a href='" + s[1] + "' target='_blank' rel='noopener'>" + s[2] + "</a></p>"; }).join("") + "</section>";
   w.innerHTML = h;
-  b.appendChild(w);
+  var et = b.querySelector(".etiquettes"); if (et) b.insertBefore(w, et); else b.appendChild(w);
 
   // ---------- acte III : le collage ----------
   var col = w.querySelector(".ch-col"), cst = col.querySelector(".st");
