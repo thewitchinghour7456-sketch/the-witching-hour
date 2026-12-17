@@ -35,7 +35,7 @@ const pbr = (id, rep, extra) => new THREE.MeshStandardMaterial(Object.assign({ m
 const map = {}; const mgr = new THREE.LoadingManager(); mgr.setURLModifier(u => map[u] || u);
 const gl = new GLTFLoader(mgr);
 const gl2 = new GLTFLoader(); gl2.setMeshoptDecoder(MeshoptDecoder);
-const MB = 'https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@dd9445f1acd4983244292d61f6a1b7d3ba0813ef/fruits/';
+const MB = 'https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@7bbb81f25bca1edd42a44a3ab970763f3a8f0fda/' + (mobile ? 'fruits-sm/' : 'fruits/');
 async function sk(n) { const s = (await gl2.loadAsync(MB + n + '/' + n + '.gltf')).scene; s.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; if (o.material) o.material.envMapIntensity = 0.6; } }); return s; }
 function pick(root, word) { let f = null; root.traverse(o => { if (!f && o.isMesh && o.name.indexOf(word) === 0) f = o; }); if (!f) return null; const m = new THREE.Mesh(f.geometry, f.material); m.castShadow = m.receiveShadow = true; return m; }
 async function model(id) {
@@ -200,7 +200,7 @@ function pearls() {
 
 // ---------- on dresse la table (modèles Sketchfab : photogrammétrie, musées) ----------
 const loading = stage.querySelector('.load');
-Promise.all(['pack', 'pome', 'fig', 'cherries', 'grapes', 'grapefruit', 'pearls', 'tazza', 'candle'].map(n => sk(n).catch(() => null)).concat(['brass_goblets'].map(id => model(id).catch(() => null)))).then(([pack, pome, fig, cher, grapes, gfruit, pearls, tazza, candle, goblets]) => {
+Promise.all(['pack', 'pome', 'fig', 'cherries', 'grapes', 'grapefruit', 'pearls', 'tazza', 'candle'].map(n => sk(n).catch(() => null))).then(([pack, pome, fig, cher, grapes, gfruit, pearls, tazza, candle]) => {
   let dish = TOP + 0.16;
   if (tazza) { const t = fit(tazza, 0.21); t.position.set(-0.06, TOP, -0.22); sc.add(t); dish = new THREE.Box3().setFromObject(t).max.y - 0.012; }
   const put = (o, size, x, y, z, ry = 0, axis = 'y', seed = 1, amp = 0.004, rx = 0, rz = 0) => { if (!o) return null; const g = rotify(fit(o, size, axis), seed, amp); g.position.set(x, y, z); g.rotation.set(rx, ry, rz); sc.add(g); return g; };
@@ -222,7 +222,8 @@ Promise.all(['pack', 'pome', 'fig', 'cherries', 'grapes', 'grapefruit', 'pearls'
   put(gfruit, 0.1, -0.36, TOP, -0.06, 0.3, 'y', 6.6, 0.004);
   
   if (pearls) { pearls.traverse(o => { if (o.isMesh) { o.material.clearcoat = 0.35; o.material.envMapIntensity = 0.25; o.material.color.multiplyScalar(0.72); o.material.roughness = 0.35; } }); const p = fit(pearls, 0.16, 'x'); p.rotation.x = -Math.PI / 2; p.position.set(0.05, TOP + 0.004, 0.15); sc.add(p); }
-  if (goblets) { const g = fit(goblets, 0.27); g.position.set(-0.52, TOP, -0.36); g.rotation.y = 0.5; sc.add(g); }
+  // les gobelets arrivent après, sans bloquer la table (et pas sur téléphone)
+  if (!mobile) model('brass_goblets').then(goblets => { const g = fit(goblets, 0.27); g.position.set(-0.52, TOP, -0.36); g.rotation.y = 0.5; sc.add(g); }).catch(() => { });
   if (candle) {
     const c = fit(candle, 0.44); c.position.set(0.7, TOP, -0.44); c.rotation.y = -0.3; sc.add(c); c.updateMatrixWorld(true);
     // des bougies dans les bobèches : on cherche les sommets les plus hauts du chandelier

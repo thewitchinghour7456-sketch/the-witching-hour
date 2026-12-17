@@ -271,18 +271,19 @@
       "So: worth watching with your own coven, for the costumes, the camp and Victoria Pedretti, who everyone agrees steals every scene. Just don’t expect The Craft. And if you watch it, keep an eye on the names on the shop window and the fruit in their hands. The best part of the film is the part it doesn’t explain."], n: "everything in a still life is already rotting. that’s the point" }
   ];
 
+  var PO = innerWidth <= 760 ? "https://i.pinimg.com/736x/" : "https://i.pinimg.com/originals/";
   var PI = function (h) { return "https://i.pinimg.com/736x/" + h + ".jpg"; };
   var WM = "https://upload.wikimedia.org/wikipedia/commons/";
   var FILM = {
     fitting: PI("be/8f/f9/be8ff95e93e41a44328b46ee2264d7b9"), tag: PI("d8/25/b8/d825b81b22da9b497f5532c9047fc01f"), mall: PI("e9/af/34/e9af34ca3bf818176e83c04747fcbf60"), charm: PI("50/0a/70/500a704b73f3dc3450bc857bbe2956b6"),
     g1: PI("5d/28/16/5d2816cdee9278eb5a6d074e060d8529"), g2: PI("e3/65/9e/e3659ece67f22baa7b5027599197158d"), g3: PI("15/e8/da/15e8daae412a67f4439241028fd8ad14"), g4: PI("4a/a2/9a/4aa29ac573c9b58536b90ab12587a061"),
     coven: PI("44/df/25/44df259e6713fe3799b7f98ab2e150f5"), lights: PI("70/86/3e/70863e4b01aebf2b4beacf58b9a13380"),
-    o1: PI("d9/56/f3/d956f398da4f9b9151224fd3da3afa31"), o2: PI("2e/b0/9d/2eb09da58f70c043aa722742b2a264cb"), o3: PI("9e/90/6c/9e906c6d945ccdb6f1ad879708a4fe01"), o4: PI("1b/8c/3b/1b8c3b2f23dc275a70fbf26476f549aa"), sequins: PI("8b/eb/d6/8bebd605a5ddbb300e6d26c18c144311"), suitcase: PI("bf/da/d8/bfdad8db73d0bde3ddf0c816e106a837"), store: "https://i.pinimg.com/originals/8f/c8/f0/8fc8f0661f58cd76b8eeed0e4a6b71e9.jpg", set: "https://i.pinimg.com/originals/a9/76/31/a9763176c05d5d7314b4e2d226227ef5.jpg", back: "https://i.pinimg.com/originals/dc/ad/4b/dcad4b5d8908d64aff83ba5a9269c811.jpg", fit: "https://i.pinimg.com/originals/be/8f/f9/be8ff95e93e41a44328b46ee2264d7b9.jpg",
+    o1: PI("d9/56/f3/d956f398da4f9b9151224fd3da3afa31"), o2: PI("2e/b0/9d/2eb09da58f70c043aa722742b2a264cb"), o3: PI("9e/90/6c/9e906c6d945ccdb6f1ad879708a4fe01"), o4: PI("1b/8c/3b/1b8c3b2f23dc275a70fbf26476f549aa"), sequins: PI("8b/eb/d6/8bebd605a5ddbb300e6d26c18c144311"), suitcase: PI("bf/da/d8/bfdad8db73d0bde3ddf0c816e106a837"), store: PO + "8f/c8/f0/8fc8f0661f58cd76b8eeed0e4a6b71e9.jpg", set: PO + "a9/76/31/a9763176c05d5d7314b4e2d226227ef5.jpg", back: PO + "dc/ad/4b/dcad4b5d8908d64aff83ba5a9269c811.jpg", fit: PO + "be/8f/f9/be8ff95e93e41a44328b46ee2264d7b9.jpg",
     craft: PI("78/07/ef/7807ef5832ed8fdab5ad523839774483"), mean: PI("a1/65/3e/a1653eff671ad5d3086a44e69057a0bc"), jbody: PI("fa/87/0d/fa870de59640be42ef86fd523cb81725"), lovew: PI("47/ed/c2/47edc296674f7258f68e6aea3e667450")
   };
   var ART = {
-    durer: WM + "thumb/6/62/Adam_and_Eve_MET_DT646.jpg/1920px-Adam_and_Eve_MET_DT646.jpg",
-    folio: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Southern_France%2C_Toulouse%28%3F%29%2C_13th_century_-_Fol._257r%2C_Ecclesiasticus%2C_historiated_initial_O%2C_Sirach_seated_with_a_scro_-_2008.2.257.a_-_Cleveland_Museum_of_Art.tif/lossy-page1-1920px-thumbnail.tif.jpg",
+    durer: WM + "thumb/6/62/Adam_and_Eve_MET_DT646.jpg/" + (innerWidth <= 760 ? "960" : "1920") + "px-Adam_and_Eve_MET_DT646.jpg",
+    folio: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Southern_France%2C_Toulouse%28%3F%29%2C_13th_century_-_Fol._257r%2C_Ecclesiasticus%2C_historiated_initial_O%2C_Sirach_seated_with_a_scro_-_2008.2.257.a_-_Cleveland_Museum_of_Art.tif/lossy-page1-" + (innerWidth <= 760 ? "960" : "1920") + "px-thumbnail.tif.jpg",
     woodcut: WM + "3/36/Illustration_Ben_Sira_25.jpg",
     malleus: WM + "5/5d/J._Sprenger_and_H._Institutoris%2C_Malleus_maleficarum._Wellcome_L0000980.jpg",
     mignon: "https://feast-and-fast.fitzmuseum.cam.ac.uk/images/labels/PD.104-1992_1_201907_amt49_dc1.jpg"
@@ -450,7 +451,7 @@
     ["Film stills, Forbidden Fruits (2026), dir. Meredith Alloway, IFC / Shudder, via Pinterest", "https://www.pinterest.com/pin/1126744400546555343/", "1"],
     ["", "https://www.pinterest.com/pin/722616702756714653/", "2"], ["", "https://www.pinterest.com/pin/799389002654359489/", "3"], ["", "https://www.pinterest.com/pin/722616702758371641/", "4"], ["", "https://www.pinterest.com/pin/522910206756825707/", "5"], ["", "https://www.pinterest.com/pin/722616702756192342/", "6"], ["", "https://www.pinterest.com/pin/799389002654359524/", "7"], ["", "https://www.pinterest.com/pin/728527677262124465/", "8"], ["", "https://www.pinterest.com/pin/722616702756177482/", "9"]
   ].map(function (s) { return s[0] ? "<p>" + s[0] + " · <a href='" + s[1] + "' target='_blank' rel='noopener'>" + s[2] + "</a></p>" : ""; }).join("") + "<p>more stills: " + [2,3,4,5,6,7,8,9].map(function (n) { return "<a href='https://www.pinterest.com/pin/" + ["722616702756714653","799389002654359489","722616702758371641","522910206756825707","722616702756192342","799389002654359524","728527677262124465","722616702756177482"][n-2] + "/' target='_blank' rel='noopener'>" + n + "</a>"; }).join(" ") + "</p>" + "</section>";
-  w.innerHTML = h;
+  w.innerHTML = h.replace(/<img /g, "<img loading='lazy' decoding='async' ");
   var et = b.querySelector(".etiquettes"); if (et) b.insertBefore(w, et); else b.appendChild(w);
 
   // le cartel suit l'état de la nature morte
