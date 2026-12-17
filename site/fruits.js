@@ -2,7 +2,7 @@
    Une nature morte hollandaise en 3D qui pourrit pendant la lecture, puis bascule dans le rose du film. */
 (function () {
   var me = document.currentScript && document.currentScript.src || "";
-  var ID = (me.match(/[?&]id=(\d+)/) || [])[1] || window.FRUITS_ID || "";
+  var ID = (me.match(/[?&]id=(\d+)/) || [])[1] || window.FRUITS_ID || "836283405704495104";
   var b = ID ? document.getElementById("p" + ID) : document.querySelector("[data-fruits]");
   if (!b || b.querySelector(".ff-w")) return;
   var BASE = me.replace(/site\/fruits\.js.*$/, "");
