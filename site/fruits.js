@@ -56,7 +56,7 @@
     ".ff-hero h1 span{display:block;padding-left:min(10vw,160px)}",
     ".ff-hero .n1{position:absolute;left:56px;top:calc(18vh + min(30vh,300px));font-size:18px;transform:rotate(-2deg)}",
     ".ff-hero .cue{position:absolute;left:52px;bottom:8vh;font:400 20px 'EB Garamond',serif;color:" + GR + "}",
-    ".ff-end{position:relative;z-index:2;background:linear-gradient(180deg,rgba(10,6,7,0),#0a0607 40%);padding:30vh 52px 12vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:6vw}",
+    ".ff-end{position:relative;z-index:2;background:linear-gradient(180deg,rgba(10,6,7,0),#0a0607 40%);padding:14vh 52px 12vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:6vw}",
     ".ff-end h3{margin:0;font:400 min(11vh,110px)/.9 'Princess Sofia',serif;color:" + PK + "}",
     ".ff-end .q{font:400 36px/1.22 'Princess Sofia',serif;color:" + PK + ";margin:0}",
     ".ff-end .hand{display:block;margin-top:24px;font-size:17px;transform:rotate(-2deg)}",
@@ -146,6 +146,8 @@
     ".ff-night .credits{position:absolute;left:0;right:0;bottom:6vh;text-align:center;z-index:3}",
     ".ff-night .credits .sc2{font:500 12px 'EB Garamond',serif;letter-spacing:.36em;text-transform:uppercase;color:#ffc2cf}",
     ".ff-night .credits .ch{font:400 clamp(26px,2.6vw,40px)/1.3 'EB Garamond',serif;color:#fff;letter-spacing:.02em;margin:10px 0 0}",
+    ".ff-night .more{position:absolute;right:52px;bottom:5vh;z-index:3;font-size:17px;color:#ffc2cf;animation:ffbob 2.2s ease-in-out infinite}",
+    "@keyframes ffbob{50%{transform:translateY(6px)}}",
     ".ff-night .credits .hand{display:block;margin-top:10px;color:#ffc2cf;font-size:17px}",
     // sections pleines (la 3D est cachée derrière)
     ".ff-sec.solid{z-index:2;pointer-events:auto;overflow:hidden;background:#120509;min-height:0;padding:22vh 0 24vh}",
@@ -376,13 +378,13 @@
   var SHUT = "<div class='ff-film ff-shut'><div class='st'><div class='gate'><i></i></div><div class='sign'>sorry, we’re closed<small>SEE YOU TOMORROW · 10AM</small></div></div></div>";
   var PAR = "<div class='ff-film ff-night'><div class='st'><div class='stage'><img src='" + FILM.coven + "' alt=''></div><div class='curt l'></div><div class='curt r'></div>"
     + "<div class='ttl'>paradise</div>"
-    + "<div class='credits'><span class='sc2'>after closing · the coven’s chant</span><p class='ch'>goat’s milk · thigh gaps · rose petals · bone casts</p><span class='hand'>from the film</span></div></div></div>";
+    + "<div class='credits'><span class='sc2'>after closing · the coven’s chant</span><p class='ch'>goat’s milk · thigh gaps · rose petals · bone casts</p><span class='hand'>from the film</span></div><span class='more hand'>one last thing ↓</span></div></div>";
 
   function sec(s, id) {
     return "<section class='ff-sec " + s.side + (s.solid ? " solid" : "") + "'" + (s.solid ? " style='--bg:url(" + FILM.lights + ")'" : "") + " id='" + id + "'><div class='ff-col'><span class='lat sc'>" + s.lat + "</span><span class='fr'>" + s.fr + "</span><h3>" + s.h + "</h3>" + s.p.map(function (x, i) { return /^<(span|blockquote)/.test(x) ? x : "<p" + (i === 0 ? " class='first'" : "") + ">" + x + "</p>"; }).join("") + (s.n ? "<span class='note hand'>" + s.n + "</span>" : "") + "</div>" + (s.solid ? "<figure class='side'><img src='" + FILM.lights + "' alt=''><figcaption class='hand'>the back room, in the film</figcaption></figure>" : "") + "</section>";
   }
   // l'ordre : la 3D ne revient que trois fois (début, vanité, fin en rose)
-  h += sec(S[0], "ff-a0") + EDEN + sec(S[1], "ff-a1") + GIRLS + DZ + SIR + FAM + MIG + sec(S[2], "ff-a2") + SHUT + PAR + sec(S[3], "ff-a3");
+  h += sec(S[0], "ff-a0") + EDEN + sec(S[1], "ff-a1") + GIRLS + DZ + SIR + FAM + MIG + sec(S[2], "ff-a2") + sec(S[3], "ff-a3") + SHUT + PAR;
   h += "<section class='ff-end' data-k='6'><h3>so tell me, coven</h3><div><p class='q'>If you had to join a coven named after a fruit, which fruit would you be? And be honest, who would be your Apple?</p><span class='hand'>tell me in the replies</span></div></section>";
   h += "</div></div>";
   h += "<section class='ff-src'><h4>sources</h4>" + [
