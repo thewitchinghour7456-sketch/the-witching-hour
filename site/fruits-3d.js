@@ -25,7 +25,7 @@ sc.fog = new THREE.FogExp2(0x060404, 0.12);
 const pm = new THREE.PMREMGenerator(R); sc.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; sc.environmentIntensity = 0.22;
 const cam = new THREE.PerspectiveCamera(34, 1, 0.02, 60);
 const comp = new EffectComposer(R); comp.addPass(new RenderPass(sc, cam));
-const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.45, 0.6, 0.85); comp.addPass(bloom); comp.addPass(new OutputPass());
+const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.35, 0.6, 0.92); comp.addPass(bloom); comp.addPass(new OutputPass());
 
 const PH = 'https://dl.polyhaven.org/file/ph-assets/';
 const tl = new THREE.TextureLoader(); tl.setCrossOrigin('anonymous');
@@ -86,11 +86,11 @@ function rotify(o, seed, amp) { o.traverse(m => { if (m.isMesh) m.material = rot
 
 // ---------- le décor ----------
 const TOP = 0.9; // dessus de la corniche
-const stone = pbr('dark_wooden_planks', [2, 1], { color: 0x6a5a52, roughness: 0.8 });
-const ledge = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.9, 0.8), stone); ledge.position.set(0, TOP - 0.45, -0.1); ledge.receiveShadow = true; sc.add(ledge);
+const stone = pbr('dark_wood', [1.2, 0.6], { color: 0x5a463a, roughness: 0.7 });
+const ledge = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.9, 0.8), stone); ledge.position.set(0, TOP - 0.45, -0.1); ledge.receiveShadow = true; sc.add(ledge);
 const wall = new THREE.Mesh(new THREE.PlaneGeometry(14, 8), new THREE.MeshStandardMaterial({ color: 0x0b0807, roughness: 1 })); wall.position.set(0, 2, -1.2); wall.receiveShadow = true; sc.add(wall);
 // le velours : posé sur la corniche à gauche, retombe en plis devant
-const velvet = new THREE.MeshPhysicalMaterial({ color: 0x3a0a16, roughness: 0.85, sheen: 1, sheenColor: new THREE.Color(0xc4506e), sheenRoughness: 0.45, side: THREE.DoubleSide });
+const velvet = new THREE.MeshPhysicalMaterial({ color: 0x2a0610, roughness: 0.9, sheen: 0.7, sheenColor: new THREE.Color(0x8a2a44), sheenRoughness: 0.5, side: THREE.DoubleSide });
 {
   const g = new THREE.PlaneGeometry(1.25, 1.3, 90, 90), p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
@@ -100,7 +100,7 @@ const velvet = new THREE.MeshPhysicalMaterial({ color: 0x3a0a16, roughness: 0.85
     const lay = 0.62; // longueur posée sur le dessus
     if (u < lay) { Y = TOP + 0.004 + Math.sin(x * 9) * 0.006 * (u / lay); Z = -0.48 + u; }
     else { const d = u - lay; const bend = Math.min(1, d / 0.08); Y = TOP + 0.004 - d * (0.95 + 0.05 * bend); Z = -0.48 + lay + 0.03 * Math.sin(Math.min(d, 0.08) / 0.08 * Math.PI / 2) + Math.sin(x * 14 + d * 3) * 0.022 * Math.min(1, d * 6); }
-    p.setXYZ(i, X - 0.55, Y, Z);
+    p.setXYZ(i, X - 0.35, Y, Z);
   }
   g.computeVertexNormals();
   const m = new THREE.Mesh(g, velvet); m.receiveShadow = true; m.castShadow = true; sc.add(m);
@@ -164,9 +164,9 @@ function pumpkin() {
 }
 function pearls() {
   // un rang de perles qui part du plat et retombe par-dessus le bord
-  const cv = new THREE.CatmullRomCurve3([V(-0.02, TOP + 0.03, -0.2), V(0.08, TOP + 0.006, -0.05), V(0.16, TOP + 0.004, 0.12), V(0.12, TOP + 0.003, 0.26), V(0.2, TOP - 0.004, 0.3), V(0.23, TOP - 0.12, 0.305), V(0.19, TOP - 0.22, 0.31)]);
+  const cv = new THREE.CatmullRomCurve3([V(-0.02, TOP + 0.16, -0.12), V(0.06, TOP + 0.05, -0.02), V(0.16, TOP + 0.004, 0.12), V(0.12, TOP + 0.003, 0.26), V(0.2, TOP - 0.004, 0.3), V(0.23, TOP - 0.12, 0.305), V(0.19, TOP - 0.22, 0.31)]);
   const L = cv.getLength(), N = Math.floor(L / 0.0105);
-  const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0048, 16, 12), new THREE.MeshPhysicalMaterial({ color: 0xf4ece2, roughness: .12, clearcoat: 1, iridescence: .6, iridescenceIOR: 1.6 }), N);
+  const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0048, 16, 12), new THREE.MeshPhysicalMaterial({ color: 0xcfc4b6, roughness: .28, clearcoat: .6 }), N);
   const d = new THREE.Object3D(); for (let i = 0; i < N; i++) { d.position.copy(cv.getPointAt(i / N)); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }
   im.castShadow = true; return im;
 }
@@ -175,34 +175,35 @@ function pearls() {
 const anchors = {}; // points de vue
 const loading = stage.querySelector('.load');
 const plate = new THREE.Mesh(new THREE.LatheGeometry([V(0, 0, 0), V(0.16, 0.004, 0), V(0.2, 0.014, 0), V(0.215, 0.022, 0), V(0.21, 0.026, 0)].map(v => new THREE.Vector2(Math.max(v.x, 0.001), v.y)), 72), new THREE.MeshStandardMaterial({ color: 0x8d8a84, metalness: 1, roughness: .32 }));
-plate.position.set(-0.05, TOP, -0.2); plate.castShadow = plate.receiveShadow = true; sc.add(plate);
-const figs = [fig(), fig(0x4a2238), fig(0x34182c)]; figs[0].position.set(-0.13, TOP + 0.01, -0.13); figs[0].rotation.z = 1.3; figs[1].position.set(-0.02, TOP + 0.008, -0.28); figs[1].rotation.set(.2, 0, -1.25); figs[2].position.set(-0.75, TOP + 0.002, 0.04); figs[2].rotation.z = 1.45; figs.forEach(f => sc.add(f));
-const hf = halfFig(); hf.position.set(-0.58, TOP + 0.032, 0.14); hf.rotation.set(-1.25, 0.25, 0); sc.add(hf);
-const ch = cherries(3); ch.position.set(0.38, TOP, 0.2); ch.rotation.y = .5; sc.add(ch);
-const ch2 = cherries(2); ch2.position.set(0.46, TOP - 0.12, 0.31); ch2.rotation.set(-1.4, 0.2, 0); sc.add(ch2);
-const pk = pumpkin(); pk.position.set(0.66, TOP, -0.22); pk.rotation.y = .4; sc.add(pk);
+plate.position.set(-0.05, TOP + 0.13, -0.2);
+const foot = new THREE.Mesh(new THREE.LatheGeometry([[0.001,0],[0.075,0],[0.078,0.006],[0.03,0.02],[0.014,0.05],[0.022,0.075],[0.012,0.095],[0.016,0.125],[0.05,0.13],[0.001,0.132]].map(a => new THREE.Vector2(a[0], a[1])), 64), plate.material); foot.position.set(-0.05, TOP, -0.2); foot.castShadow = true; sc.add(foot); plate.castShadow = plate.receiveShadow = true; sc.add(plate);
+const figs = [fig(), fig(0x4a2238), fig(0x34182c)]; figs[0].position.set(-0.13, TOP + 0.145, -0.13); figs[0].rotation.z = 1.3; figs[1].position.set(0.02, TOP + 0.14, -0.3); figs[1].rotation.set(.2, 0, -1.25); figs[2].position.set(-0.36, TOP + 0.002, 0.16); figs[2].rotation.z = 1.45; figs.forEach(f => sc.add(f));
+const hf = halfFig(); hf.position.set(-0.22, TOP + 0.032, 0.2); hf.rotation.set(-1.25, 0.25, 0); sc.add(hf);
+const ch = cherries(3); ch.position.set(0.3, TOP, 0.2); ch.rotation.y = .5; sc.add(ch);
+
+const pk = pumpkin(); pk.position.set(0.5, TOP, -0.2); pk.rotation.y = .4; sc.add(pk);
 sc.add(pearls());
-anchors.apple = V(0.16, TOP + 0.05, 0.02); anchors.fig = V(-0.1, TOP + 0.03, -0.18); anchors.pome = V(-0.05, TOP + 0.08, -0.22); anchors.cherry = V(0.4, TOP + 0.03, 0.22); anchors.pumpkin = V(0.66, TOP + 0.04, -0.22);
+
 
 Promise.all(['food_apple_01', 'food_pomegranate_01', 'food_pears_asian_01', 'lemon', 'brass_goblets', 'brass_candleholders'].map(id => model(id).catch(() => null))).then(([apple, pome, pears, lemon, goblets, candles]) => {
-  if (apple) { const a = rotify(fit(apple, 0.085), 1.1, 0.004); a.position.set(0.16, TOP, 0.02); a.rotation.y = 2.2; sc.add(a); const a2 = rotify(fit(apple.clone(true), 0.08), 1.9, 0.004); a2.position.set(-0.3, TOP, 0.12); a2.rotation.set(0, 0.8, 1.35); a2.position.y += 0.04; sc.add(a2); }
-  if (pome) { const p = rotify(fit(pome, 0.1), 2.2, 0.005); p.position.set(-0.06, TOP + 0.02, -0.22); p.rotation.y = 1; sc.add(p); }
-  if (pears) { const p = rotify(fit(pears, 0.13), 4.4, 0.005); p.position.set(0.42, TOP, -0.12); p.rotation.y = -0.6; sc.add(p); }
-  if (lemon) { const l = rotify(fit(lemon, 0.07, 'x'), 6.6, 0.003); l.position.set(-0.4, TOP, -0.12); l.rotation.y = .3; sc.add(l); }
-  if (goblets) { const g = fit(goblets, 0.36); g.position.set(-0.72, TOP, -0.3); g.rotation.y = 0.5; sc.add(g); }
-  if (candles) { const c = fit(candles, 0.42); c.position.set(0.95, TOP, -0.36); sc.add(c); const b = new THREE.Box3().setFromObject(c), cc = b.getCenter(V(0, 0, 0)); flameS = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); flameS.scale.set(0.026, 0.052, 1); flameS.position.set(cc.x, b.max.y + 0.02, cc.z); sc.add(flameS); rim.position.copy(flameS.position); rim.intensity = 1.2; }
+  if (apple) { const a = rotify(fit(apple, 0.085), 1.1, 0.004); a.position.set(0.12, TOP, 0.04); a.rotation.y = 2.2; sc.add(a); const a2 = rotify(fit(apple.clone(true), 0.08), 1.9, 0.004); a2.position.set(-0.1, TOP + 0.2, -0.24); a2.rotation.set(0, 0.8, 1.35); a2.position.y += 0.04; sc.add(a2); }
+  if (pome) { const p = rotify(fit(pome, 0.1), 2.2, 0.005); p.position.set(-0.08, TOP + 0.15, -0.22); p.rotation.y = 1; sc.add(p); }
+  if (pears) { const p = rotify(fit(pears, 0.13), 4.4, 0.005); p.position.set(0.3, TOP, -0.12); p.rotation.y = -0.6; sc.add(p); }
+  if (lemon) { const l = rotify(fit(lemon, 0.07, 'x'), 6.6, 0.003); l.position.set(-0.33, TOP, -0.05); l.rotation.y = .3; sc.add(l); }
+  if (goblets) { const g = fit(goblets, 0.27); g.position.set(-0.5, TOP, -0.34); g.rotation.y = 0.5; sc.add(g); }
+  if (candles) { const c = fit(candles, 0.36); c.position.set(0.66, TOP, -0.42); sc.add(c); const b = new THREE.Box3().setFromObject(c), cc = b.getCenter(V(0, 0, 0)); flameS = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); flameS.scale.set(0.026, 0.052, 1); flameS.position.set(cc.x, b.max.y + 0.02, cc.z); sc.add(flameS); rim.position.copy(flameS.position); rim.intensity = 1.2; }
   loading.style.opacity = 0;
 });
 
 // ---------- caméra ----------
 const K = [
-  { p: V(0.15, TOP + 0.42, 2.0), l: V(0.05, TOP + 0.02, -0.1) },          // 0 la nature morte entière
-  { p: V(-0.55, TOP + 0.3, 1.25), l: V(0.05, TOP + 0.02, -0.05) },         // 1 le marché
-  { p: V(0.28, TOP + 0.18, 0.55), l: V(0.02, TOP + 0.04, -0.08) },         // 2 la pomme et la figue
-  { p: V(-0.42, TOP + 0.22, 0.42), l: V(-0.06, TOP + 0.05, -0.2) },        // 3 la grenade
-  { p: V(0.78, TOP + 0.08, 0.72), l: V(0.4, TOP + 0.0, 0.2) },             // 4 les cerises
-  { p: V(0.15, TOP + 0.3, 0.95), l: V(0.4, TOP + 0.03, -0.18) },           // 5 la citrouille, tout pourrit
-  { p: V(0.05, TOP + 0.75, 1.7), l: V(0.05, TOP - 0.02, -0.1) }            // 6 fin, dans le rose
+  { p: V(0.0, TOP + 0.3, 1.3), l: V(0.02, TOP + 0.08, -0.12) },           // 0 la nature morte entière
+  { p: V(-0.62, TOP + 0.22, 0.85), l: V(0.05, TOP + 0.08, -0.1) },         // 1 le marché
+  { p: V(0.3, TOP + 0.14, 0.5), l: V(0.0, TOP + 0.08, -0.08) },            // 2 la pomme et la figue
+  { p: V(-0.4, TOP + 0.3, 0.32), l: V(-0.07, TOP + 0.17, -0.2) },          // 3 la grenade sur la coupe
+  { p: V(0.58, TOP + 0.06, 0.62), l: V(0.3, TOP + 0.02, 0.18) },           // 4 les cerises
+  { p: V(0.05, TOP + 0.22, 0.7), l: V(0.34, TOP + 0.05, -0.16) },          // 5 la citrouille, tout pourrit
+  { p: V(0.02, TOP + 0.55, 1.25), l: V(0.02, TOP + 0.04, -0.12) }          // 6 fin, dans le rose
 ];
 const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const look = V(0, 1, 0);
@@ -232,8 +233,8 @@ function loop(now) {
   key.color.lerpColors(KEY0, KEY1, pink); key.intensity = (mobile ? 26 : 34) * (1 - pink * 0.35);
   pinkA.intensity = pink * 3.2; pinkB.intensity = pink * 2.2;
   sc.background.lerpColors(BG0, BG1, pink * 0.8); fogC.lerpColors(BG0, BG1, pink); sc.fog.color.copy(fogC); sc.fog.density = 0.12 + pink * 0.18;
-  velvet.sheenColor.setRGB(0.77 + pink * 0.2, 0.31 + pink * 0.15, 0.43 + pink * 0.2);
-  bloom.strength = 0.45 + pink * 0.5; R.toneMappingExposure = 1.05 + pink * 0.12;
+  velvet.sheenColor.setRGB(0.54 + pink * 0.4, 0.16 + pink * 0.2, 0.27 + pink * 0.3);
+  bloom.strength = 0.35 + pink * 0.45; R.toneMappingExposure = 1.05 + pink * 0.12;
   window.FF_STATE && window.FF_STATE(STATES[Math.min(STATES.length - 1, Math.round(rotv * 4) + (pink > .5 ? 1 : 0))]);
   if (flameS) { const k = 1 + Math.sin(T * 13) * .06 + Math.sin(T * 7.3) * .05; flameS.scale.y = 0.052 * k; rim.intensity = 1.1 + Math.sin(T * 11) * .15; }
   comp.render();
