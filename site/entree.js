@@ -708,7 +708,7 @@ SCENES.boite = {
   ui() {
     const st = document.createElement("style"); st.textContent = STYLE_BOITE; document.head.appendChild(st);
     const d = document.createElement("div"); d.className = "ui-boite";
-    d.innerHTML = '<p class="credit-boite">music box: <a href="https://sketchfab.com/weirdo.ar" target="_blank" rel="noopener">Weirdo.ar</a>, CC BY 4.0</p>'
+    d.innerHTML = ''
       + '<div class="gauche"><p class="num">a room of the midnight coven</p><h1>the music box</h1><p class="dit">Songs about witches, from films, records and everywhere else. Pick a card and the box plays it.</p>'
       + '<p class="joue" aria-live="polite"></p><div class="lecteur" hidden></div><div class="actions" hidden><button type="button" class="stop">close the lid</button><a class="yt" href="#" target="_blank" rel="noopener">open on YouTube ↗</a></div></div>'
       + '<div class="cartes" role="list"></div>';
@@ -879,7 +879,7 @@ SCENES.bal = {
   ui() {
     const st = document.createElement("style"); st.textContent = STYLE_BAL; document.head.appendChild(st);
     const d = document.createElement("div"); d.className = "ui-bal";
-    d.innerHTML = '<p class="credit-bal">ballroom: <a href="https://sketchfab.com/TheHallwylMuseum" target="_blank" rel="noopener">The Hallwyl Museum</a>, CC BY 4.0</p>'
+    d.innerHTML = ''
       + '<div class="gauche"><p class="num">a room of the midnight coven</p><h1>the witches\' ball</h1><p class="sab"></p><p class="dit"></p><div class="articles"></div>'
       + '<div class="musique"><button type="button" class="jouer">play the waltz</button><button type="button" class="autre" hidden>another song</button><span class="titre-m"></span></div><div class="lecteur-bal" hidden></div></div>'
       + '<div class="roue" role="group" aria-label="the wheel of the year"><div class="centre">the wheel</div></div>'

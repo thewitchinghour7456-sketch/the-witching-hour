@@ -133,8 +133,7 @@
     ["Mona Chollet", "https://www.letemps.ch/culture/chasses-aux-sorcieres-nees-aux-abords-leman", "Le Temps"],
     ["W.I.T.C.H. on Wall Street, 1968", "https://www.saturdayeveningpost.com/2025/10/common-threads-when-women-bewitched-wall-street/", "Saturday Evening Post"],
     ["Scotland’s apology, 8 March 2022", "https://gov.scot/publications/international-womens-day-2022-first-ministers-statement-8-march-2022", "Scottish Government"],
-    ["WitchTok", "https://leclaireur.fnac.com/article/638151-witchtok-nouvelle-fabrique-a-sorcieres-ou-arnaque-de-grande-ampleur/", "L’Éclaireur Fnac"],
-    ["3D objects", "https://polyhaven.com", "Poly Haven, CC0"]
+    ["WitchTok", "https://leclaireur.fnac.com/article/638151-witchtok-nouvelle-fabrique-a-sorcieres-ou-arnaque-de-grande-ampleur/", "L’Éclaireur Fnac"]
   ].map(function (s) { return "<p>" + s[0] + " · <a href='" + s[1] + "' target='_blank' rel='noopener'>" + s[2] + "</a></p>"; }).join("") + "</section>";
   w.innerHTML = h;
   var et = b.querySelector(".etiquettes"); if (et) b.insertBefore(w, et); else b.appendChild(w);

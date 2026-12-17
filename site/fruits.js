@@ -276,16 +276,7 @@
     ["Sequins photo, via Pinterest", "https://www.pinterest.com/pin/1151866042228935867/", "pin"],
     ["Outfit pictures, via Pinterest", "https://www.pinterest.com/pin/652247958579460419/", "1"], ["", "https://www.pinterest.com/pin/1106126358472668124/", "2"], ["", "https://www.pinterest.com/pin/1114148395342661870/", "3"], ["", "https://www.pinterest.com/pin/979884831447443002/", "4"],
     ["Film stills, Forbidden Fruits (2026), dir. Meredith Alloway, IFC / Shudder, via Pinterest", "https://www.pinterest.com/pin/1126744400546555343/", "1"],
-    ["", "https://www.pinterest.com/pin/722616702756714653/", "2"], ["", "https://www.pinterest.com/pin/799389002654359489/", "3"], ["", "https://www.pinterest.com/pin/722616702758371641/", "4"], ["", "https://www.pinterest.com/pin/522910206756825707/", "5"], ["", "https://www.pinterest.com/pin/722616702756192342/", "6"], ["", "https://www.pinterest.com/pin/799389002654359524/", "7"], ["", "https://www.pinterest.com/pin/728527677262124465/", "8"], ["", "https://www.pinterest.com/pin/722616702756177482/", "9"],
-    ["3D: Game Ready Fruit Asset Pack & Grapefruit", "https://sketchfab.com/meerschaumdigital", "Meerschaum Digital, CC BY 4.0"],
-    ["3D: Pomegranate & Pumpkin", "https://sketchfab.com/mauricesvay", "Maurice Svay, CC BY 4.0"],
-    ["3D: Fig (Ficus carica)", "https://sketchfab.com/3d-models/fig-ficus-carica-1d4afb668a714188935966d3ee9b2e33", "DiNArDa, CC BY 4.0"],
-    ["3D: Cherries", "https://sketchfab.com/3d-models/cherries-841ac46c2932424f9609acd1c332159b", "¡Jacques, CC BY 4.0"],
-    ["3D: Grapes", "https://sketchfab.com/3d-models/grapes-8d5e8221caeb46688ef445686076c677", "Duplicate 3D, CC BY 4.0"],
-    ["3D: Pearl Necklace", "https://sketchfab.com/3d-models/pearl-necklace-badddc19523f4dc08344e8da5b143dae", "C.U.V, CC BY 4.0"],
-    ["3D: Lapis Lazuli Tazza", "https://sketchfab.com/3d-models/lapis-lazuli-tazza-7a594b2f727c4c579e6b0baf0b9afd6c", "The Hunt Museum, CC BY 4.0"],
-    ["3D: Candlestick for four candles", "https://sketchfab.com/3d-models/candlestick-for-four-candles-fa99528d3f3241ccb891900ed8cbd2d6", "Virtual Museums of Małopolska, CC0"],
-    ["3D: goblets, textures", "https://polyhaven.com", "Poly Haven, CC0"]
+    ["", "https://www.pinterest.com/pin/722616702756714653/", "2"], ["", "https://www.pinterest.com/pin/799389002654359489/", "3"], ["", "https://www.pinterest.com/pin/722616702758371641/", "4"], ["", "https://www.pinterest.com/pin/522910206756825707/", "5"], ["", "https://www.pinterest.com/pin/722616702756192342/", "6"], ["", "https://www.pinterest.com/pin/799389002654359524/", "7"], ["", "https://www.pinterest.com/pin/728527677262124465/", "8"], ["", "https://www.pinterest.com/pin/722616702756177482/", "9"]
   ].map(function (s) { return s[0] ? "<p>" + s[0] + " · <a href='" + s[1] + "' target='_blank' rel='noopener'>" + s[2] + "</a></p>" : ""; }).join("") + "<p>more stills: " + [2,3,4,5,6,7,8,9].map(function (n) { return "<a href='https://www.pinterest.com/pin/" + ["722616702756714653","799389002654359489","722616702758371641","522910206756825707","722616702756192342","799389002654359524","728527677262124465","722616702756177482"][n-2] + "/' target='_blank' rel='noopener'>" + n + "</a>"; }).join(" ") + "</p>" + "</section>";
   w.innerHTML = h;
   var et = b.querySelector(".etiquettes"); if (et) b.insertBefore(w, et); else b.appendChild(w);
