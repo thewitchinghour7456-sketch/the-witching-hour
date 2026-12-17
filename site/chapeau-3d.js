@@ -149,14 +149,14 @@ CASES.forEach((cs, i) => {
     const im = IMG[k] || EXTRA[k]; const ar = im.w / im.h, wd = hgt * ar;
     const geo = new THREE.PlaneGeometry(wd, hgt, 16, 1); const p = geo.attributes.position; for (let j = 0; j < p.count; j++) { const u = p.getX(j) / wd; p.setZ(j, -u * u * 0.06); } geo.computeVertexNormals();
     const t = tl.load(im.u); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: t, roughness: 0.9, side: THREE.DoubleSide }));
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: t, color: 0xb8ad9c, roughness: 1, side: THREE.DoubleSide }));
     m.position.set(n ? 0.2 : -0.08, 1.0 + hgt / 2 + 0.02, n ? -0.18 : 0.06); m.rotation.set(-0.12, n ? -0.25 : 0.08, 0); g.add(m);
   });
   if (cs.obj === 'capotain') { const h = capotain(); h.scale.setScalar(1.25); h.position.set(0.24, 1.0, 0.12); h.rotation.z = 0.06; g.add(h); }
   if (cs.obj === 'hat') { const h = hat(0.34, 0.22); h.position.set(0, 1.08, 0); h.rotation.set(0.05, 0.6, 0.08); g.add(h); const st = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.06, 0.08, 24), brass); st.position.y = 1.03; g.add(st); }
   if (!cs.imgs.length && !cs.obj) { const ink = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.35), new THREE.MeshBasicMaterial({ map: inkTex(['empty, on purpose'], 1024, 512, "70px 'Homemade Apple'"), transparent: true })); ink.position.set(0, 1.4, 0); g.add(ink); }
   const ct = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.21), new THREE.MeshStandardMaterial({ map: cartel(cs.cart), roughness: 0.8 })); ct.position.set(0, 0.72, 0.352); g.add(ct);
-  const sp = new THREE.SpotLight(0xffd6a8, mobile ? 18 : 26, 7, 0.42, 0.7, 1.6); sp.position.set(x - cs.side * 0.3, 4.6, z + 0.6); const tg = new THREE.Object3D(); tg.position.set(x, 1.2, z); CAB.add(tg); sp.target = tg; CAB.add(sp);
+  const sp = new THREE.SpotLight(0xffd6a8, mobile ? 5 : 7, 7, 0.42, 0.7, 1.6); sp.position.set(x - cs.side * 0.3, 4.6, z + 0.6); const tg = new THREE.Object3D(); tg.position.set(x, 1.2, z); CAB.add(tg); sp.target = tg; CAB.add(sp);
   caseAt.push({ c: V(x, 1.3, z).add(G), side: cs.side });
 });
 // lumière de la salle
