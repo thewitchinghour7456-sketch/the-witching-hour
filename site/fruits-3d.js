@@ -186,7 +186,7 @@ sc.add(pearls());
 
 
 Promise.all(['food_apple_01', 'food_pomegranate_01', 'food_pears_asian_01', 'lemon', 'brass_goblets', 'brass_candleholders'].map(id => model(id).catch(() => null))).then(([apple, pome, pears, lemon, goblets, candles]) => {
-  if (apple) { const a = rotify(fit(apple, 0.085), 1.1, 0.004); a.position.set(0.12, TOP, 0.04); a.rotation.y = 2.2; sc.add(a); const a2 = rotify(fit(apple.clone(true), 0.08), 1.9, 0.004); a2.position.set(-0.1, TOP + 0.2, -0.24); a2.rotation.set(0, 0.8, 1.35); a2.position.y += 0.04; sc.add(a2); }
+  if (apple) { const a = rotify(fit(apple, 0.085), 1.1, 0.004); a.position.set(0.12, TOP, 0.04); a.rotation.y = 2.2; sc.add(a); const a2 = rotify(fit(apple.clone(true), 0.08), 1.9, 0.004); a2.position.set(-0.12, TOP + 0.153, -0.12); a2.rotation.set(0, 0.8, 0.25); sc.add(a2); }
   if (pome) { const p = rotify(fit(pome, 0.1), 2.2, 0.005); p.position.set(-0.08, TOP + 0.15, -0.22); p.rotation.y = 1; sc.add(p); }
   if (pears) { const p = rotify(fit(pears, 0.13), 4.4, 0.005); p.position.set(0.3, TOP, -0.12); p.rotation.y = -0.6; sc.add(p); }
   if (lemon) { const l = rotify(fit(lemon, 0.07, 'x'), 6.6, 0.003); l.position.set(-0.33, TOP, -0.05); l.rotation.y = .3; sc.add(l); }
@@ -200,7 +200,7 @@ const K = [
   { p: V(0.08, TOP + 0.24, 1.12), l: V(0.06, TOP + 0.09, -0.12) },           // 0 la nature morte entière
   { p: V(-0.62, TOP + 0.22, 0.85), l: V(0.05, TOP + 0.08, -0.1) },         // 1 le marché
   { p: V(0.3, TOP + 0.14, 0.5), l: V(0.0, TOP + 0.08, -0.08) },            // 2 la pomme et la figue
-  { p: V(-0.4, TOP + 0.3, 0.32), l: V(-0.07, TOP + 0.17, -0.2) },          // 3 la grenade sur la coupe
+  { p: V(-0.62, TOP + 0.36, 0.62), l: V(-0.06, TOP + 0.15, -0.2) },          // 3 la grenade sur la coupe
   { p: V(0.58, TOP + 0.06, 0.62), l: V(0.3, TOP + 0.02, 0.18) },           // 4 les cerises
   { p: V(0.05, TOP + 0.22, 0.7), l: V(0.34, TOP + 0.05, -0.16) },          // 5 la citrouille, tout pourrit
   { p: V(0.02, TOP + 0.55, 1.25), l: V(0.02, TOP + 0.04, -0.12) }          // 6 fin, dans le rose

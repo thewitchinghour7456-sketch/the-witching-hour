@@ -30,7 +30,7 @@
     ".ff-stage .load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:20px;transition:opacity 1s}",
     ".ff-stage .room{position:absolute;right:52px;top:30px;pointer-events:none}",
     // le cartel de musée qui change avec l'état des fruits
-    ".ff-stage .cartel{position:absolute;left:52px;top:56px;pointer-events:none}",
+    ".ff-stage .cartel{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);text-align:center;white-space:nowrap;pointer-events:none}",
     ".ff-stage .cartel b{display:block;font:400 26px/1 'Princess Sofia',serif;color:" + PK + ";margin-bottom:4px}",
     ".ff-stage .cartel span{font:400 15px/1.4 'EB Garamond',serif;color:" + IV + ";opacity:.75}",
     ".ff-flow{position:relative;z-index:1;pointer-events:none}",
@@ -64,7 +64,7 @@
     ".ff-src h4{column-span:all;margin:0 0 18px;font:400 40px/1 'Princess Sofia',serif;color:" + PK + "}",
     ".ff-src p{margin:0 0 10px;break-inside:avoid}",
     ".ff-src a{color:" + IV + "}",
-    "@media (max-width:760px){.ff-col{margin:0 22px}.ff-col h3{font-size:44px}.ff-col p{font-size:17.5px}.ff-hero h1{left:22px;font-size:16vw}.ff-hero .top,.ff-hero .n1,.ff-hero .cue{left:22px}.ff-end{grid-template-columns:1fr;padding:22vh 22px 12vh}.ff-src{padding:0 22px 12vh}.ff-stage .cartel{left:22px;top:50px}.ff-stage .room{right:20px}}"
+    "@media (max-width:760px){.ff-col{margin:0 22px}.ff-col h3{font-size:44px}.ff-col p{font-size:17.5px}.ff-hero h1{left:22px;font-size:16vw}.ff-hero .top,.ff-hero .n1,.ff-hero .cue{left:22px}.ff-end{grid-template-columns:1fr;padding:22vh 22px 12vh}.ff-src{padding:0 22px 12vh}.ff-stage .cartel{bottom:16px}.ff-stage .room{right:20px}}"
   ].join("\n");
   document.head.appendChild(css);
 
