@@ -156,7 +156,7 @@
     ".ff-sec.solid .side img{width:100%;display:block;box-shadow:0 40px 90px rgba(0,0,0,.7)}",
     ".ff-sec.solid .side figcaption{display:block;margin-top:14px;font-size:17px;transform:rotate(-2deg)}",
     "@media (max-width:760px){.ff-sec.solid{flex-direction:column}.ff-sec.solid .side{position:static;transform:none;width:auto;margin:0 22px 8vh;order:-1}}",
-    ".ff-shop .rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;margin-top:14vh;align-items:start}",
+    ".ff-shop .rules{max-width:760px;margin-top:14vh}",
     ".ff-shop .rules h4{font-size:clamp(46px,5vw,84px);line-height:.95;margin-bottom:20px}",
     ".ff-shop .rules p{font:400 20px/1.6 'EB Garamond',serif;margin:0 0 1em}",
     ".ff-shop .rl{list-style:none;counter-reset:r;margin:0;padding:0}",
@@ -288,14 +288,13 @@
     + "<p>Critics described it as a bubble of overpriced accessories, gingham, sequined boots and candy colours. The girls are very good at their job: they use the customers’ insecurities to sell them expensive clothes.</p>"
     + "<div class='big'>“a Brandy Melville-meets-Anthropologie womenswear store”</div><span class='src'>Salon</span>"
     + "<p>If you were a teenager anywhere near a mall in the last ten years, you can picture it. Linen dresses you can’t afford, a candle that costs more than your lunch, and girls behind the counter who look like they know something you don’t.</p>"
-    + "<div class='list'><div><span>gingham, sequins, candy colours</span><span>the shop floor</span></div><div><span>fairy lights</span><span>the back room</span></div><div><span>the fitting rooms</span><span>after closing</span></div></div>"
     + "</div></div></div></div>";
 
   var GIRLS = "<div class='ff-film ff-shop' style='--bg:url(" + FILM.sequins + ")'><div class='in'><h4>shop the look</h4><p class='was'>In the play they were <s>Bluebell</s>, <s>Sweet Pea</s> and <s>Bleeding Heart</s>. In the film, they’re fruit.</p>"
     + "<div class='row'>" + [[FILM.g1, FILM.o1, "look 01"], [FILM.g2, FILM.o2, "look 02"], [FILM.g3, FILM.o3, "look 03"], [FILM.g4, FILM.o4, "look 04"]].map(function (g) { return "<div class='look'><img class='p' src='" + g[0] + "' alt=''><img class='o' src='" + g[1] + "' alt=''></div>"; }).join("") + "</div>"
     + "<span class='hand' style='display:block;margin-top:5vh;font-size:18px;color:#F2A0B8'>stills from the film, outfits found on pinterest</span>"
     + "<div class='rules'><div><h4>how to become a fruit</h4><p>Getting into Paradise works like getting a job at Free Eden, because it is a job at Free Eden. You need a fruit name, you need the store, and you need Apple to like you. Pumpkin gets in partly because her name is a fruit, and apparently a pumpkin counts.</p><p>After that, Apple’s rules decide what you eat and when you’re allowed to see men. Sisterhood, but with a dress code for your whole life.</p></div>"
-    + "<ol class='rl'><li><b>a fruit name</b> pumpkin counts, apparently</li><li><b>a job at Free Eden</b> the coven and the store are the same thing</li><li><b>Apple’s approval</b> she decides who comes in</li><li><b>her rules</b> what you eat, and when you can see men</li></ol></div></div></div>";
+    + "</div></div></div>";
 
   // Dürer : 6 temps, chaque temps a un cadrage sur la gravure (fx, fy = point visé, s = zoom)
   var DZ_P = [
