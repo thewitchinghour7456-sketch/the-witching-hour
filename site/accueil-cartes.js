@@ -13,7 +13,8 @@ var D={
 "835984091895742464":{i:"https://i.pinimg.com/736x/ad/29/4e/ad294e47affa7920f6780af039f69fb4.jpg",by:"preview_prestigeonline_com",w:1600,h:900,s:"Strasbourg 1518, Loudun 1634, Salem 1692…"},
 "836012957347577856":{i:"https://i.pinimg.com/736x/6a/58/fe/6a58fe7bf31d1c1475da989f67a777b3.jpg",by:"deborabrowning",w:474,h:632,s:"The most famous gingerbread house of all belongs to a witch."},
 "836014938824867840":{i:"https://i.pinimg.com/736x/25/80/7e/25807e84bb991c18a60b36336c1cf845.jpg",by:"ambergsmith_",w:750,h:1334,s:"In 1830 a composer wrote a symphony about a woman he had never spoken to."},
-"836064534494117888":{i:"https://i.pinimg.com/736x/0d/6c/94/0d6c94c771a66089f9fe969398fc9234.jpg",by:"jan246632",w:735,h:723,s:"A paper theatre, and a troubadour who pays in sand."}
+"836064534494117888":{i:"https://i.pinimg.com/736x/0d/6c/94/0d6c94c771a66089f9fe969398fc9234.jpg",by:"jan246632",w:735,h:723,s:"A paper theatre, and a troubadour who pays in sand."},
+"836276376343658496":{i:"https://i.pinimg.com/736x/d9/64/30/d9643062763f64fc0b67c858eb80267c.jpg",by:"literalbarbie",w:640,h:640,s:"Ask anyone to draw a witch and you\u2019ll get the same lady. So who dressed her?"}
 };
 var J=document.getElementById("journal");if(!J||J.dataset.v9)return;J.dataset.v9=1;
 var LACE="https://upload.wikimedia.org/wikipedia/commons/7/76/Border_of_Valenciennes_Lace_LACMA_54.104.130_%281_of_2%29.jpg";
