@@ -12,7 +12,7 @@
   for (var an = b; an && an !== document.body; an = an.parentElement) { var ov = getComputedStyle(an); if (/(hidden|auto|scroll)/.test(ov.overflowX + ov.overflowY)) { an.style.overflow = "visible"; an.style.overflowX = "clip"; } }
 
   var F = "https://cdn.jsdelivr.net/npm/@fontsource/";
-  [["EB Garamond", "eb-garamond/files/eb-garamond-latin-400-normal.woff2", "400"], ["EB Garamond", "eb-garamond/files/eb-garamond-latin-500-normal.woff2", "500"], ["Princess Sofia", "princess-sofia/files/princess-sofia-latin-400-normal.woff2", "400"], ["Homemade Apple", "homemade-apple/files/homemade-apple-latin-400-normal.woff2", "400"]].forEach(function (f) { try { var ff = new FontFace(f[0], "url(" + F + f[1] + ")", { weight: f[2] }); ff.load().then(function (x) { document.fonts.add(x); }); } catch (e) { } });
+  [["EB Garamond", "eb-garamond/files/eb-garamond-latin-400-normal.woff2", "400"], ["EB Garamond", "eb-garamond/files/eb-garamond-latin-500-normal.woff2", "500"], ["Princess Sofia", "princess-sofia/files/princess-sofia-latin-400-normal.woff2", "400"], ["Homemade Apple", "homemade-apple/files/homemade-apple-latin-400-normal.woff2", "400"], ["Courier Prime", "courier-prime/files/courier-prime-latin-400-normal.woff2", "400"]].forEach(function (f) { try { var ff = new FontFace(f[0], "url(" + F + f[1] + ")", { weight: f[2] }); ff.load().then(function (x) { document.fonts.add(x); }); } catch (e) { } });
 
   var INK = "#0a0607", IV = "#EDE3CF", PK = "#F2A0B8", GR = "#9a8d85";
   var css = document.createElement("style");
@@ -64,64 +64,70 @@
     ".ff-src h4{column-span:all;margin:0 0 18px;font:400 40px/1 'Princess Sofia',serif;color:" + PK + "}",
     ".ff-src p{margin:0 0 10px;break-inside:avoid}",
     ".ff-src a{color:" + IV + "}",
-    // passages 2D : l'univers du film, mis en page comme un magazine
-    ".ff-film{position:relative;z-index:2;pointer-events:auto;color:#EDE3CF}",
+    // passages 2D : le jour à Free Eden (catalogue rose), la nuit à Paradise (rideau rouge)
+    ".ff-film{position:relative;z-index:2;pointer-events:auto}",
     ".ff-film img{display:block;max-width:none}",
-    ".ff-film .hand{font-family:'Homemade Apple',cursive;color:" + PK + ";font-weight:400}",
-    ".ff-film svg.ink{position:absolute;overflow:visible;pointer-events:none;z-index:4}",
-    ".ff-film svg.ink path{fill:none;stroke:" + PK + ";stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1.6s ease}",
-    ".ff-film.vu svg.ink path{stroke-dashoffset:0}",
-    ".ff-film mark{background:linear-gradient(transparent 56%,rgba(242,160,184,.85) 56%,rgba(242,160,184,.85) 90%,transparent 90%);color:inherit}",
-    ".ff-film .sc{font:500 12px/1.4 'EB Garamond',serif;letter-spacing:.32em;text-transform:uppercase;color:#c9a9b0}",
-    // A. free eden : texte à gauche, planche de photos à droite
-    ".ff-eden{background:#14060b url(https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_diff_1k.jpg) 0 0/520px;background-blend-mode:multiply;padding:16vh 6vw 14vh}",
-    ".ff-eden:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(120,20,50,.35),rgba(20,6,11,.85) 70%);pointer-events:none}",
-    ".ff-eden .in{position:relative;z-index:2;max-width:1360px;margin:0 auto;display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:5vw}",
-    ".ff-eden .ttl{font:400 min(13vw,190px)/.82 'Princess Sofia',serif;color:" + PK + ";margin:0 0 4vh;white-space:nowrap}",
-    ".ff-eden p{font:400 21px/1.62 'EB Garamond',serif;margin:0 0 1em}",
-    ".ff-eden .pull{font:400 clamp(34px,3.4vw,52px)/1.08 'EB Garamond',serif;color:#fff;margin:44px 0 8px;letter-spacing:-.015em}",
-    ".ff-eden .qui{margin:0 0 40px}",
-    ".ff-eden .board{position:relative;min-height:1250px}",
-    ".ff-eden figure{position:absolute;margin:0}",
-    ".ff-eden figure img{width:100%;box-shadow:0 30px 60px rgba(0,0,0,.6)}",
-    ".ff-eden figcaption{font:400 13px/1.4 'EB Garamond',serif;color:#b9a8a6;margin-top:10px}",
-    ".ff-eden .f1{left:0;top:2%;width:64%;transform:rotate(-3deg)}",
-    ".ff-eden .f2{left:60%;top:22%;width:44%;transform:rotate(6deg);z-index:2}",
-    ".ff-eden .f3{left:24%;top:50%;width:66%;transform:rotate(-2deg)}",
-    ".ff-eden .f4{left:-4%;top:74%;width:36%;transform:rotate(5deg);z-index:2}",
-    ".ff-eden .t{position:absolute;z-index:5;font-size:19px;line-height:1.35;transform:rotate(-6deg);white-space:nowrap}",
-    // B. les fruits : la fiche de casting, des noms de fleurs barrés
-    ".ff-girls{background:#12050a;padding:14vh 6vw 16vh}",
-    ".ff-girls .in{max-width:1360px;margin:0 auto}",
-    ".ff-girls .hd{display:grid;grid-template-columns:1fr minmax(0,520px);gap:5vw;align-items:end;margin-bottom:9vh}",
-    ".ff-girls h4{margin:0;font:400 min(12vw,170px)/.85 'Princess Sofia',serif;color:" + PK + "}",
-    ".ff-girls .was{font:400 clamp(26px,2.6vw,38px)/1.3 'EB Garamond',serif;color:#9d8a8d;margin:0}",
-    ".ff-girls .was s{text-decoration:none;background:linear-gradient(transparent 52%," + PK + " 52%," + PK + " 60%,transparent 60%)}",
-    ".ff-girls .now{display:block;font:400 26px/1.4 'Homemade Apple',cursive;color:" + PK + ";transform:rotate(-2deg);margin-top:10px}",
-    ".ff-girls .row{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4vw}",
-    ".ff-girls figure{margin:0;position:relative}",
-    ".ff-girls figure:nth-child(2n){margin-top:12vh}",
-    ".ff-girls .num{display:block;font:400 104px/.9 'EB Garamond',serif;color:transparent;-webkit-text-stroke:1.2px " + PK + ";margin-bottom:-24px;position:relative;z-index:2}",
-    ".ff-girls figure img{width:100%;aspect-ratio:3/4.2;object-fit:cover;box-shadow:0 26px 50px rgba(0,0,0,.6)}",
-    ".ff-girls figcaption{font:400 15px/1.5 'EB Garamond',serif;color:#b9a8a6;margin-top:14px}",
-    // C. les règles de paradise : numéros pleins
-    ".ff-rules{background:#12050a;padding:6vh 6vw 16vh}",
-    ".ff-rules .in{max-width:1180px;margin:0 auto}",
-    ".ff-rules h4{font:400 clamp(44px,5vw,76px)/1 'Princess Sofia',serif;color:" + PK + ";margin:0 0 12px}",
-    ".ff-rules .grid{display:grid;grid-template-columns:1fr 1fr;gap:52px 64px;margin-top:56px}",
-    ".ff-rules .r{position:relative;padding-left:96px}",
-    ".ff-rules .nb{position:absolute;left:0;top:4px;width:72px;height:72px;background:" + PK + ";color:#12050a;font:400 60px/72px 'EB Garamond',serif;text-align:center}",
-    ".ff-rules .r p{font:400 19px/1.58 'EB Garamond',serif;margin:0}",
-    ".ff-rules .r b{display:block;font:500 12px/1.4 'EB Garamond',serif;letter-spacing:.3em;text-transform:uppercase;color:#c9a9b0;margin-bottom:8px;font-weight:400}",
-    // D. paradise : plein écran annoté
-    ".ff-par{height:170vh;background:#12050a}",
-    ".ff-par .st{position:sticky;top:0;height:100vh;overflow:hidden}",
-    ".ff-par .st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}",
-    ".ff-par .st:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,5,10,.35),rgba(18,5,10,0) 30%,rgba(18,5,10,.15) 55%,rgba(18,5,10,.92))}",
-    ".ff-par .tx{position:absolute;z-index:3;left:6vw;bottom:9vh;max-width:min(860px,80vw)}",
-    ".ff-par .chant{font:400 clamp(38px,4.6vw,72px)/1.06 'EB Garamond',serif;color:#fff;letter-spacing:-.015em;margin:12px 0 0}",
-    ".ff-par .t{position:absolute;z-index:5;font-size:19px;transform:rotate(-5deg);white-space:nowrap}",
-    "@media (max-width:760px){.ff-eden .in,.ff-girls .hd{grid-template-columns:1fr}.ff-eden .board{min-height:900px}.ff-girls .row,.ff-rules .grid{grid-template-columns:1fr 1fr}.ff-rules .grid{grid-template-columns:1fr}.ff-par .t{display:none}}",
+    ".ff-film .hand{font-family:'Homemade Apple',cursive;font-weight:400}",
+    // A. le catalogue Free Eden
+    ".ff-look{background:#f3c9d1;color:#4a1626;padding:12vh 5vw 14vh;overflow:hidden}",
+    ".ff-look:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 22px,transparent 22px 44px),repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 22px,transparent 22px 44px);opacity:.55;pointer-events:none}",
+    ".ff-look .in{position:relative;max-width:1400px;margin:0 auto}",
+    ".ff-look .mast{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #4a1626;padding-bottom:14px;margin-bottom:5vh}",
+    ".ff-look .logo{font:400 min(11vw,150px)/.8 'Princess Sofia',serif;color:#9e1b3c}",
+    ".ff-look .issue{font:500 12px/1.6 'EB Garamond',serif;letter-spacing:.3em;text-transform:uppercase;text-align:right}",
+    ".ff-look .spread{display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;align-items:start}",
+    ".ff-look .hero{position:relative}",
+    ".ff-look .hero img{width:100%;aspect-ratio:4/5;object-fit:cover}",
+    ".ff-look .hero .tg{position:absolute;right:-5%;bottom:-6%;width:44%;aspect-ratio:4/5;object-fit:cover;transform:rotate(6deg);box-shadow:0 18px 40px rgba(74,22,38,.35)}",
+    ".ff-look .copy p{font:400 20px/1.6 'EB Garamond',serif;margin:0 0 1em}",
+    ".ff-look .copy .kick{font:500 12px/1.4 'EB Garamond',serif;letter-spacing:.3em;text-transform:uppercase;display:block;margin-bottom:18px}",
+    ".ff-look .copy .big{font:400 clamp(34px,3.4vw,54px)/1.05 'EB Garamond',serif;color:#9e1b3c;margin:30px 0 6px}",
+    ".ff-look .copy .src{font:500 11px 'EB Garamond',serif;letter-spacing:.3em;text-transform:uppercase;opacity:.7;display:block;margin-bottom:30px}",
+    ".ff-look .list{border-top:1px solid #4a1626;margin-top:30px}",
+    ".ff-look .list div{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid rgba(74,22,38,.35);padding:12px 0;font:400 18px 'EB Garamond',serif}",
+    ".ff-look .list span:last-child{font:400 16px 'Homemade Apple',cursive;color:#9e1b3c}",
+    // B. shop the look : une fille, une tenue
+    ".ff-shop{background:#f7dde2;color:#4a1626;padding:12vh 5vw 14vh}",
+    ".ff-shop .in{max-width:1400px;margin:0 auto}",
+    ".ff-shop h4{margin:0;font:400 min(9vw,130px)/.85 'Princess Sofia',serif;color:#9e1b3c}",
+    ".ff-shop .was{font:400 22px/1.4 'EB Garamond',serif;margin:18px 0 6vh}",
+    ".ff-shop .was s{text-decoration-color:#9e1b3c;text-decoration-thickness:2px}",
+    ".ff-shop .row{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw}",
+    ".ff-shop .look{position:relative}",
+    ".ff-shop .look .p{width:100%;aspect-ratio:3/4;object-fit:cover}",
+    ".ff-shop .look .o{width:78%;aspect-ratio:1/1;object-fit:cover;margin:-14% 0 0 22%;position:relative;border:8px solid #fff;box-shadow:0 14px 30px rgba(74,22,38,.25)}",
+    ".ff-shop .look:nth-child(2n) .o{margin-left:0;transform:rotate(-3deg)}",
+    ".ff-shop .look:nth-child(2n+1) .o{transform:rotate(3deg)}",
+    ".ff-shop .lbl{display:flex;justify-content:space-between;border-top:1px solid #4a1626;margin-top:16px;padding-top:10px;font:500 12px/1.4 'EB Garamond',serif;letter-spacing:.24em;text-transform:uppercase}",
+    ".ff-shop .lbl b{font:400 18px 'Homemade Apple',cursive;letter-spacing:0;text-transform:none;color:#9e1b3c}",
+    // C. le ticket de caisse
+    ".ff-rec{background:#f3c9d1;padding:10vh 5vw 14vh;overflow:hidden}",
+    ".ff-rec .in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr minmax(0,420px);gap:6vw;align-items:center}",
+    ".ff-rec h4{margin:0 0 20px;font:400 clamp(46px,5vw,84px)/.95 'Princess Sofia',serif;color:#9e1b3c}",
+    ".ff-rec p{font:400 20px/1.6 'EB Garamond',serif;color:#4a1626;margin:0 0 1em}",
+    ".ff-rec .tk{background:#fbfaf6;color:#222;font:400 14px/1.7 'Courier Prime','Courier New',monospace;padding:34px 30px 40px;transform:rotate(2deg);box-shadow:0 30px 50px rgba(74,22,38,.3);-webkit-mask:radial-gradient(circle 7px at 7px 100%,transparent 6px,#000 7px) 0 0/14px 100% repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 7px) no-repeat;mask:radial-gradient(circle 7px at 7px 100%,transparent 6px,#000 7px) 0 100%/14px 14px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 7px) no-repeat}",
+    ".ff-rec .tk .c{text-align:center}",
+    ".ff-rec .tk .l{display:flex;justify-content:space-between;gap:10px}",
+    ".ff-rec .tk hr{border:0;border-top:1px dashed #999;margin:12px 0}",
+    ".ff-rec .tk .bar{height:46px;margin:18px 10px 6px;background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 4px,#222 4px 5px,transparent 5px 9px,#222 9px 12px,transparent 12px 14px)}",
+    ".ff-rec .tk .pen{display:block;font:400 19px 'Homemade Apple',cursive;color:#9e1b3c;transform:rotate(-4deg);margin-top:10px;text-align:center}",
+    // D. la nuit : Paradise derrière le rideau rouge
+    ".ff-night{height:220vh;background:#2a0207}",
+    ".ff-night .st{position:sticky;top:0;height:100vh;overflow:hidden;background:#2a0207}",
+    ".ff-night .curt{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#3d020b 0,#7d0a1c 3.5%,#a5132a 5%,#6a0716 7.5%,#3d020b 10%);transition:none}",
+    ".ff-night .curt.l{right:50%;transform-origin:left}",
+    ".ff-night .curt.r{left:50%;transform-origin:right}",
+    ".ff-night .curt:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 20%,transparent 75%,rgba(0,0,0,.5))}",
+    ".ff-night .stage{position:absolute;inset:0}",
+    ".ff-night .stage img{position:absolute;left:50%;top:50%;height:86vh;transform:translate(-50%,-50%);box-shadow:0 0 120px rgba(255,60,90,.35)}",
+    ".ff-night .glit{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,220,230,.9) 0 1px,transparent 2px),radial-gradient(circle,rgba(255,150,180,.8) 0 1px,transparent 2px);background-size:37px 41px,53px 47px;background-position:0 0,18px 22px;mix-blend-mode:screen;opacity:.5;animation:ffglit 2.6s steps(3) infinite}",
+    "@keyframes ffglit{50%{opacity:.25;background-position:3px 2px,20px 19px}}",
+    ".ff-night .ttl{position:absolute;left:50%;top:7vh;transform:translateX(-50%);font:400 min(9vw,130px)/.9 'Princess Sofia',serif;color:#e0213f;text-shadow:0 0 18px rgba(255,40,70,.6),0 0 60px rgba(255,40,70,.35);white-space:nowrap;z-index:3}",
+    ".ff-night .credits{position:absolute;left:0;right:0;bottom:6vh;text-align:center;z-index:3}",
+    ".ff-night .credits .sc2{font:500 12px 'EB Garamond',serif;letter-spacing:.36em;text-transform:uppercase;color:#ffc2cf}",
+    ".ff-night .credits .ch{font:400 clamp(26px,2.6vw,40px)/1.3 'EB Garamond',serif;color:#fff;letter-spacing:.02em;margin:10px 0 0}",
+    ".ff-night .credits .hand{display:block;margin-top:10px;color:#ffc2cf;font-size:17px}",
+    "@media (max-width:760px){.ff-look .spread,.ff-rec .in{grid-template-columns:1fr}.ff-shop .row{grid-template-columns:1fr 1fr}.ff-look .logo{font-size:18vw}.ff-night .stage img{height:auto;width:92vw}}",
     "@media (max-width:760px){.ff-col{margin:0 22px}.ff-col h3{font-size:44px}.ff-col p{font-size:17.5px}.ff-hero h1{left:22px;font-size:16vw}.ff-hero .top,.ff-hero .n1,.ff-hero .cue{left:22px}.ff-end{grid-template-columns:1fr;padding:22vh 22px 12vh}.ff-src{padding:0 22px 12vh}.ff-stage .cartel{bottom:16px}.ff-stage .room{right:20px}}"
   ].join("\n");
   document.head.appendChild(css);
@@ -179,7 +185,8 @@
   var FILM = {
     fitting: PI("be/8f/f9/be8ff95e93e41a44328b46ee2264d7b9"), tag: PI("d8/25/b8/d825b81b22da9b497f5532c9047fc01f"), mall: PI("e9/af/34/e9af34ca3bf818176e83c04747fcbf60"), charm: PI("50/0a/70/500a704b73f3dc3450bc857bbe2956b6"),
     g1: PI("5d/28/16/5d2816cdee9278eb5a6d074e060d8529"), g2: PI("e3/65/9e/e3659ece67f22baa7b5027599197158d"), g3: PI("15/e8/da/15e8daae412a67f4439241028fd8ad14"), g4: PI("4a/a2/9a/4aa29ac573c9b58536b90ab12587a061"),
-    coven: PI("44/df/25/44df259e6713fe3799b7f98ab2e150f5"), lights: PI("70/86/3e/70863e4b01aebf2b4beacf58b9a13380")
+    coven: PI("44/df/25/44df259e6713fe3799b7f98ab2e150f5"), lights: PI("70/86/3e/70863e4b01aebf2b4beacf58b9a13380"),
+    o1: PI("d9/56/f3/d956f398da4f9b9151224fd3da3afa31"), o2: PI("2e/b0/9d/2eb09da58f70c043aa722742b2a264cb"), o3: PI("9e/90/6c/9e906c6d945ccdb6f1ad879708a4fe01"), o4: PI("1b/8c/3b/1b8c3b2f23dc275a70fbf26476f549aa"), suitcase: PI("bf/da/d8/bfdad8db73d0bde3ddf0c816e106a837")
   };
 
   // une flèche tracée à la main (svg), de (x1,y1) à (x2,y2) en px dans le repère du bloc
@@ -191,32 +198,25 @@
   var w = document.createElement("div"); w.className = "ff-w";
   var h = "<div class='ff-scene'><div class='ff-stage'><div class='vig'></div><div class='grain'></div><div class='load hand'>polishing the fruit…</div><div class='room sc'>the magic lantern</div><div class='cartel'><b>still life with forbidden fruit</b><span class='st'>fresh, Dallas, 2026</span></div></div>";
   h += "<div class='ff-flow'><section class='ff-hero' data-k='0'><div class='top'><span class='sc'>the witching hour</span></div><h1>the girls who<span>ate the apple</span></h1><span class='n1 hand'>a coven in a fitting room, and a very old verse</span><span class='cue'>scroll ↓</span></section>";
-  var EDEN = "<div class='ff-film ff-eden'><div class='in'><div><div class='ttl'>free eden</div><span class='sc'>dallas, texas · the store</span>"
-    + "<p style='margin-top:4vh'>The film never leaves the mall for long. Free Eden is the store where the Fruits work, and its logo is so close to the real Free People one that the Austin Chronicle said you recognise it immediately.</p>"
-    + "<p>Critics described it as a bubble of overpriced accessories, gingham, sequined boots and candy colours. The girls are very good at their job: they use the customers’ insecurities to sell them expensive clothes. After closing, the coven meets in the fitting rooms.</p>"
-    + "<div class='pull'>a <mark>Brandy Melville-meets-Anthropologie</mark> womenswear store</div><span class='sc qui'>Salon, on Free Eden</span>"
-    + "<p>Which, if you were a teenager anywhere near a mall in the last ten years, you can picture perfectly. Linen dresses you can’t afford, a candle that costs more than your lunch, and girls behind the counter who look like they know something you don’t.</p></div>"
-    + "<div class='board'><figure class='f1'><img src='" + FILM.fitting + "' alt=''><figcaption>a fitting room at Free Eden</figcaption></figure>"
-    + "<figure class='f2'><img src='" + FILM.tag + "' alt=''><figcaption>the tag, on sequins</figcaption></figure>"
-    + "<figure class='f3'><img src='" + FILM.lights + "' alt=''><figcaption>the back room, fairy lights</figcaption></figure>"
-    + "<figure class='f4'><img src='" + FILM.charm + "' alt=''><figcaption>the charm bracelets</figcaption></figure>"
-    + "<span class='hand t' style='left:44%;top:-3%'>the hanger is the altar</span>"
-    + "<span class='hand t' style='left:58%;top:45%'>fairy lights, like Lily’s basement</span>"
-    + "<span class='hand t' style='left:36%;top:96%'>little fruit charms. of course</span>"
-    + "</div></div></div>";
-  var GIRLS = "<div class='ff-film ff-girls'><div class='in'><div class='hd'><h4>the fruits</h4><div><p class='was'><s>bluebell</s>, <s>sweet pea</s>, <s>bleeding heart</s></p><span class='now'>apple, cherry, fig… and pumpkin</span></div></div>"
-    + "<div class='row'>" + [[FILM.g1, "lipstick before the shift"], [FILM.g2, "the scream"], [FILM.g3, "veiled for the ritual"], [FILM.g4, "a lighter in the dark"]].map(function (g, i) { return "<figure><span class='num'>0" + (i + 1) + "</span><img src='" + g[0] + "' alt=''><figcaption>" + g[1] + "</figcaption></figure>"; }).join("") + "</div></div></div>";
-  var RULES = "<div class='ff-film ff-rules'><div class='in'><span class='sc'>paradise · house rules</span><h4>how to become a fruit</h4>"
-    + "<div class='grid'>"
-    + "<div class='r'><span class='nb'>1</span><b>the name</b><p>You need a fruit name. Pumpkin gets in partly because hers is one, and apparently a pumpkin counts.</p></div>"
-    + "<div class='r'><span class='nb'>2</span><b>the job</b><p>You have to work at Free Eden. The coven and the store are the same thing.</p></div>"
-    + "<div class='r'><span class='nb'>3</span><b>the queen</b><p>You have to impress Apple, the self-appointed leader. She decides who comes in.</p></div>"
-    + "<div class='r'><span class='nb'>4</span><b>the body</b><p>Apple’s rules decide what you eat and when you’re allowed to see men. Sisterhood, but with a dress code for your whole life.</p></div>"
-    + "</div></div></div>";
-  var PAR = "<div class='ff-film ff-par'><div class='st'><img src='" + FILM.coven + "' alt=''>"
-    + "<span class='hand t' style='left:7vw;top:54vh'>candles, always candles</span>" 
-    + "<span class='hand t' style='right:9vw;top:12vh'>black lace veils</span>"
-    + "<div class='tx'><span class='sc'>paradise · after closing</span><p class='chant'>“goat’s milk, <mark>thigh gaps</mark>, rose petals, bone casts…”</p><span class='hand' style='display:block;margin-top:14px;font-size:18px'>the coven’s chant, in the film</span></div></div></div>";
+  var EDEN = "<div class='ff-film ff-look'><div class='in'><div class='mast'><div class='logo'>free eden</div><div class='issue'>the fall edit<br>dallas, texas</div></div>"
+    + "<div class='spread'><div class='hero'><img src='" + FILM.fitting + "' alt=''><img class='tg' src='" + FILM.tag + "' alt=''></div>"
+    + "<div class='copy'><span class='kick'>where the fruits work</span>"
+    + "<p>The film never leaves the mall for long. Free Eden is the store where the Fruits work, and its logo is so close to the real Free People one that the Austin Chronicle said you recognise it immediately.</p>"
+    + "<p>Critics described it as a bubble of overpriced accessories, gingham, sequined boots and candy colours. The girls are very good at their job: they use the customers’ insecurities to sell them expensive clothes.</p>"
+    + "<div class='big'>“a Brandy Melville-meets-Anthropologie womenswear store”</div><span class='src'>Salon</span>"
+    + "<p>If you were a teenager anywhere near a mall in the last ten years, you can picture it. Linen dresses you can’t afford, a candle that costs more than your lunch, and girls behind the counter who look like they know something you don’t.</p>"
+    + "<div class='list'><div><span>gingham, sequins, candy colours</span><span>the shop floor</span></div><div><span>fairy lights</span><span>the back room</span></div><div><span>the fitting rooms</span><span>after closing</span></div></div>"
+    + "</div></div></div></div>";
+  var GIRLS = "<div class='ff-film ff-shop'><div class='in'><h4>shop the look</h4><p class='was'>In the play they were <s>Bluebell</s>, <s>Sweet Pea</s> and <s>Bleeding Heart</s>. In the film, they’re fruit.</p>"
+    + "<div class='row'>" + [[FILM.g1, FILM.o1, "look 01"], [FILM.g2, FILM.o2, "look 02"], [FILM.g3, FILM.o3, "look 03"], [FILM.g4, FILM.o4, "look 04"]].map(function (g) { return "<div class='look'><img class='p' src='" + g[0] + "' alt=''><img class='o' src='" + g[1] + "' alt=''><div class='lbl'><span>" + g[2] + "</span><b>not for sale</b></div></div>"; }).join("") + "</div>"
+    + "<span class='hand' style='display:block;margin-top:5vh;font-size:18px;color:#9e1b3c'>stills from the film, outfits found on pinterest</span></div></div>";
+  var RULES = "<div class='ff-film ff-rec'><div class='in'><div><h4>how to become a fruit</h4><p>Getting into Paradise works like getting a job at Free Eden, because it is a job at Free Eden. You need a fruit name, you need the store, and you need Apple to like you. Pumpkin gets in partly because her name is a fruit, and apparently a pumpkin counts.</p><p>After that, Apple’s rules decide what you eat and when you’re allowed to see men. Sisterhood, but with a dress code for your whole life.</p></div>"
+    + "<div class='tk'><div class='c'>FREE EDEN<br>DALLAS, TX<br>* PARADISE *</div><hr>"
+    + "<div class='l'><span>1 FRUIT NAME</span><span>REQ</span></div><div class='l'><span>1 JOB, FREE EDEN</span><span>REQ</span></div><div class='l'><span>1 APPROVAL, APPLE</span><span>PENDING</span></div><div class='l'><span>FOOD RULES</span><span>INCL</span></div><div class='l'><span>RULES ABOUT MEN</span><span>INCL</span></div><hr>"
+    + "<div class='l'><span>TOTAL</span><span>EVERYTHING</span></div><hr><div class='c'>NO REFUNDS<br>NO EXCHANGES</div><div class='bar'></div><span class='pen'>welcome, pumpkin</span></div></div></div>";
+  var PAR = "<div class='ff-film ff-night'><div class='st'><div class='stage'><img src='" + FILM.coven + "' alt=''></div><div class='glit'></div><div class='curt l'></div><div class='curt r'></div>"
+    + "<div class='ttl'>paradise</div>"
+    + "<div class='credits'><span class='sc2'>after closing · the coven’s chant</span><p class='ch'>goat’s milk · thigh gaps · rose petals · bone casts</p><span class='hand'>from the film</span></div></div></div>";
   S.forEach(function (s, i) {
     if (i === 6) h += PAR;
     h += "<section class='ff-sec " + s.side + "' data-k='" + s.k + "'><div class='ff-col'><span class='lat sc'>" + s.lat + "</span><span class='fr'>" + s.fr + "</span><h3>" + s.h + "</h3>" + s.p.map(function (x, i) { return /^<(span|blockquote)/.test(x) ? x : "<p" + (i === 0 ? " class='first'" : "") + ">" + x + "</p>"; }).join("") + (s.n ? "<span class='note hand'>" + s.n + "</span>" : "") + "</div></section>";
@@ -255,6 +255,7 @@
     ["Was it really an apple?", "https://www.livescience.com/what-was-forbidden-fruit-in-eden.html", "Live Science"],
     ["The coven’s chant", "https://www.npr.org/transcripts/nx-s1-5761317", "NPR"],
     ["How to join the Fruits", "https://www.pluggedin.com/movie-reviews/forbidden-fruits-2026/", "Plugged In"],
+    ["Outfit pictures, via Pinterest", "https://www.pinterest.com/pin/652247958579460419/", "1"], ["", "https://www.pinterest.com/pin/1106126358472668124/", "2"], ["", "https://www.pinterest.com/pin/1114148395342661870/", "3"], ["", "https://www.pinterest.com/pin/979884831447443002/", "4"],
     ["Film stills, Forbidden Fruits (2026), dir. Meredith Alloway, IFC / Shudder, via Pinterest", "https://www.pinterest.com/pin/1126744400546555343/", "1"],
     ["", "https://www.pinterest.com/pin/722616702756714653/", "2"], ["", "https://www.pinterest.com/pin/799389002654359489/", "3"], ["", "https://www.pinterest.com/pin/722616702758371641/", "4"], ["", "https://www.pinterest.com/pin/522910206756825707/", "5"], ["", "https://www.pinterest.com/pin/722616702756192342/", "6"], ["", "https://www.pinterest.com/pin/799389002654359524/", "7"], ["", "https://www.pinterest.com/pin/728527677262124465/", "8"], ["", "https://www.pinterest.com/pin/722616702756177482/", "9"],
     ["3D: Game Ready Fruit Asset Pack & Grapefruit", "https://sketchfab.com/meerschaumdigital", "Meerschaum Digital, CC BY 4.0"],
@@ -275,6 +276,9 @@
   window.FF_STATE = function (s) { if (st.textContent !== s) st.textContent = s; };
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("vu"); }); }, { threshold: .25 });
   Array.prototype.forEach.call(w.querySelectorAll(".ff-film"), function (el) { io.observe(el); });
+  var night = w.querySelector(".ff-night"), cl = night.querySelector(".curt.l"), cr = night.querySelector(".curt.r");
+  function curtain() { var r = night.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (night.offsetHeight - innerHeight))), o = Math.min(1, p * 1.6); cl.style.transform = "scaleX(" + (1 - o * .82).toFixed(3) + ")"; cr.style.transform = "scaleX(" + (1 - o * .82).toFixed(3) + ")"; }
+  addEventListener("scroll", curtain, { passive: true }); curtain();
   window.FF_SECS = Array.prototype.slice.call(w.querySelectorAll(".ff-flow section"));
   window.FF_STAGE = w.querySelector(".ff-stage");
   var m = document.createElement("script"); m.type = "module"; m.src = BASE + "site/fruits-3d.js"; document.body.appendChild(m);
