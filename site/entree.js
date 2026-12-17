@@ -26,13 +26,15 @@ const ROSE = "#F2A0B8";
 
 /* rendu */
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+let pr = Math.min(1.5, devicePixelRatio || 1);
+renderer.setPixelRatio(pr);
 renderer.setSize(L(), H());
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.1;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false;
 zone.prepend(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x060405);
@@ -45,7 +47,35 @@ const ENV = 0.35;
 /* chargement : les objets viennent directement de Poly Haven */
 const manager = new THREE.LoadingManager();
 const correspondances = {};
-manager.setURLModifier((u) => correspondances[u] || u);
+const neutre = (r, g, b) => { const c = document.createElement("canvas"); c.width = c.height = 1; const x = c.getContext("2d"); x.fillStyle = "rgb(" + r + "," + g + "," + b + ")"; x.fillRect(0, 0, 1, 1); return c.toDataURL(); };
+const PLAT = { nor: neutre(128, 128, 255), arm: neutre(255, 217, 0) };
+/* outdoor props are seen at night from far away: their heavy detail maps are swapped for flat ones */
+const ALLEGES = /\/(dead_quiver_trunk|dead_tree_trunk_02|tree_stump_01|rock_moss_set_01|dead_tree_trunk|dry_branches_medium_01)_(arm|nor_gl)_1k\.jpg$/;
+const GARDE_NORMALE = /\/(dead_tree_trunk|dry_branches_medium_01)_nor_gl_1k\.jpg$/;
+PLAT.rough = neutre(204, 204, 204);
+/* indoor props: the detail maps (relief, roughness, metal) come after the room is open, the room never waits for them */
+const DIFFERES = /\/Models\/jpg\/1k\/[^/]+\/[^/]+_(nor_gl|arm|rough)_1k\.jpg$/;
+const differes = new Set();
+manager.setURLModifier((u) => { const v = correspondances[u] || u; const m = ALLEGES.exec(v); if (m && !GARDE_NORMALE.test(v)) return m[2] === "arm" ? PLAT.arm : PLAT.nor; const d = DIFFERES.exec(v); if (d && differes.has(v)) return d[1] === "nor_gl" ? PLAT.nor : d[1] === "arm" ? PLAT.arm : PLAT.rough; return v; });
+const fileFine = []; let finesEnCours = 0, finesPretes = false, enCharge = 0;
+const imgL = new THREE.ImageLoader(); imgL.setCrossOrigin("anonymous");
+function affine() {
+  if (!finesPretes || enCharge) return;
+  while (finesEnCours < 3 && fileFine.length) {
+    const { tex, url } = fileFine.shift(); finesEnCours++;
+    imgL.load(url, (img) => { tex.image = img; tex.needsUpdate = true; finesEnCours--; affine(); }, undefined, () => { finesEnCours--; affine(); });
+  }
+}
+function prevoitFines(res, base) {
+  const p = res.parser, j = p.json, vus = new Set();
+  res.scene.traverse((o) => { if (!o.isMesh) return; for (const mat of [].concat(o.material)) for (const k of ["normalMap", "roughnessMap", "metalnessMap", "aoMap"]) {
+    const t = mat && mat[k]; if (!t || vus.has(t)) continue; vus.add(t);
+    const a = p.associations.get(t); if (!a || a.textures === undefined) continue;
+    const img = j.images[j.textures[a.textures].source]; if (!img || !img.uri) continue;
+    const url = correspondances[base + img.uri]; if (url && differes.has(url)) fileFine.push({ tex: t, url });
+  } });
+  affine();
+}
 manager.onProgress = (u, a, b) => { const e = document.getElementById("pct"); if (e) e.textContent = Math.round(a / b * 100) + " %"; };
 const gltf = new GLTFLoader(manager), texL = new THREE.TextureLoader(manager);
 gltf.setMeshoptDecoder(MeshoptDecoder);
@@ -57,8 +87,10 @@ async function modele0(id) {
   if (modeles[id]) return modeles[id];
   const j = await (await fetch("https://api.polyhaven.com/files/" + id)).json();
   const g = j.gltf["1k"].gltf, base = g.url.slice(0, g.url.lastIndexOf("/") + 1);
-  for (const k in g.include) correspondances[base + k] = g.include[k].url;
-  modeles[id] = (await gltf.loadAsync(g.url)).scene;
+  for (const k in g.include) { const url = g.include[k].url; correspondances[base + k] = url; if (!ALLEGES.test(url) && DIFFERES.test(url)) differes.add(url); }
+  const res = await gltf.loadAsync(g.url);
+  modeles[id] = res.scene;
+  try { prevoitFines(res, base); } catch (e) {}
   return modeles[id];
 }
 function pbr(id, rep) {
@@ -325,7 +357,7 @@ SCENES.vitrine = {
 };
 
 /* ---------- outside: the pyre, the forest and the castle ---------- */
-const DEPOT = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@27e3b9589acccf042ed3821b7fdecc625b1dc0dc/models/";
+const DEPOT = "https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@02210675e918a3503d113a2f035cb28c8e878b14/models/";
 const feuT = { value: 0 };
 let hauteur = () => 0;
 function haloTex() { const [c, g] = toile(128, 128); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,.55)"); gr.addColorStop(.4, "rgba(255,255,255,.12)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); }
@@ -452,11 +484,12 @@ function foret(n, hMin, hMax, zMin, zMax) {
 }
 SCENES.dehors = {
   g: new THREE.Group(), attente: "lighting the pyre…",
-  besoins: ["dead_tree_trunk", "dead_quiver_trunk", "root_cluster_02", "bark_debris_01", "rock_moss_set_01", "dead_tree_trunk_02", "tree_stump_01", "dry_branches_medium_01"],
+  besoins: ["dead_tree_trunk", "dead_quiver_trunk", "dry_branches_medium_01"],
   ambiance: { fond: null, brume: new THREE.FogExp2(0x0b0e17, .0042), expo: 1.0, env: "nuit", fov: 38, loin: 900, pres: .1, sansBougie: true, bloom: true, parallaxe: .8, arrivee: V(0, 0, 0) },
   async prepare() {
-    if (!envs.nuit) envs.nuit = pm.fromEquirectangular(await new RGBELoader(manager).loadAsync(PH + "HDRIs/hdr/1k/moonless_golf_1k.hdr")).texture;
-    this.chateau = (await gltf.loadAsync("https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@27e3b9589acccf042ed3821b7fdecc625b1dc0dc/models/castle-l/castle.gltf")).scene;
+    const [hdr, chateau] = await Promise.all([envs.nuit ? null : new RGBELoader(manager).loadAsync(PH + "HDRIs/hdr/1k/moonless_golf_1k.hdr"), gltf.loadAsync("https://cdn.jsdelivr.net/gh/thewitchinghour7456-sketch/the-witching-hour@27e3b9589acccf042ed3821b7fdecc625b1dc0dc/models/castle-l/castle.gltf")]);
+    if (hdr) envs.nuit = pm.fromEquirectangular(hdr).texture;
+    this.chateau = chateau.scene;
   },
   init() {
     const g = this.g;
@@ -478,23 +511,24 @@ SCENES.dehors = {
     g.add(foret(3200, 12, 30, -330, -120));
     const b = new THREE.Group(); b.position.set(3.2, 0, -10); g.add(b); this.bucher = b;
     const pieu = centre(copie("dead_quiver_trunk", "dead_quiver_trunk_LOD0")); pieu.scale.set(1.6, 2.4, 1.6); auSol(pieu); b.add(pieu);
-    for (let k = 0; k < 46; k++) {
+    const nb = etroit() ? 28 : 46;
+    for (let k = 0; k < nb; k++) {
       const a = k * 2.399, ch = k % 3, r = 2.3 - ch * .55 + Math.random() * .3, pente = .25 + ch * .25 + Math.random() * .15, Lg = 1.8 + Math.random() * .9;
       const dir = V(-Math.cos(a), pente, -Math.sin(a)).normalize(), bas = V(Math.cos(a) * r, .05 + ch * .35, Math.sin(a) * r);
       const log = centre(copie("dead_tree_trunk")); log.scale.set(Lg / 3.05, .6 + Math.random() * .4, .6 + Math.random() * .4);
-      log.quaternion.setFromUnitVectors(V(1, 0, 0), dir); log.rotateX(Math.random() * 6); log.position.copy(bas).addScaledVector(dir, Lg / 2); b.add(log);
+      log.quaternion.setFromUnitVectors(V(1, 0, 0), dir); log.rotateX(Math.random() * 6); log.position.copy(bas).addScaledVector(dir, Lg / 2); if (k % 4) log.traverse((o) => { o.castShadow = false; }); b.add(log);
     }
     for (let k = 0; k < 7; k++) { const br = centre(copie("dry_branches_medium_01")); br.scale.setScalar(1.6 + Math.random()); br.rotation.set(Math.random() * .6, k * .9, Math.random() * .6); const a = k * .9, r = 1.2 + Math.random() * .8; br.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); auSol(br, Math.random() * .4); b.add(br); }
-    const rac = centre(copie("root_cluster_02")); rac.scale.setScalar(.7); auSol(rac); b.add(rac);
-    const ec = centre(copie("bark_debris_01")); ec.scale.setScalar(1.4); ec.position.set(1.2, 0, 1); auSol(ec); b.add(ec);
     const fl = grandesFlammes(); fl.scale.set(1.6, 1.7, 1.6); b.add(fl); this.flammes = fl;
     this.etinc = etincelles(); this.etinc.position.y = .3; b.add(this.etinc);
     this.fumee = fumees(); b.add(this.fumee);
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: 0xff7a30, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .18, fog: false })); halo.scale.set(26, 26, 1); halo.position.y = 5; b.add(halo);
-    const feu = new THREE.PointLight(0xff7a2a, 160, 38, 2); feu.castShadow = true; feu.shadow.mapSize.set(2048, 2048); feu.shadow.bias = -.002; feu.shadow.radius = 3; feu.position.set(3.2, 3.2, -10); g.add(feu); this.feu = feu;
-    const roc = centre(copie("rock_moss_set_01", "rock_moss_set_01_rock01")); roc.scale.setScalar(1.2); roc.position.set(-4.2, 0, -3.5); auSol(roc); g.add(roc);
-    const tr = centre(copie("dead_tree_trunk_02")); tr.scale.setScalar(1.3); tr.rotation.y = .6; tr.position.set(-6, 0, -12); auSol(tr); g.add(tr);
-    const st = centre(copie("tree_stump_01")); st.position.set(7, 0, -9); auSol(st); g.add(st);
+    const feu = new THREE.PointLight(0xff7a2a, 160, 38, 2); feu.castShadow = true; feu.shadow.mapSize.set(1024, 1024); feu.shadow.bias = -.002; feu.shadow.radius = 3; feu.position.set(3.2, 3.2, -10); g.add(feu); this.feu = feu;
+    Promise.all(["rock_moss_set_01", "dead_tree_trunk_02", "tree_stump_01"].map(modele)).then(() => {
+      const roc = centre(copie("rock_moss_set_01", "rock_moss_set_01_rock01")); roc.scale.setScalar(1.2); roc.position.set(-4.2, 0, -3.5); auSol(roc); g.add(roc);
+      const tr = centre(copie("dead_tree_trunk_02")); tr.scale.setScalar(1.3); tr.rotation.y = .6; tr.position.set(-6, 0, -12); auSol(tr); g.add(tr);
+      const st = centre(copie("tree_stump_01")); st.position.set(7, 0, -9); auSol(st); g.add(st);
+    }).catch(() => {});
     const c = this.chateau, S = 2.4; c.scale.setScalar(S);
     c.traverse((o) => { if (o.isMesh) { o.material.envMapIntensity = .5; o.userData.chateau = true; } });
     const ch = new THREE.Group(); ch.add(c); g.add(ch);
@@ -674,7 +708,7 @@ SCENES.boite = {
   ui() {
     const st = document.createElement("style"); st.textContent = STYLE_BOITE; document.head.appendChild(st);
     const d = document.createElement("div"); d.className = "ui-boite";
-    d.innerHTML = '<p class="credit-boite">music box: <a href="https://sketchfab.com/weirdo.ar" target="_blank" rel="noopener">Weirdo.ar</a>, CC BY 4.0</p>'
+    d.innerHTML = ''
       + '<div class="gauche"><p class="num">a room of the midnight coven</p><h1>the music box</h1><p class="dit">Songs about witches, from films, records and everywhere else. Pick a card and the box plays it.</p>'
       + '<p class="joue" aria-live="polite"></p><div class="lecteur" hidden></div><div class="actions" hidden><button type="button" class="stop">close the lid</button><a class="yt" href="#" target="_blank" rel="noopener">open on YouTube ↗</a></div></div>'
       + '<div class="cartes" role="list"></div>';
@@ -736,7 +770,7 @@ const SABBATS = [
 function sabbatDuJour() { const d = new Date(), j = (d.getMonth() * 31 + d.getDate()); const debuts = [[9 * 31 + 15, 0], [11 * 31 + 5, 1], [0 * 31 + 20, 2], [2 * 31 + 5, 3], [3 * 31 + 18, 4], [5 * 31 + 5, 5], [6 * 31 + 18, 6], [8 * 31 + 5, 7]]; let r = 1, best = -1; for (const [s, i] of debuts) if (j >= s && s > best) { best = s; r = i; } if (best < 0) r = 1; return r; }
 async function billets(tag) {
   try {
-    const t = await (await fetch("/tagged/" + encodeURIComponent(tag), { credentials: "same-origin" })).text();
+    const r = await fetch("/tagged/" + encodeURIComponent(tag), { credentials: "same-origin" }); if (!r.ok) return []; const t = await r.text();
     const doc = new DOMParser().parseFromString(t, "text/html");
     return [...doc.querySelectorAll("article.billet")].map((b) => {
       const h = b.querySelector("h2"), q = b.querySelector(".question"), lien = b.querySelector("a.quand");
@@ -845,7 +879,7 @@ SCENES.bal = {
   ui() {
     const st = document.createElement("style"); st.textContent = STYLE_BAL; document.head.appendChild(st);
     const d = document.createElement("div"); d.className = "ui-bal";
-    d.innerHTML = '<p class="credit-bal">ballroom: <a href="https://sketchfab.com/TheHallwylMuseum" target="_blank" rel="noopener">The Hallwyl Museum</a>, CC BY 4.0</p>'
+    d.innerHTML = ''
       + '<div class="gauche"><p class="num">a room of the midnight coven</p><h1>the witches\' ball</h1><p class="sab"></p><p class="dit"></p><div class="articles"></div>'
       + '<div class="musique"><button type="button" class="jouer">play the waltz</button><button type="button" class="autre" hidden>another song</button><span class="titre-m"></span></div><div class="lecteur-bal" hidden></div></div>'
       + '<div class="roue" role="group" aria-label="the wheel of the year"><div class="centre">the wheel</div></div>'
@@ -919,7 +953,7 @@ SCENES.bal = {
 
 
 /* lumières */
-const bougie = new THREE.PointLight(0xffa25a, 1.2, 4, 2); bougie.castShadow = true; bougie.shadow.mapSize.set(2048, 2048); bougie.shadow.bias = -.0005; bougie.shadow.radius = 4; scene.add(bougie);
+const bougie = new THREE.PointLight(0xffa25a, 1.2, 4, 2); bougie.castShadow = true; bougie.shadow.mapSize.set(1024, 1024); bougie.shadow.bias = -.0005; bougie.shadow.radius = 4; scene.add(bougie);
 const appoint = new THREE.PointLight(0xf2b0c0, .25, 4, 2); scene.add(appoint);
 
 /* texte et interactions */
@@ -935,24 +969,24 @@ let attente = null;
 const charges = {};
 function charge(nom) {
   const S = SCENES[nom]; if (!S || S.pret) return Promise.resolve();
-  return charges[nom] || (charges[nom] = (async () => { await Promise.all((S.besoins || []).map(modele)); if (S.prepare) await S.prepare(); if (!S.pret) { S.init(); S.pret = true; } })());
+  return charges[nom] || (charges[nom] = (async () => { enCharge++; try { await Promise.all([...(S.besoins || []).map(modele), nom === "dehors" ? null : cave()]); if (S.prepare) await S.prepare(); if (!S.pret) { S.init(); S.pret = true; } } finally { enCharge--; affine(); } })());
 }
 const PIECES3D = ["tarot", "apothicaire", "autel", "boite", "bal"];
 let chauffe = false;
-async function prechauffe(nom) { if (chauffe) return; chauffe = true; try { await charge("salle").catch(() => {}); await Promise.all(PIECES3D.map((n) => charge(n).catch(() => {}))); } finally { chauffe = false; } }
+async function prechauffe(nom) { if (chauffe) return; chauffe = true; try { await charge("salle").catch(() => {}); for (const n of PIECES3D) await charge(n).catch(() => {}); } finally { chauffe = false; } }
 async function montre(nom) {
   document.querySelectorAll(".onglets button").forEach((b) => b.setAttribute("aria-selected", b.dataset.s === nom));
   const aide = el("aide"); if (aide) aide.textContent = AIDES[nom] || "";
   const S = SCENES[nom];
+  attente = nom;
   if (!S.pret) {
-    attente = nom;
     const ch = el("chargement"); if (ch) { ch.firstChild.textContent = S.attente || "lighting the candles…"; ch.hidden = false; }
     await charge(nom);
     if (ch) ch.hidden = true;
     if (attente !== nom) return;
   }
   if (actuelle) { scene.remove(SCENES[actuelle].g); if (SCENES[actuelle].quitte) SCENES[actuelle].quitte(); }
-  actuelle = nom; scene.add(S.g);
+  actuelle = nom; scene.add(S.g); zone.classList.add("pret"); finesPretes = true; affine();
   const a = S.ambiance || AMB_PIECE;
   scene.background = a.fond; scene.fog = a.brume; renderer.toneMappingExposure = a.expo;
   scene.environment = a.env ? envs[a.env] : null;
@@ -980,18 +1014,39 @@ el("prec").onclick = () => choisir(sel - 1);
 el("suiv").onclick = () => choisir(sel + 1);
 addEventListener("keydown", (e) => { if (e.target.closest && e.target.closest("input")) return; if (e.key === "ArrowRight") choisir(sel + 1); if (e.key === "ArrowLeft") choisir(sel - 1); });
 const ray = new THREE.Raycaster(), pt = new THREE.Vector2(), souris = new THREE.Vector2();
-function touche(e) { if (!actuelle) return null; const r = renderer.domElement.getBoundingClientRect(); pt.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(pt, camera); const h = ray.intersectObjects(SCENES[actuelle].items(), false)[0]; return h ? h.object : null; }
-renderer.domElement.addEventListener("pointermove", (e) => { const r = renderer.domElement.getBoundingClientRect(); souris.set((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5); const o = touche(e); survol = o && o.userData.i !== undefined ? o.userData.i : -1; renderer.domElement.style.cursor = o ? "pointer" : "default"; if (SCENES[actuelle] && SCENES[actuelle].survol) SCENES[actuelle].survol(o); });
+const boite = new THREE.Box3(), coin = V(0, 0, 0), touches = [];
+/* picking tests bounding boxes first and only walks the triangles of light meshes, so hovering never stalls */
+function touche(e) {
+  if (!actuelle) return null;
+  const r = renderer.domElement.getBoundingClientRect(); pt.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(pt, camera);
+  let best = null, dmin = Infinity;
+  for (const m of SCENES[actuelle].items()) {
+    if (!m.isMesh || !m.visible || !m.geometry) continue;
+    const g = m.geometry; if (!g.boundingBox) g.computeBoundingBox();
+    boite.copy(g.boundingBox).applyMatrix4(m.matrixWorld);
+    if (!ray.ray.intersectBox(boite, coin)) continue;
+    let d = coin.distanceTo(ray.ray.origin);
+    const n = g.index ? g.index.count / 3 : g.attributes.position.count / 3;
+    if (n < 20000) { touches.length = 0; m.raycast(ray, touches); if (!touches.length) continue; d = touches.reduce((a, t) => Math.min(a, t.distance), Infinity); }
+    if (d < dmin) { dmin = d; best = m; }
+  }
+  return best;
+}
+let survolEv = null;
+renderer.domElement.addEventListener("pointermove", (e) => { const r = renderer.domElement.getBoundingClientRect(); souris.set((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5); if (e.pointerType === "mouse") survolEv = e; });
+function majSurvol() { const e = survolEv; survolEv = null; if (!e) return; const o = touche(e); survol = o && o.userData.i !== undefined ? o.userData.i : -1; renderer.domElement.style.cursor = o ? "pointer" : "default"; if (SCENES[actuelle] && SCENES[actuelle].survol) SCENES[actuelle].survol(o); }
 renderer.domElement.addEventListener("click", (e) => { const o = touche(e); if (!o) return; if (SCENES[actuelle].clic) return SCENES[actuelle].clic(o); if (o.userData.i !== undefined) choisir(o.userData.i); });
 addEventListener("resize", () => { renderer.setSize(L(), H()); composer.setSize(L(), H()); camera.aspect = L() / H(); camera.updateProjectionMatrix(); if (actuelle) { const [p, v] = SCENES[actuelle].cam(); camPos.copy(p); camVise.copy(v); } });
 
 /* démarrage */
 if (mode === "vitrine") zone.classList.add("allume");
+if (mode === "entree" && !(location.hash || "").slice(1)) document.body.classList.add("v-dehors");
 try { await Promise.all([document.fonts.load("96px 'Princess Sofia'"), document.fonts.load("40px 'EB Garamond'")]); } catch (e) {}
 majTexte();
 const pm = new THREE.PMREMGenerator(renderer);
 const envs = {};
-envs.cave = pm.fromEquirectangular(await new RGBELoader(manager).loadAsync(PH + "HDRIs/hdr/1k/castle_zavelstein_cellar_1k.hdr")).texture;
+let caveP = null;
+const cave = () => caveP || (caveP = new RGBELoader(manager).loadAsync(PH + "HDRIs/hdr/1k/castle_zavelstein_cellar_1k.hdr").then((t) => { envs.cave = pm.fromEquirectangular(t).texture; }));
 const AMB_PIECE = { fond: new THREE.Color(0x060405), brume: new THREE.Fog(0x060405, 2.8, 7), expo: 1.1, env: "cave" };
 const depart = (location.hash || "").slice(1);
 document.querySelectorAll("[data-aller]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); const n = b.dataset.aller; if (n === "salle" && actuelle === "dehors") voyage("salle", () => SCENES.dehors.avance()); else voyage(n); }));
@@ -1000,7 +1055,7 @@ zone.classList.add("pret");
 
 let visible = true;
 new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(zone);
-let prec = performance.now();
+let prec = performance.now(), prec0 = prec, moy = 16, image = 0, ombresFaites = false;
 renderer.setAnimationLoop((now) => {
   const dt = Math.min(.05, (now - prec) / 1000); prec = now;
   if (!visible || !actuelle) return;
@@ -1012,7 +1067,12 @@ renderer.setAnimationLoop((now) => {
   camera.position.lerp(V(camPos.x + souris.x * px, camPos.y - souris.y * px * .6, camPos.z), Math.min(1, dt * (SCENES[actuelle].vitesse || 3)));
   vise.lerp(camVise, Math.min(1, dt * 3)); camera.lookAt(vise);
   if (SCENES[actuelle].apres) SCENES[actuelle].apres();
+  if (++image % 2 === 0) majSurvol();
+  if (image % 2 === 1 || !ombresFaites) { renderer.shadowMap.needsUpdate = true; ombresFaites = true; }
   if (bloom.enabled) composer.render(); else renderer.render(scene, camera);
+  /* if the device struggles, render fewer pixels */
+  moy = moy * .95 + (now - prec0) * .05; prec0 = now;
+  if (image > 90 && moy > 30 && pr > 1) { pr = Math.max(1, pr - .25); renderer.setPixelRatio(pr); composer.setPixelRatio(pr); renderer.setSize(L(), H()); composer.setSize(L(), H()); moy = 16; image = 0; }
 });
 window.__e = { choisir, montre, voyage, S: SCENES, scene, camera };
 }
