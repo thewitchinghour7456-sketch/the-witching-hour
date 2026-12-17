@@ -80,7 +80,7 @@
     ".ff-eden .side p{margin:0;font-size:21px;line-height:1.55;color:#3a0c18;max-width:420px}",
     ".ff-eden .mall{width:78%;aspect-ratio:3/4;margin-left:18%}",
     ".ff-eden .charm{position:absolute;z-index:1;right:7vw;top:10vh;width:min(24vw,340px);aspect-ratio:1/1;border-radius:50%;box-shadow:0 24px 50px rgba(90,20,40,.3)}",
-    ".ff-eden .cn{position:absolute;z-index:1;right:calc(7vw + min(24vw,340px) + 18px);top:calc(10vh + min(12vw,170px));font-size:17px;line-height:1.7;transform:rotate(-4deg);text-align:right}",
+    ".ff-eden .cn{position:absolute;z-index:1;right:7vw;top:calc(10vh + min(24vw,340px) + 22px);font-size:17px;line-height:1.7;transform:rotate(-4deg);text-align:right}",
     ".ff-eden .n{font-size:17px;transform:rotate(-3deg);display:block;line-height:1.7}",
     // B. les fruits : quatre portraits, des étiquettes à la main
     ".ff-girls{background:#1a0910;padding:16vh 5vw 18vh}",
