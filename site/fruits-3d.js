@@ -47,7 +47,7 @@ async function model(id) {
   return s;
 }
 function fit(o, size, axis = 'y') {
-  const b = new THREE.Box3().setFromObject(o), s = b.getSize(V(0, 0, 0)); o.scale.multiplyScalar(size / s[axis]);
+  const b = new THREE.Box3().setFromObject(o), s = b.getSize(V(0, 0, 0)); o.scale.multiplyScalar(size / (axis === 'm' ? Math.max(s.x, s.y, s.z) : s[axis]));
   const b2 = new THREE.Box3().setFromObject(o), c = b2.getCenter(V(0, 0, 0));
   o.position.x -= c.x; o.position.z -= c.z; o.position.y -= b2.min.y;
   const g = new THREE.Group(); g.add(o); return g;
@@ -189,10 +189,10 @@ Promise.all(['pack', 'pome', 'fig', 'cherries', 'grapes', 'grapefruit', 'pearls'
   // sur le velours et la table
   if (pack) {
     put(pick(pack, 'Apple'), 0.085, 0.13, TOP, 0.05, 2.6, 'y', 1.1, 0.004);
-    put(pick(pack, 'Peach'), 0.075, 0.33, TOP, -0.1, 0.4, 'y', 3.1, 0.004);
-    put(pick(pack, 'Cut_Yellow_Peach'), 0.07, 0.24, TOP, 0.06, 2.4, 'y', 3.7, 0.003);
-    put(pick(pack, 'Red_Pear'), 0.11, 0.4, TOP, -0.02, 0.8, 'y', 4.4, 0.004);
-    put(pick(pack, 'Pumpkin'), 0.15, 0.54, TOP, -0.22, 0.5, 'x', 5.5, 0.005);
+    put(pick(pack, 'Peach'), 0.075, 0.3, TOP, -0.12, 0.4, 'm', 3.1, 0.004);
+    put(pick(pack, 'Cut_Yellow_Peach'), 0.07, 0.24, TOP, 0.06, 2.4, 'm', 3.7, 0.003);
+    put(pick(pack, 'Red_Pear'), 0.1, 0.4, TOP, -0.04, 0.8, 'm', 4.4, 0.004);
+    put(pick(pack, 'Pumpkin'), 0.13, 0.56, TOP, -0.24, 0.5, 'm', 5.5, 0.005);
   }
   put(fig, 0.065, -0.22, TOP, 0.17, 0.6, 'y', 7.7, 0.003);
   if (fig) { put(fig.clone(true), 0.06, -0.3, TOP, 0.06, 2.6, 'y', 8.1, 0.003); }
