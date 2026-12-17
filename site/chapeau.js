@@ -143,9 +143,9 @@
   var col = w.querySelector(".ch-col"), cst = col.querySelector(".st");
   // morceaux : image, découpe (x0,y0,x1,y1 en fractions), position finale (centre x,y en vw/vh-ish), largeur, rotation, libellé
   var FR = [
-    { i: "goya", c: [.38, .13, .56, .42], x: 0, y: -27, w: 13, r: -2, l: "the cone · Goya, 1799", ld: 1 },
+    { i: "goya", c: [.34, .18, .64, .42], x: 1, y: -26, w: 15, r: -2, l: "the cone · Goya, 1799", ld: 1 },
     { i: "louse", c: [.55, .02, .79, .22], x: 1, y: -13, w: 19, r: 3, l: "the hat · Mother Louse, Oxford", ld: 1 },
-    { i: "louse", c: [.58, .20, .76, .37], x: 0, y: 1, w: 12, r: -1, l: "the face & the nose · borrowed", ld: -1 },
+    { i: "louse", c: [.58, .20, .76, .37], x: 0, y: 1, w: 12, r: -1, l: "the face & the nose · borrowed", ld: 1 },
     { i: "louse", c: [.50, .35, .86, .70], x: 1, y: 22, w: 22, r: 2, l: "the dress · just old fashion", ld: 1 },
     { i: "durer", c: [.05, .02, .62, .40], x: -19, y: -2, w: 20, r: -9, l: "the hair · Dürer, c. 1500", ld: -1 },
     { i: "hopkins", c: [.12, .70, .66, .93], x: 16, y: 34, w: 21, r: 4, l: "the familiars · Hopkins, 1647", ld: 1 },
