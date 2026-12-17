@@ -111,6 +111,17 @@
     ".ff-rec .tk hr{border:0;border-top:1px dashed #999;margin:12px 0}",
     ".ff-rec .tk .bar{height:46px;margin:18px 10px 6px;background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 4px,#222 4px 5px,transparent 5px 9px,#222 9px 12px,transparent 12px 14px)}",
     ".ff-rec .tk .pen{display:block;font:400 19px 'Homemade Apple',cursive;color:#9e1b3c;transform:rotate(-4deg);margin-top:10px;text-align:center}",
+    // after closing : le rideau de fer du magasin
+    ".ff-shut{height:200vh;background:#f3c9d1}",
+    ".ff-shut .st{position:sticky;top:0;height:100vh;overflow:hidden;background:#f3c9d1}",
+    ".ff-shut .under{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 min(16vw,240px)/.8 'Princess Sofia',serif;color:#9e1b3c}",
+    ".ff-shut .gate{position:absolute;left:0;right:0;top:0;height:100%;transform:translateY(-100%);background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(255,255,255,.05) 40%,rgba(0,0,0,.35)),url(https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron/corrugated_iron_diff_1k.jpg) 0 0/360px;background-color:#8a8d92;box-shadow:0 10px 40px rgba(0,0,0,.6)}",
+    ".ff-shut .gate:after{content:'';position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(#55585d,#2a2c30)}",
+    ".ff-shut .sign{position:absolute;left:50%;bottom:16%;transform:translateX(-50%) rotate(-2deg);background:#fbfaf6;color:#222;padding:18px 26px;font:400 22px/1.3 'Homemade Apple',cursive;box-shadow:0 10px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .6s;text-align:center;white-space:nowrap}",
+    ".ff-shut .sign small{display:block;font:400 13px 'Courier Prime','Courier New',monospace;letter-spacing:.2em;margin-top:8px}",
+    ".ff-shut .sign.on{opacity:1}",
+    ".ff-rec .tk{clip-path:inset(0 0 100% 0);transition:clip-path 2.4s steps(14)}",
+    ".ff-rec.vu .tk{clip-path:inset(0 0 -40px 0)}",
     // D. la nuit : Paradise derrière le rideau rouge
     ".ff-night{height:220vh;background:#2a0207}",
     ".ff-night .st{position:sticky;top:0;height:100vh;overflow:hidden;background:#2a0207}",
@@ -214,11 +225,12 @@
     + "<div class='tk'><div class='c'>FREE EDEN<br>DALLAS, TX<br>* PARADISE *</div><hr>"
     + "<div class='l'><span>1 FRUIT NAME</span><span>REQ</span></div><div class='l'><span>1 JOB, FREE EDEN</span><span>REQ</span></div><div class='l'><span>1 APPROVAL, APPLE</span><span>PENDING</span></div><div class='l'><span>FOOD RULES</span><span>INCL</span></div><div class='l'><span>RULES ABOUT MEN</span><span>INCL</span></div><hr>"
     + "<div class='l'><span>TOTAL</span><span>EVERYTHING</span></div><hr><div class='c'>NO REFUNDS<br>NO EXCHANGES</div><div class='bar'></div><span class='pen'>welcome, pumpkin</span></div></div></div>";
+  var SHUT = "<div class='ff-film ff-shut'><div class='st'><div class='under'>free eden</div><div class='gate'></div><div class='sign'>sorry, we’re closed<small>SEE YOU TOMORROW · 10AM</small></div></div></div>";
   var PAR = "<div class='ff-film ff-night'><div class='st'><div class='stage'><img src='" + FILM.coven + "' alt=''></div><div class='curt l'></div><div class='curt r'></div>"
     + "<div class='ttl'>paradise</div>"
     + "<div class='credits'><span class='sc2'>after closing · the coven’s chant</span><p class='ch'>goat’s milk · thigh gaps · rose petals · bone casts</p><span class='hand'>from the film</span></div></div></div>";
   S.forEach(function (s, i) {
-    if (i === 6) h += PAR;
+    if (i === 6) h += SHUT + PAR;
     h += "<section class='ff-sec " + s.side + "' data-k='" + s.k + "'><div class='ff-col'><span class='lat sc'>" + s.lat + "</span><span class='fr'>" + s.fr + "</span><h3>" + s.h + "</h3>" + s.p.map(function (x, i) { return /^<(span|blockquote)/.test(x) ? x : "<p" + (i === 0 ? " class='first'" : "") + ">" + x + "</p>"; }).join("") + (s.n ? "<span class='note hand'>" + s.n + "</span>" : "") + "</div></section>";
     if (i === 0) h += EDEN;
     if (i === 1) h += GIRLS;
@@ -276,6 +288,9 @@
   window.FF_STATE = function (s) { if (st.textContent !== s) st.textContent = s; };
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("vu"); }); }, { threshold: .25 });
   Array.prototype.forEach.call(w.querySelectorAll(".ff-film"), function (el) { io.observe(el); });
+  var shut = w.querySelector(".ff-shut"), gate = shut.querySelector(".gate"), sign = shut.querySelector(".sign");
+  function closing() { var r = shut.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (shut.offsetHeight - innerHeight))); gate.style.transform = "translateY(" + (-100 + Math.min(1, p * 1.35) * 100).toFixed(2) + "%)"; sign.classList.toggle("on", p > .78); }
+  addEventListener("scroll", closing, { passive: true }); closing();
   var night = w.querySelector(".ff-night"), cl = night.querySelector(".curt.l"), cr = night.querySelector(".curt.r");
   function curtain() { var r = night.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (night.offsetHeight - innerHeight))), o = Math.min(1, p * 1.6); cl.style.transform = "scaleX(" + (1 - o * .82).toFixed(3) + ")"; cr.style.transform = "scaleX(" + (1 - o * .82).toFixed(3) + ")"; }
   addEventListener("scroll", curtain, { passive: true }); curtain();

@@ -125,6 +125,28 @@ const KEY0 = new THREE.Color(0xffd9b0), KEY1 = new THREE.Color(0xff9cc0);
 const flameTex = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 128; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 84, 2, 32, 74, 46); g.addColorStop(0, 'rgba(255,248,220,1)'); g.addColorStop(.25, 'rgba(255,200,110,.9)'); g.addColorStop(.6, 'rgba(255,120,40,.35)'); g.addColorStop(1, 'rgba(255,80,0,0)'); x.fillStyle = g; x.beginPath(); x.ellipse(32, 74, 16, 50, 0, 0, Math.PI * 2); x.fill(); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
 const flames = [];
 
+
+// ---------- guirlandes lumineuses au mur (le sous-sol de la pièce) et pentagramme néon (la nuit) ----------
+const bulbs = [];
+{
+  const bm = new THREE.MeshBasicMaterial({ color: 0xffd9a0 });
+  [[-1.1, 1.0, 0.18, -1.14], [-0.2, 1.25, 0.22, -1.15]].forEach(([x0, x1, sag, z], k) => {
+    const y0 = TOP + 0.95 + k * 0.12, N = 26;
+    for (let i = 0; i <= N; i++) { const u = i / N, x = x0 + (x1 - x0) * u, y = y0 - Math.sin(u * Math.PI) * sag; const b = new THREE.Mesh(new THREE.SphereGeometry(0.009, 8, 6), bm.clone()); b.position.set(x, y, z); sc.add(b); bulbs.push(b); }
+    const cv = new THREE.CatmullRomCurve3(Array.from({ length: 12 }, (_, i) => { const u = i / 11; return V(x0 + (x1 - x0) * u, y0 - Math.sin(u * Math.PI) * sag + 0.004, z - 0.005); }));
+    sc.add(new THREE.Mesh(new THREE.TubeGeometry(cv, 60, 0.0018, 4), new THREE.MeshBasicMaterial({ color: 0x1a120c })));
+  });
+}
+const neon = new THREE.Group(); neon.position.set(0.12, TOP + 0.62, -1.15);
+{
+  const R = 0.2, pts = []; for (let i = 0; i < 5; i++) { const a = Math.PI / 2 + i * 4 * Math.PI / 5; pts.push(V(Math.cos(a) * R, Math.sin(a) * R, 0)); } pts.push(pts[0].clone());
+  const nm = new THREE.MeshBasicMaterial({ color: 0xff4d8a, transparent: true, opacity: 0 });
+  for (let i = 0; i < 5; i++) { const c = new THREE.LineCurve3(pts[i], pts[i + 1]); neon.add(new THREE.Mesh(new THREE.TubeGeometry(c, 2, 0.0045, 6), nm)); }
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(R * 1.08, 0.0045, 6, 96), nm); neon.add(ring);
+  neon.userData.m = nm; sc.add(neon);
+}
+const neonL = new THREE.PointLight(0xff4d8a, 0, 2.2, 1.6); neonL.position.set(0.12, TOP + 0.62, -1.0); sc.add(neonL);
+
 // ---------- les fruits faits à la main (figues, cerises, citrouille, perles) ----------
 function fig(col = 0x3b1a33) {
   const pts = []; for (let i = 0; i <= 20; i++) { const u = i / 20, a = u * Math.PI; let r = Math.sin(a) * (0.6 + 0.4 * Math.pow(1 - u, 0.6)) * 0.032; if (u > .82) r *= 1 - (u - .82) * 3.2; pts.push(new THREE.Vector2(Math.max(r, 0.002), u * 0.07)); }
@@ -253,6 +275,8 @@ function loop(now) {
   U.uRot.value = rotv; U.uPink.value = pink;
   key.color.lerpColors(KEY0, KEY1, pink); key.intensity = (mobile ? 26 : 34) * (1 - pink * 0.35);
   pinkA.intensity = pink * 3.2; pinkB.intensity = pink * 2.2;
+  const nOn = sm(5.6, 6.6, sm_t); neon.userData.m.opacity = nOn * (0.92 + Math.sin(T * 9) * 0.04 + (Math.sin(T * 1.7) > 0.97 ? -0.5 : 0)); neonL.intensity = nOn * 2.4;
+  bulbs.forEach((b, i) => { const k = 0.75 + 0.25 * Math.sin(T * 2.2 + i * 1.7); b.material.color.setRGB(1 * k, (0.85 - pink * 0.4) * k, (0.62 - pink * 0.2) * k); });
   sc.background.lerpColors(BG0, BG1, pink * 0.8); fogC.lerpColors(BG0, BG1, pink); sc.fog.color.copy(fogC); sc.fog.density = 0.12 + pink * 0.18;
   velvet.sheenColor.setRGB(0.35 + pink * 0.5, 0.06 + pink * 0.25, 0.13 + pink * 0.35);
   bloom.strength = 0.35 + pink * 0.15; R.toneMappingExposure = 1.05 + pink * 0.12;
