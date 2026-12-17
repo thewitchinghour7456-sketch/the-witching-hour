@@ -81,14 +81,14 @@
     ".ff-eden p{font:400 21px/1.62 'EB Garamond',serif;margin:0 0 1em}",
     ".ff-eden .pull{font:400 clamp(34px,3.4vw,52px)/1.08 'EB Garamond',serif;color:#fff;margin:44px 0 8px;letter-spacing:-.015em}",
     ".ff-eden .qui{margin:0 0 40px}",
-    ".ff-eden .board{position:relative;min-height:1080px}",
+    ".ff-eden .board{position:relative;min-height:1250px}",
     ".ff-eden figure{position:absolute;margin:0}",
     ".ff-eden figure img{width:100%;box-shadow:0 30px 60px rgba(0,0,0,.6)}",
     ".ff-eden figcaption{font:400 13px/1.4 'EB Garamond',serif;color:#b9a8a6;margin-top:10px}",
-    ".ff-eden .f1{left:4%;top:0;width:48%;transform:rotate(-3deg)}",
-    ".ff-eden .f2{left:58%;top:8%;width:34%;transform:rotate(5deg)}",
-    ".ff-eden .f3{left:40%;top:46%;width:40%;transform:rotate(-2deg)}",
-    ".ff-eden .f4{left:0;top:62%;width:34%;transform:rotate(4deg)}",
+    ".ff-eden .f1{left:0;top:2%;width:64%;transform:rotate(-3deg)}",
+    ".ff-eden .f2{left:60%;top:22%;width:44%;transform:rotate(6deg);z-index:2}",
+    ".ff-eden .f3{left:24%;top:50%;width:66%;transform:rotate(-2deg)}",
+    ".ff-eden .f4{left:-4%;top:74%;width:36%;transform:rotate(5deg);z-index:2}",
     ".ff-eden .t{position:absolute;z-index:5;font-size:19px;line-height:1.35;transform:rotate(-6deg);white-space:nowrap}",
     // B. les fruits : la fiche de casting, des noms de fleurs barrés
     ".ff-girls{background:#12050a;padding:14vh 6vw 16vh}",
@@ -200,9 +200,9 @@
     + "<figure class='f2'><img src='" + FILM.tag + "' alt=''><figcaption>the tag, on sequins</figcaption></figure>"
     + "<figure class='f3'><img src='" + FILM.lights + "' alt=''><figcaption>the back room, fairy lights</figcaption></figure>"
     + "<figure class='f4'><img src='" + FILM.charm + "' alt=''><figcaption>the charm bracelets</figcaption></figure>"
-    + "<span class='hand t' style='left:56%;top:-4%'>the hanger is the altar</span>"
-    + "<span class='hand t' style='left:62%;top:41%'>fairy lights, like Lily’s basement</span>"
-    + "<span class='hand t' style='left:36%;top:92%'>little fruit charms. of course</span>"
+    + "<span class='hand t' style='left:44%;top:-3%'>the hanger is the altar</span>"
+    + "<span class='hand t' style='left:58%;top:45%'>fairy lights, like Lily’s basement</span>"
+    + "<span class='hand t' style='left:36%;top:96%'>little fruit charms. of course</span>"
     + "</div></div></div>";
   var GIRLS = "<div class='ff-film ff-girls'><div class='in'><div class='hd'><h4>the fruits</h4><div><p class='was'><s>bluebell</s>, <s>sweet pea</s>, <s>bleeding heart</s></p><span class='now'>apple, cherry, fig… and pumpkin</span></div></div>"
     + "<div class='row'>" + [[FILM.g1, "lipstick before the shift"], [FILM.g2, "the scream"], [FILM.g3, "veiled for the ritual"], [FILM.g4, "a lighter in the dark"]].map(function (g, i) { return "<figure><span class='num'>0" + (i + 1) + "</span><img src='" + g[0] + "' alt=''><figcaption>" + g[1] + "</figcaption></figure>"; }).join("") + "</div></div></div>";
