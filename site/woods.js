@@ -118,16 +118,15 @@
     ".wd-actes2{padding:0 0 12vh;background:" + INK + "}",
     ".wd-actes:not(.wd-actes2){padding-bottom:0}",
     ".wd-actes .wd-k{text-align:center}",
-    ".wd-sort{position:relative;height:320vh;margin-top:6vh}",
-    ".wd-sort .st{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}",
-    ".wd-sort .au{position:absolute;inset:-8%;background-size:cover;background-position:center;filter:blur(60px) saturate(1.3);opacity:0;will-change:opacity}",
-    ".wd-sort .fr{position:relative;height:min(86vh,1100px);aspect-ratio:2/3;box-shadow:0 40px 120px rgba(0,0,0,.85)}",
-    ".wd-sort canvas{position:absolute;inset:0;width:100%;height:100%;display:block}",
-    ".wd-sort .mot{position:absolute;top:50%;font:400 min(11vw,170px)/1 'Princess Sofia',serif;color:" + PK + ";white-space:nowrap;pointer-events:none;text-shadow:0 0 40px rgba(11,7,8,.9);will-change:opacity,transform}",
-    ".wd-sort .m1{right:calc(50% + min(28.7vh,367px) + 3vw);transform:translateY(-50%)}",
-    ".wd-sort .m2{left:calc(50% + min(28.7vh,367px) + 3vw);transform:translateY(-50%);opacity:0}",
-    ".wd-sort .nt{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);font-size:17px;white-space:nowrap;text-shadow:0 1px 3px #0b0708,0 0 18px #0b0708;transition:opacity .5s}",
-    ".wd-sort .flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 58%,rgba(255,240,228,.9),rgba(242,160,184,.4) 30%,rgba(11,7,8,0) 75%);opacity:0;pointer-events:none;mix-blend-mode:screen}",
+    ".wd-sl2{position:relative;display:flex;align-items:center;justify-content:center;gap:3vw;padding:8vh 0 0}",
+    ".wd-sl{position:relative;height:min(86vh,1100px);aspect-ratio:2/3;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 40px 120px rgba(0,0,0,.85)}",
+    ".wd-sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}",
+    ".wd-sl .av{object-position:45% 50%}",
+    ".wd-sl .ap{object-position:50% 30%;clip-path:inset(0 0 0 100%)}",
+    ".wd-sl .ln{position:absolute;top:0;bottom:0;left:100%;width:2px;margin-left:-1px;background:" + IV + ";box-shadow:0 0 12px rgba(0,0,0,.6)}",
+    ".wd-sl .ln:after{content:'';position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border:1.5px solid " + IV + ";border-radius:50%;background:rgba(11,7,8,.45)}",
+    ".wd-sl2 .mot{font:400 min(9vw,150px)/1 'Princess Sofia',serif;color:" + PK + ";white-space:nowrap;transition:opacity .3s}",
+    ".wd-actes .dr{display:block;text-align:center;margin:18px auto 0;font-size:16px}",
     ".wd-actes .leg{text-align:center;margin-top:10px}",
     ".wd-trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;max-width:1100px;margin:9vh auto 0;padding:0 28px}",
     ".wd-trio figure{margin:0}",
@@ -168,7 +167,7 @@
     ".wd-rv.vu{opacity:1;transform:none}",
     "@media (max-width:1180px){.wd-in{margin-right:0}.wd-in.g{margin-left:0}}",
     "@media (max-width:1100px){.wd-liste{left:auto;right:18px;top:auto;bottom:18px;transform:rotate(-4deg);width:auto;max-width:72vw;text-align:right}.wd-liste p{display:none}.wd-liste li{display:none;font-size:15px;margin:0}.wd-liste li.cur{display:block}.wd-liste .mn{margin-top:2px;font-size:12px}}",
-    "@media (max-width:760px){.wd-hero{height:280vh}.wd-hero .kick{left:20px;top:22px;font-size:14px}.wd-hero h1{font-size:23vw;white-space:normal;width:100%}.wd-hero .sous{top:calc(44% + 26vw);font-size:4.6vw}.wd-hero .bas{left:20px;right:20px;font-size:13px;flex-direction:column;align-items:flex-start;gap:6px}.wd-hero .chemin{font-size:20px}.wd-col{font-size:18.5px;padding:0 22px}.wd-open{grid-template-columns:1fr;padding:0 22px;gap:34px}.wd-in,.wd-in.g{float:none;width:72%;margin:8px auto 26px}.wd-duo{grid-template-columns:1fr;padding:0 22px}.wd-obj .ph{height:78vh}.wd-sort{height:280vh}.wd-sort .fr{height:auto;width:84vw;max-height:72vh}.wd-sort .mot{top:auto;font-size:19vw}.wd-sort .m1{right:auto;left:5vw;top:5vh;transform:none}.wd-sort .m2{left:auto;right:5vw;top:auto;bottom:9vh;transform:none}.wd-sort .nt{font-size:14px;bottom:3vh}.wd-trio{grid-template-columns:1fr 1fr;padding:0 22px}.wd-trio figure:last-child{grid-column:1/3}.wd-gal{grid-template-columns:1fr;padding:0 22px}.wd-gal .a{grid-row:auto}.wd-gal .leg{grid-column:auto}.wd-apres .wd-pair{padding:0 22px}.wd-fiche{grid-template-columns:1fr 1fr;padding:0 22px}.wd-src{padding:0 22px 12vh}.wd-sec{padding:11vh 0}}"
+    "@media (max-width:760px){.wd-hero{height:280vh}.wd-hero .kick{left:20px;top:22px;font-size:14px}.wd-hero h1{font-size:23vw;white-space:normal;width:100%}.wd-hero .sous{top:calc(44% + 26vw);font-size:4.6vw}.wd-hero .bas{left:20px;right:20px;font-size:13px;flex-direction:column;align-items:flex-start;gap:6px}.wd-hero .chemin{font-size:20px}.wd-col{font-size:18.5px;padding:0 22px}.wd-open{grid-template-columns:1fr;padding:0 22px;gap:34px}.wd-in,.wd-in.g{float:none;width:72%;margin:8px auto 26px}.wd-duo{grid-template-columns:1fr;padding:0 22px}.wd-obj .ph{height:78vh}.wd-sl2{flex-direction:column;gap:10px}.wd-sl{height:auto;width:86vw}.wd-sl2 .mot{font-size:15vw}.wd-trio{grid-template-columns:1fr 1fr;padding:0 22px}.wd-trio figure:last-child{grid-column:1/3}.wd-gal{grid-template-columns:1fr;padding:0 22px}.wd-gal .a{grid-row:auto}.wd-gal .leg{grid-column:auto}.wd-apres .wd-pair{padding:0 22px}.wd-fiche{grid-template-columns:1fr 1fr;padding:0 22px}.wd-src{padding:0 22px 12vh}.wd-sec{padding:11vh 0}}"
   ].join("\n");
   document.head.appendChild(css);
 
@@ -248,10 +247,10 @@
     "<div class='wd-col'>" +
     "<p>Here's the twist about her own curse. The beans the baker's father stole weren't just any beans, and the witch's mother punished her for losing them. With age, and with ugliness. That's what the shopping list is really for. Those four things are the ingredients of a potion that will give her back her youth.</p>" +
     "</div>" +
-    "</section><section class='wd-actes wd-actes2'><div class='wd-sort'><div class='st'><div class='au a1'></div><div class='au a2'></div>" +
-    "<span class='mot m1'>before</span><span class='mot m2'>after</span>" +
-    "<div class='fr'><canvas></canvas></div><div class='flash'></div>" +
-    "<span class='nt hand'>keep scrolling, she's drinking it</span></div></div>" +
+    "</section><section class='wd-actes wd-actes2'><div class='wd-sl2'><span class='mot m1'>before</span>" +
+    "<div class='wd-sl'>" + im("msOld", "Meryl Streep as the Witch before the potion, Into the Woods, 2014", "av") + im("msNew", "Meryl Streep as the Witch after the potion, Into the Woods, 2014", "ap") + "<i class='ln'></i></div>" +
+    "<span class='mot m2'>after</span></div>" +
+    "<span class='dr hand'>drag to break the curse</span>" +
     "<p class='leg'>Meryl Streep as the Witch, before and after the potion, in Rob Marshall's film, 2014.</p>" +
     "<div class='wd-col' style='margin-top:8vh'>" +
     "<p>At the end of the first act she drinks it, and it works. She's young and beautiful again. But there's a catch she didn't see coming: her magic goes away with the ugliness. She gets her face back and loses her power.</p>" +
@@ -363,61 +362,21 @@
   addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(tout); }, { passive: true });
   addEventListener("resize", tout); tout();
 
-  /* la potion : la sorcière en deux actes */
-  var sort = w.querySelector(".wd-sort"), cv = sort.querySelector("canvas"), fr = sort.querySelector(".fr"), cx = cv.getContext("2d");
-  var a1 = sort.querySelector(".a1"), a2 = sort.querySelector(".a2"), m1 = sort.querySelector(".m1"), m2 = sort.querySelector(".m2"), nt = sort.querySelector(".nt"), fl = sort.querySelector(".flash");
-  a1.style.backgroundImage = "url(" + pin(P.msOld) + ")"; a2.style.backgroundImage = "url(" + pin(P.msNew) + ")";
-  function charge(k) { var i = new Image(); i.onload = dessine; i.onerror = function () { if (!i.dataset) return; if (i.src.indexOf("/originals/") > -1) i.src = i.src.replace("/originals/", "/736x/"); }; i.src = pin(P[k]); return i; }
-  var IA = charge("msOld"), IB = charge("msNew");
-  var GW = 120, GH = 180, NZ = new Float32Array(GW * GH);
-  (function () {
-    function h(x, y, s) { var n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453; return n - Math.floor(n); }
-    function vn(x, y, s) { var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
-      return (h(xi, yi, s) * (1 - u) + h(xi + 1, yi, s) * u) * (1 - v) + (h(xi, yi + 1, s) * (1 - u) + h(xi + 1, yi + 1, s) * u) * v; }
-    for (var y = 0; y < GH; y++) for (var x = 0; x < GW; x++) { var f = 0, a = .5, q = 1 / 22; for (var o = 0; o < 5; o++) { f += a * vn(x * q, y * q, o); a *= .5; q *= 2.1; } NZ[y * GW + x] = f; }
-  })();
-  var MK = document.createElement("canvas"); MK.width = GW; MK.height = GH; var mx = MK.getContext("2d"), MD = mx.createImageData(GW, GH);
-  var RK = document.createElement("canvas"); RK.width = GW; RK.height = GH; var rx = RK.getContext("2d"), RD = rx.createImageData(GW, GH);
-  var Q = 0;
-  function masques(t) {
-    for (var y = 0; y < GH; y++) for (var x = 0; x < GW; x++) {
-      var i = y * GW + x, dx = (x / GW - .5) * 1.1, dy = (y / GH - .6), d = Math.sqrt(dx * dx + dy * dy) * .8 + NZ[i] * .55;
-      var m = Math.max(0, Math.min(1, (t - d) / .03)); MD.data[i * 4 + 3] = m * 255;
-      var e = 1 - Math.min(1, Math.abs(d - t) / .045); e = e > 0 ? e * e : 0;
-      RD.data[i * 4] = 255; RD.data[i * 4 + 1] = 110 + e * 120; RD.data[i * 4 + 2] = 70 + e * 90; RD.data[i * 4 + 3] = e * 230;
-    }
-    mx.putImageData(MD, 0, 0); rx.putImageData(RD, 0, 0);
-  }
-  function couvre(img, s) {
-    var W = cv.width, H = cv.height, iw = img.naturalWidth, ih = img.naturalHeight, k = Math.max(W / iw, H / ih) * s, dw = iw * k, dh = ih * k;
-    cx.drawImage(img, (W - dw) / 2, (H - dh) * .35, dw, dh);
-  }
-  function taille() { var r = fr.getBoundingClientRect(), dp = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * dp); cv.height = Math.round(r.height * dp); }
-  function dessine() {
-    if (!cv.width) taille();
-    var W = cv.width, H = cv.height; cx.globalCompositeOperation = "source-over"; cx.filter = "none"; cx.clearRect(0, 0, W, H);
-    var t = -0.04 + Q * 1.12;
-    if (Q > 0 && IB.complete && IB.naturalWidth) {
-      masques(t);
-      couvre(IB, 1.08 - Q * .08);
-      cx.globalCompositeOperation = "destination-in"; cx.imageSmoothingEnabled = true; cx.drawImage(MK, 0, 0, W, H);
-    }
-    cx.globalCompositeOperation = "destination-over";
-    if (IA.complete && IA.naturalWidth) { cx.filter = "saturate(" + (1 - Q * .5) + ") brightness(" + (1 - Q * .35) + ")"; couvre(IA, 1 + Q * .05); cx.filter = "none"; }
-    if (Q > 0 && Q < 1) { cx.globalCompositeOperation = "lighter"; cx.globalAlpha = .7; cx.filter = "blur(" + Math.round(W / 60) + "px)"; cx.drawImage(RK, 0, 0, W, H); cx.globalAlpha = 1; cx.filter = "blur(" + Math.round(W / 400) + "px)"; cx.drawImage(RK, 0, 0, W, H); cx.filter = "none"; }
-    cx.globalCompositeOperation = "source-over";
-  }
-  var fini = false;
-  function potion() {
-    var r = sort.getBoundingClientRect(), tot = sort.offsetHeight - innerHeight; if (r.bottom < 0 || r.top > innerHeight) return;
-    var p = cl(-r.top / tot), q = seg(p, .14, .82); q = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
-    a1.style.opacity = (1 - q) * .35; a2.style.opacity = q * .55;
-    m1.style.opacity = 1 - seg(q, .05, .45); m2.style.opacity = seg(q, .6, .95);
-    fl.style.opacity = Math.max(0, 1 - Math.abs(q - .95) / .05) * .75;
-    var f = q >= .999; if (f !== fini) { fini = f; nt.style.opacity = 0; setTimeout(function () { nt.textContent = fini ? "and just like that, no more magic" : "keep scrolling, she's drinking it"; nt.style.opacity = 1; }, 300); }
-    if (Math.abs(q - Q) > .001 || !cv.width) { Q = q; dessine(); }
-  }
-  addEventListener("scroll", function () { requestAnimationFrame(potion); }, { passive: true });
-  addEventListener("resize", function () { taille(); dessine(); potion(); });
-  taille(); potion();
+  /* le curseur avant / après */
+  var sl = w.querySelector(".wd-sl"), ap = sl.querySelector(".ap"), ln = sl.querySelector(".ln"), m1 = w.querySelector(".wd-sl2 .m1"), m2 = w.querySelector(".wd-sl2 .m2"), drag = false, touched = false;
+  function pos(f) { f = Math.max(0, Math.min(1, f)); ap.style.clipPath = "inset(0 0 0 " + (f * 100) + "%)"; ln.style.left = (f * 100) + "%"; m1.style.opacity = .25 + f * .75; m2.style.opacity = .25 + (1 - f) * .75; }
+  function at(x) { var r = sl.getBoundingClientRect(); pos((x - r.left) / r.width); }
+  sl.addEventListener("pointerdown", function (e) { drag = true; touched = true; at(e.clientX); try { sl.setPointerCapture(e.pointerId); } catch (x) {} });
+  sl.addEventListener("pointermove", function (e) { if (drag) at(e.clientX); });
+  sl.addEventListener("pointerup", function () { drag = false; });
+  sl.addEventListener("pointercancel", function () { drag = false; });
+  pos(1);
+  var io2 = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting || touched) return; io2.disconnect();
+      var t0 = performance.now();
+      (function an(t) { if (touched) return; var k = Math.min(1, (t - t0) / 2200), q = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; pos(1 - q * .5); if (k < 1) requestAnimationFrame(an); })(t0);
+    });
+  }, { threshold: .55 });
+  io2.observe(sl);
 })();
