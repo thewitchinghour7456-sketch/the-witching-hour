@@ -127,7 +127,7 @@
     ".wd-sort .m1{right:calc(50% + min(28.7vh,367px) + 3vw);transform:translateY(-50%)}",
     ".wd-sort .m2{left:calc(50% + min(28.7vh,367px) + 3vw);transform:translateY(-50%);opacity:0}",
     ".wd-sort .nt{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);font-size:17px;white-space:nowrap;text-shadow:0 1px 3px #0b0708,0 0 18px #0b0708;transition:opacity .5s}",
-    ".wd-sort .flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 58%,rgba(255,236,242,.95),rgba(242,160,184,.55) 35%,rgba(11,7,8,0) 75%);opacity:0;pointer-events:none;mix-blend-mode:screen}",
+    ".wd-sort .flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 58%,rgba(255,240,228,.9),rgba(242,160,184,.4) 30%,rgba(11,7,8,0) 75%);opacity:0;pointer-events:none;mix-blend-mode:screen}",
     ".wd-actes .leg{text-align:center;margin-top:10px}",
     ".wd-trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;max-width:1100px;margin:9vh auto 0;padding:0 28px}",
     ".wd-trio figure{margin:0}",
@@ -384,7 +384,7 @@
       var i = y * GW + x, dx = (x / GW - .5) * 1.1, dy = (y / GH - .6), d = Math.sqrt(dx * dx + dy * dy) * .8 + NZ[i] * .55;
       var m = Math.max(0, Math.min(1, (t - d) / .03)); MD.data[i * 4 + 3] = m * 255;
       var e = 1 - Math.min(1, Math.abs(d - t) / .045); e = e > 0 ? e * e : 0;
-      RD.data[i * 4] = 255; RD.data[i * 4 + 1] = 120 + e * 120; RD.data[i * 4 + 2] = 150 + e * 90; RD.data[i * 4 + 3] = e * 255;
+      RD.data[i * 4] = 255; RD.data[i * 4 + 1] = 110 + e * 120; RD.data[i * 4 + 2] = 70 + e * 90; RD.data[i * 4 + 3] = e * 230;
     }
     mx.putImageData(MD, 0, 0); rx.putImageData(RD, 0, 0);
   }
@@ -404,7 +404,7 @@
     }
     cx.globalCompositeOperation = "destination-over";
     if (IA.complete && IA.naturalWidth) { cx.filter = "saturate(" + (1 - Q * .5) + ") brightness(" + (1 - Q * .35) + ")"; couvre(IA, 1 + Q * .05); cx.filter = "none"; }
-    if (Q > 0 && Q < 1) { cx.globalCompositeOperation = "lighter"; cx.filter = "blur(" + Math.round(W / 70) + "px)"; cx.drawImage(RK, 0, 0, W, H); cx.filter = "blur(" + Math.round(W / 400) + "px)"; cx.drawImage(RK, 0, 0, W, H); cx.filter = "none"; }
+    if (Q > 0 && Q < 1) { cx.globalCompositeOperation = "lighter"; cx.globalAlpha = .7; cx.filter = "blur(" + Math.round(W / 60) + "px)"; cx.drawImage(RK, 0, 0, W, H); cx.globalAlpha = 1; cx.filter = "blur(" + Math.round(W / 400) + "px)"; cx.drawImage(RK, 0, 0, W, H); cx.filter = "none"; }
     cx.globalCompositeOperation = "source-over";
   }
   var fini = false;
@@ -413,7 +413,7 @@
     var p = cl(-r.top / tot), q = seg(p, .14, .82); q = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
     a1.style.opacity = (1 - q) * .35; a2.style.opacity = q * .55;
     m1.style.opacity = 1 - seg(q, .05, .45); m2.style.opacity = seg(q, .6, .95);
-    fl.style.opacity = Math.max(0, 1 - Math.abs(q - .93) / .07) * .85;
+    fl.style.opacity = Math.max(0, 1 - Math.abs(q - .95) / .05) * .75;
     var f = q >= .999; if (f !== fini) { fini = f; nt.style.opacity = 0; setTimeout(function () { nt.textContent = fini ? "and just like that, no more magic" : "keep scrolling, she's drinking it"; nt.style.opacity = 1; }, 300); }
     if (Math.abs(q - Q) > .001 || !cv.width) { Q = q; dessine(); }
   }
