@@ -102,7 +102,7 @@
     ".wd-obj .tt .hand{font-size:min(4vw,20px)}",
     ".wd-obj .tx{padding:10vh 0 12vh}",
     ".wd-in{float:right;width:250px;margin:6px -150px 20px 34px;position:relative}",
-    ".wd-in.g{float:left;margin:6px 34px 20px -150px}",
+    ".wd-in.g{float:left;margin:6px 34px 20px -40px}",
     ".wd-in img{display:block;width:100%;height:auto}",
     ".wd-in .hand{display:block;font-size:14px;line-height:1.6;margin-top:10px}",
     ".wd-in figcaption{margin-top:8px}",
