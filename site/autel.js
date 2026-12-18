@@ -9,7 +9,7 @@
   var T = { salut: trouve("Gather round"), chapo: trouve("Before brooms"), p1: trouve("The oldest picture"), p2: trouve("Above them"), p3: trouve("The funny part"), p4: trouve("The same manuscript"), p5: trouve("Two years later"), p6: trouve("Why a broom"), p7: trouve("Goya drew"), p8: trouve("A lot of witches today"), q: trouve("Do you have") };
   for (var k in T) if (!T[k]) return;
   var ims = [];
-  Array.prototype.forEach.call(b.querySelectorAll(".une img, .corps img"), function (im) { var s = im.currentSrc || im.src; if (!ims.some(function (x) { return x.s === s; })) ims.push({ s: s, a: im.getAttribute("alt") || "" }); });
+  Array.prototype.forEach.call(b.querySelectorAll(".une img, .corps img"), function (im) { if (!/Vaudoises|Judith and Joan|Linda maestra/.test(im.getAttribute("alt") || "")) return; var s = im.currentSrc || im.src; if (!ims.some(function (x) { return x.s === s; })) ims.push({ s: s, a: im.getAttribute("alt") || "" }); });
   if (ims.length < 2) return;
   var VAUD = "https://upload.wikimedia.org/wikipedia/commons/e/e5/Champion_des_dames_Vaudoises.JPG";
   var fiche = [];
