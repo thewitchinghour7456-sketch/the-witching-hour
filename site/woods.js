@@ -163,7 +163,7 @@
     ".wd-rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s,transform 1.1s cubic-bezier(.2,.6,.2,1)}",
     ".wd-rv.vu{opacity:1;transform:none}",
     "@media (max-width:1180px){.wd-in{margin-right:0}.wd-in.g{margin-left:0}}",
-    "@media (max-width:1100px){.wd-liste{left:auto;right:12px;top:auto;bottom:14px;transform:none;width:auto;max-width:calc(100vw - 24px);padding:10px 14px 8px}.wd-liste:before,.wd-liste p,.wd-liste .mn{display:none}.wd-liste ol{display:flex;gap:14px;flex-wrap:wrap}.wd-liste li{font-size:12px;margin:0}}",
+    "@media (max-width:1100px){.wd-liste{left:auto;right:12px;top:auto;bottom:14px;transform:rotate(-2deg);width:auto;max-width:70vw;padding:10px 16px 8px}.wd-liste:before{width:54px;height:16px;top:-8px}.wd-liste p{display:none}.wd-liste li{display:none;font-size:13px;margin:0}.wd-liste li.cur{display:block}.wd-liste .mn{margin-top:4px;font-size:12px}}",
     "@media (max-width:760px){.wd-hero{height:280vh}.wd-hero .kick{left:20px;top:22px;font-size:14px}.wd-hero h1{font-size:23vw;white-space:normal;width:100%}.wd-hero .sous{top:calc(44% + 26vw);font-size:4.6vw}.wd-hero .bas{left:20px;right:20px;font-size:13px;flex-direction:column;align-items:flex-start;gap:6px}.wd-hero .chemin{font-size:20px}.wd-col{font-size:18.5px;padding:0 22px}.wd-open{grid-template-columns:1fr;padding:0 22px;gap:34px}.wd-in,.wd-in.g{float:none;width:72%;margin:8px auto 26px}.wd-duo{grid-template-columns:1fr;padding:0 22px}.wd-obj .ph{height:78vh}.wd-sl{aspect-ratio:3/4}.wd-trio{grid-template-columns:1fr 1fr;padding:0 22px}.wd-trio figure:last-child{grid-column:1/3}.wd-gal{grid-template-columns:1fr;padding:0 22px}.wd-gal .a{grid-row:auto}.wd-gal .leg{grid-column:auto}.wd-apres .wd-pair{padding:0 22px}.wd-fiche{grid-template-columns:1fr 1fr;padding:0 22px}.wd-src{padding:0 22px 12vh}.wd-sec{padding:11vh 0}}"
   ].join("\n");
   document.head.appendChild(css);
@@ -343,6 +343,7 @@
     liste.classList.toggle("on", first.top < vh * .55 && last.bottom > vh * .45 && !(ac.top < vh * .7 && ac.bottom > vh * .3));
     var done = 0;
     objs.forEach(function (o) { var n = +o.getAttribute("data-n"); var r = o.querySelector(".tx").getBoundingClientRect(); var d = r.top < vh * .5; lis[n].classList.toggle("done", d); if (d) done++; });
+    for (var k = 0; k < lis.length; k++) lis[k].classList.toggle("cur", k === Math.min(done, 3));
     nb.textContent = done >= 4 ? "nothing. run home" : String(4 - done);
   }
 
