@@ -1,7 +1,7 @@
 /* X the music room : into the woods. La forêt gravée qui se referme, la liste de courses de la Sorcière, la Sorcière en deux actes. */
 (function () {
   var me = document.currentScript && document.currentScript.src || "";
-  var ID = (me.match(/[?&]id=(\d+)/) || [])[1] || window.WOODS_ID || "";
+  var ID = (me.match(/[?&]id=(\d+)/) || [])[1] || window.WOODS_ID || "836329248527712256";
   var b = ID ? document.getElementById("p" + ID) : document.querySelector("[data-woods]");
   if (!b || b.querySelector(".wd-w")) return;
   var BASE = me.replace(/site\/woods\.js.*$/, "");
