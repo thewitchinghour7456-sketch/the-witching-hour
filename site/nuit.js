@@ -9,7 +9,7 @@
   var T = { salut: trouve("Gather round"), chapo: trouve("Monday is"), p1: trouve("The word is"), p2: trouve("Nobody really"), p3: trouve("Bede also"), p4: trouve("In Norway"), p5: trouve("A lot of it"), p6: trouve("Modern witches"), p7: trouve("If you want"), q: trouve("Are you doing") };
   for (var k in T) if (!T[k]) return;
   var ims = [];
-  Array.prototype.forEach.call(b.querySelectorAll(".une img, .corps img"), function (im) { var s = im.currentSrc || im.src; if (!ims.some(function (x) { return x.s === s; })) ims.push({ s: s, a: im.getAttribute("alt") || "" }); });
+  Array.prototype.forEach.call(b.querySelectorAll(".une img, .corps img"), function (im) { if (!/Lindner|Wild Hunt|Yule log|God Jul/.test(im.getAttribute("alt") || "")) return; var s = im.currentSrc || im.src; if (!ims.some(function (x) { return x.s === s; })) ims.push({ s: s, a: im.getAttribute("alt") || "" }); });
   if (ims.length < 4) return;
   var I = { lindner: ims[0], arbo: ims[1], buche: ims[2], carte: ims[3] };
   var fiche = [];
