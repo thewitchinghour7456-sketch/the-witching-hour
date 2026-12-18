@@ -54,8 +54,10 @@
     ".wd-hero .st{position:sticky;top:0;height:100vh;overflow:hidden}",
     ".wd-hero .lay{position:absolute;inset:0;background-size:cover;background-position:center 40%;will-change:transform,opacity;opacity:0}",
     ".wd-hero .lay.l1{opacity:1}",
-    ".wd-hero .nuit{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(11,7,8,0) 0%,rgba(11,7,8,.55) 60%,rgba(11,7,8,.96) 100%);pointer-events:none}",
+    ".wd-hero .nuit{position:absolute;inset:0;background:radial-gradient(ellipse 75% 65% at 50% 55%,rgba(11,7,8,0) 0%,rgba(11,7,8,.3) 60%,rgba(11,7,8,.9) 100%);pointer-events:none}",
     ".wd-hero .noir{position:absolute;inset:0;background:" + INK + ";opacity:0;pointer-events:none}",
+    ".wd-hero .titre{position:absolute;inset:0;pointer-events:none}",
+    ".wd-hero .lay{filter:brightness(1.55) contrast(1.15)}",
     ".wd-hero .kick{position:absolute;left:52px;top:36px;font-size:17px;letter-spacing:.04em;color:" + GR + "}",
     ".wd-hero h1{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);margin:0;font:400 min(19vw,230px)/.82 'Princess Sofia',serif;color:" + PK + ";text-align:center;white-space:nowrap;text-shadow:0 6px 60px rgba(0,0,0,.85)}",
     ".wd-hero .sous{position:absolute;left:50%;top:calc(44% + min(11vw,135px));transform:translateX(-50%);font-size:min(3.2vw,30px);white-space:nowrap}",
@@ -69,7 +71,7 @@
     ".wd-col em{font-style:normal;color:" + PK + "}",
     ".wd-sec{position:relative;padding:14vh 0}",
     ".wd-k{font-size:16px;letter-spacing:.04em;color:" + GR + ";margin:0 0 6px}",
-    ".wd-h{font:400 min(13vw,96px)/.95 'Princess Sofia',serif;color:" + PK + ";margin:0 0 .45em}",
+    ".wd-w .wd-h{font:400 min(13vw,96px)/.95 'Princess Sofia',serif!important;color:" + PK + "!important;margin:0 0 .45em!important;letter-spacing:0!important;text-transform:none!important;display:block!important}",
     /* l'ouverture du spectacle */
     ".wd-open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;max-width:1240px;margin:0 auto;padding:0 52px}",
     ".wd-open .wd-col{padding:0;max-width:none}",
@@ -200,7 +202,7 @@
   /* ---------- la liste (fixe) ---------- */
   var liste = "<div class='wd-liste'><p>for the witch, by the 3rd midnight</p><ol>" +
     "<li><b>i.</b>a white cow<i></i></li><li><b>ii.</b>a red cape<i></i></li><li><b>iii.</b>yellow hair<i></i></li><li><b>iv.</b>a gold slipper<i></i></li>" +
-    "</ol><div class='mn'>midnights left: <span class='nb'>3</span></div></div>";
+    "</ol><div class='mn'>still to find: <span class='nb'>4</span></div></div>";
 
   function objet(n, num, titre, note, photo, alt, corps) {
     return "<section class='wd-obj' data-n='" + n + "'><div class='ph'>" + im(photo, alt) +
@@ -243,7 +245,7 @@
     "<p>Here's the twist about her own curse. The beans the baker's father stole weren't just any beans, and the witch's mother punished her for losing them. With age, and with ugliness. That's what the shopping list is really for. Those four things are the ingredients of a potion that will give her back her youth.</p>" +
     "</div>" +
     "<div class='wd-sl'>" + im("y87old", "Bernadette Peters as the old Witch with Rapunzel's hair, Broadway, 1987", "av") + im("y87new", "Bernadette Peters as the Witch after the spell, Broadway, 1987", "ap") +
-    "<span class='e1'>ACT I</span><span class='e2'>ACT II</span><i class='ln'></i></div>" +
+    "<span class='e1'>BEFORE</span><span class='e2'>AFTER</span><i class='ln'></i></div>" +
     "<span class='dr hand'>drag to break the curse</span>" +
     "<p class='leg'>Bernadette Peters as the Witch, before and after, in the original Broadway production, 1987.</p>" +
     "<div class='wd-col' style='margin-top:8vh'>" +
@@ -252,9 +254,9 @@
     "<p>It's also the kind of part every generation gets its own version of. Bernadette Peters created it on Broadway in 1987. Meryl Streep played it in Disney's film in 2014. And now Kate Fleetwood, who one critic says has been the go-to for terrifying women ever since her Lady Macbeth.</p>" +
     "</div>" +
     "<div class='wd-trio'>" +
-    "<figure class='wd-rv'>" + im("y87bw", "The original Broadway cast of Into the Woods, 1987") + "<figcaption><span class='y'>1987</span><span class='leg'>Broadway, the Martin Beck Theatre. Bernadette Peters, centre right.</span></figcaption></figure>" +
+    "<figure class='wd-rv'>" + im("y87bw", "The original Broadway cast of Into the Woods, 1987") + "<figcaption><span class='y'>1987</span><span class='leg'>The original Broadway cast, Martin Beck Theatre.</span></figcaption></figure>" +
     "<figure class='wd-rv'>" + im("streep", "Meryl Streep as the Witch in Into the Woods, 2014") + "<figcaption><span class='y'>2014</span><span class='leg'>Meryl Streep in Rob Marshall's film for Disney.</span></figcaption></figure>" +
-    "<figure class='wd-rv'>" + im("oldlon", "The Witch in Into the Woods, London, 2026") + "<figcaption><span class='y'>2026</span><span class='leg'>The Witch in London, Noël Coward Theatre. Photo Johan Persson.</span></figcaption></figure>" +
+    "<figure class='wd-rv'>" + im("oldlon", "Into the Woods, London, 2026") + "<figcaption><span class='y'>2026</span><span class='leg'>The London revival, Bridge Theatre then Noël Coward Theatre.</span></figcaption></figure>" +
     "</div></section>";
 
   /* iv. la pantoufle */
@@ -265,9 +267,7 @@
     "<p>When the prince comes looking for the girl who fits it, the stepsisters don't just squeeze. Their mother hands them a knife. One cuts off her big toe, the other a piece of her heel, and each of them rides off with the prince until two birds sing to him to look at all the blood in the shoe. At the wedding the birds come back and peck out the sisters' eyes.</p>" +
     "<p>And the musical keeps all of it. The toe, the heel, the birds. Sondheim did not come to play.</p>" +
     "</div>" +
-    "<div class='wd-duo'><figure class='wd-rv'>" + im("slip2", "A white slipper held in a toothed trap") + "<span class='hand'>if the shoe fits. or else</span></figure>" +
-    "<figure class='wd-rv'>" + im("reddoor", "Little Red Riding Hood at a door, Into the Woods, London") + "</figure></div>" +
-    "<p class='leg' style='max-width:1000px;margin:12px auto 0;padding:0 28px'>Right: Into the Woods, London, photo Johan Persson.</p>") + "</div>";
+    "<div class='wd-duo' style='grid-template-columns:1fr;max-width:620px'><figure class='wd-rv'>" + im("slip2", "A white slipper held in a toothed trap") + "<span class='hand'>if the shoe fits. or else</span></figure></div>") + "</div>";
 
   /* ---------- pourquoi la forêt ---------- */
   h += "<section class='wd-sec wd-bois'><div class='fd'></div>" +
@@ -280,7 +280,7 @@
     "<figure class='a wd-rv'>" + im("bigwood", "The woods in Into the Woods, London") + "</figure>" +
     "<figure class='b wd-rv'>" + im("twowood", "Two characters in the woods, Into the Woods, London") + "</figure>" +
     "<figure class='c wd-rv'>" + im("purple", "A scene in the woods under purple light, Into the Woods, London") + "</figure>" +
-    "<p class='leg'>Into the Woods, Bridge Theatre and Noël Coward Theatre. Set and costumes Tom Scutt, lighting Aideen Malone. Photos Johan Persson.</p>" +
+    "<p class='leg'>Into the Woods, Bridge Theatre and Noël Coward Theatre. Set and costumes Tom Scutt, lighting Aideen Malone and Roland Horvath. Photos Johan Persson.</p>" +
     "</div></section>";
 
   /* ---------- le lendemain ---------- */
@@ -291,7 +291,7 @@
     "<p class='wd-cite'>\"the only sensible, self-aware person on the stage\"<span>Ticketmaster review of the Bridge Theatre production</span></p>" +
     "<p>and I think that's the whole point of her. In this story the witch isn't the monster of the woods. She's the one who tells you the truth about them, and then she leaves.</p>" +
     "</div>" +
-    "<div class='wd-pair'><figure class='wd-rv'>" + im("gownlon", "The Witch in a gown of grey feathers, Into the Woods, London") + "<span class='hand'>London. that dress</span></figure>" +
+    "<div class='wd-pair'><figure class='wd-rv'>" + im("gownlon", "Into the Woods, London, 2026") + "<span class='hand'>London. that dress</span></figure>" +
     "<figure class='wd-rv'>" + im("poster", "The original Broadway poster for Into the Woods, 1987") + "<span class='hand'>the 1987 poster. the letters are trees</span></figure></div>" +
     "</section>";
 
@@ -310,9 +310,8 @@
     "</dl>" +
     "<div class='wd-src'><h4>where I found this</h4>" +
     "<p>Into the Woods, Wikipedia, and the Internet Broadway Database for the original 1987 production.</p>" +
-    "<p>San Diego Magazine, \"Into the Woods, to Broadway and beyond\", 2014. The Christian Science Monitor, review of the Old Globe premiere, 15 December 1986.</p>" +
-    "<p>On Bettelheim: TheaterMania; Bruno Bettelheim, The Uses of Enchantment, 1976.</p>" +
-    "<p>Reviews of the London production: London Theatre, WhatsOnStage, BroadwayWorld, The Stage, Time Out, The Arts Desk, The Jewish Chronicle, Ticketmaster; London Theatre interview with Jordan Fein and Tom Scutt.</p>" +
+    "<p>Bruno Bettelheim, The Uses of Enchantment, 1976.</p>" +
+    "<p>Reviews of the London production: London Theatre, WhatsOnStage, BroadwayWorld, The Stage, Time Out, The Jewish Chronicle, Ticketmaster; London Theatre interviews with Jordan Fein, Tom Scutt and Kate Fleetwood; Bridge Theatre cast pages.</p>" +
     "<p>Rapunzel, 1812 and 1857 versions compared, translated by D. L. Ashliman, University of Pittsburgh. Aschenputtel, Grimm, translated by D. L. Ashliman. Charles Perrault, Le Petit Chaperon rouge, 1697.</p>" +
     "<p>Pictures: Gustave Doré, engravings for Perrault's tales (1867) and Dante's Inferno, Wikimedia Commons, public domain, toned by me. Otto Ubbelohde, illustrations for the Grimms' tales, 1907, public domain. Production photos Johan Persson; 1987 production photos Martha Swope; film still Disney, 2014.</p>" +
     "</div></section>";
@@ -340,10 +339,11 @@
   var zones = w.querySelectorAll(".wd-objs, .wd-actes"), objs = w.querySelectorAll(".wd-obj");
   function suivi() {
     var vh = innerHeight, first = w.querySelector(".wd-objs").getBoundingClientRect(), last = w.querySelectorAll(".wd-objs")[1].getBoundingClientRect();
-    liste.classList.toggle("on", first.top < vh * .55 && last.bottom > vh * .45);
+    var ac = w.querySelector(".wd-actes").getBoundingClientRect();
+    liste.classList.toggle("on", first.top < vh * .55 && last.bottom > vh * .45 && !(ac.top < vh * .7 && ac.bottom > vh * .3));
     var done = 0;
     objs.forEach(function (o) { var n = +o.getAttribute("data-n"); var r = o.querySelector(".tx").getBoundingClientRect(); var d = r.top < vh * .5; lis[n].classList.toggle("done", d); if (d) done++; });
-    nb.textContent = done >= 4 ? "0. done" : String(3 - Math.min(2, Math.floor(done * 3 / 4)));
+    nb.textContent = done >= 4 ? "nothing. run home" : String(4 - done);
   }
 
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("vu"); io.unobserve(e.target); } }); }, { threshold: .18 });
