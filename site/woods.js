@@ -312,7 +312,7 @@
     "<p>Into the Woods, Wikipedia, and the Internet Broadway Database for the original 1987 production.</p>" +
     "<p>Bruno Bettelheim, The Uses of Enchantment, 1976.</p>" +
     "<p>Reviews of the London production: London Theatre, WhatsOnStage, BroadwayWorld, The Stage, Time Out, The Jewish Chronicle, Ticketmaster; London Theatre interviews with Jordan Fein, Tom Scutt and Kate Fleetwood; Bridge Theatre cast pages.</p>" +
-    "<p>Rapunzel, 1812 and 1857 versions compared, translated by D. L. Ashliman, University of Pittsburgh. Aschenputtel, Grimm, translated by D. L. Ashliman. Charles Perrault, Le Petit Chaperon rouge, 1697.</p>" +
+    "<p>Rapunzel, 1812 and 1857 versions compared, translated by D. L. Ashliman, University of Pittsburgh. Aschenputtel, Grimm, translated by D. L. Ashliman. Charles Perrault, Le Petit Chaperon rouge, 1697. Benjamin Tabart, The History of Jack and the Bean-Stalk, 1807.</p>" +
     "<p>Pictures: Gustave Doré, engravings for Perrault's tales (1867) and Dante's Inferno, Wikimedia Commons, public domain, toned by me. Otto Ubbelohde, illustrations for the Grimms' tales, 1907, public domain. Production photos Johan Persson; 1987 production photos Martha Swope; film still Disney, 2014.</p>" +
     "</div></section>";
 
