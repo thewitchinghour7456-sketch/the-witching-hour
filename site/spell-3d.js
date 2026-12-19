@@ -174,7 +174,7 @@ if (stage && SECS) {
     const [p, t] = shot(F);
     cam.position.copy(p).add(V(Math.sin(T * 0.21) * 0.02, Math.sin(T * 0.17) * 0.015, 0)); cam.lookAt(t);
     comp.render();
-    window.__sp.F = F; window.__sp.sc = sc; window.__sp.cam = cam; window.__sp.T3 = THREE; window.__sp.cg = coffinG; window.__sp.deck = deck; window.__sp.ok = !!(lidPivot && disc);
+    window.__sp.F = F; window.__sp.ok = !!(lidPivot && disc);
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);

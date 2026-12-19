@@ -126,7 +126,7 @@
     '<div class="sp-src">sources · Discography of American Historical Recordings (UCSB), Columbia matrix CO56603 · Nick Tosches, interview with Screamin’ Jay Hawkins (High Times) · Encyclopedia.com, Contemporary Musicians · Encyclopedia of Cleveland History (Case Western Reserve) · ninasimone.com, liner notes of I Put a Spell on You · AllMusic & Pitchfork on the 1965 album · Bustle, Hocus Pocus oral history · Rolling Stone, Hocus Pocus and the drag community · Salon & KCRW on Screamin’ Jay Hawkins</div></section>';
 
   var w = document.createElement("div"); w.className = "sp-w"; w.innerHTML = H;
-  b.appendChild(w);
+  var et = b.querySelector(".etiquettes"); if (et) b.insertBefore(w, et); else b.appendChild(w);
 
   window.SP_SECS = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return w.querySelector("#sp" + i); });
   window.SP_STAGE = w.querySelector(".sp-stage");
