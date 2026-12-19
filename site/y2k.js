@@ -25,7 +25,7 @@
     ".x-room{position:relative;height:340vh}",
     ".x-room .st{position:sticky;top:0;height:100vh;overflow:hidden;background:#000}",
     ".x-room img{position:absolute;left:0;top:0;width:1170px;height:870px;max-width:none;transform-origin:0 0;will-change:transform}",
-    ".x-room .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(190,215,255,.95),rgba(120,150,255,.6) 40%,rgba(0,0,0,0) 70%);opacity:0;pointer-events:none}",
+    ".x-room .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(245,205,255,.95),rgba(215,130,235,.6) 40%,rgba(0,0,0,0) 70%);opacity:0;pointer-events:none}",
     ".x-room .cap{position:absolute;left:5vw;bottom:7vh;color:#f3f3f3;font:400 14px " + UI + ";text-shadow:0 1px 3px #000;letter-spacing:.02em}",
     ".x-room .cap b{display:block;font:400 clamp(40px,6vw,86px)/1 " + TB + ";letter-spacing:-.01em;margin-bottom:10px}",
     // le bureau
