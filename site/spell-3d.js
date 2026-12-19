@@ -64,15 +64,15 @@ if (stage && SECS) {
     const holder = new THREE.Group(); holder.add(s); s.position.sub(c0);
     holder.rotation.order = 'YZX'; holder.rotation.z = Math.PI / 2; holder.rotation.y = Math.PI / 2;
     const k = 1.15 / sz.x; holder.scale.setScalar(k);
-    coffinG.add(holder); holder.updateMatrixWorld(true);
-    const bb = new THREE.Box3().setFromObject(holder); holder.position.y -= bb.min.y; holder.updateMatrixWorld(true);
+    const flip = new THREE.Group(); flip.rotation.z = Math.PI; flip.add(holder); coffinG.add(flip); flip.updateMatrixWorld(true);
+    const bb = new THREE.Box3().setFromObject(flip); flip.position.y -= bb.min.y; flip.updateMatrixWorld(true);
     const lid = find(s, 'lid_');
     if (lid) {
       const lb = new THREE.Box3().setFromObject(lid);
       lidPivot = new THREE.Group(); lidPivot.position.set(lb.min.x, 0, lb.max.z); coffinG.add(lidPivot); lidPivot.updateMatrixWorld(true);
       lidPivot.attach(lid);
     }
-    const cb = new THREE.Box3().setFromObject(holder);
+    const cb = new THREE.Box3().setFromObject(flip);
     inside.position.set(0, (cb.min.y + cb.max.y) / 2, cb.max.z - 0.06);
     coffinG.userData.h = cb.max.y;
   });
@@ -128,7 +128,7 @@ if (stage && SECS) {
   const side = mobile ? 0 : 1;
   const shots = [
     [0, [0, 0.72, 2.6], [0, 0.6, 0]],                 // le cercueil fermé
-    [0.9, [0, 0.66, 1.55], [0, 0.6, 0]],               // il s'ouvre, on s'approche
+    [0.9, [0, 0.64, 2.05], [0, 0.58, 0]],               // il s'ouvre, on s'approche
     [1.6, [-0.25 * side, 0.85, 1.25], [-0.3 * side, 0.2, 0]],   // on glisse vers le tourne-disque
     [2.4, [-0.55 * side - 0.05, 0.7, 0.95], [-0.42 * side, 0.18, -0.05]],
     [3.2, [0.5 * side, 0.42, 0.42], [0.28 * side - 0.05, 0.2, -0.02]],  // gros plan sur l'étiquette Okeh
