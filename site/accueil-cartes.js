@@ -17,7 +17,7 @@ var D={
 "836276376343658496":{i:"https://i.pinimg.com/736x/d9/64/30/d9643062763f64fc0b67c858eb80267c.jpg",by:"literalbarbie",w:640,h:640,s:"Ask anyone to draw a witch and you\u2019ll get the same lady. So who dressed her?"},
 "836283405704495104":{i:"https://i.pinimg.com/736x/44/df/25/44df259e6713fe3799b7f98ab2e150f5.jpg",by:"fandomshelter",w:735,h:490,s:"A coven that meets in a mall fitting room, and a very old verse."},
 "836329248527712256":{i:"https://i.pinimg.com/736x/83/bc/1c/83bc1cd7159b054dfc18092e0df69920.jpg",w:2040,h:1508,s:"A witch, a baker, and a shopping list due before the third midnight."},
-"836444355334193152":{i:"https://upload.wikimedia.org/wikipedia/commons/e/e9/I_Put_a_Spell_on_You_by_Screamin%27_Jay_Hawkins_US_vinyl.jpg",w:782,h:780,s:"One song, three spells. A man in a coffin, a woman at the piano, and a witch on stage."}
+"836458513708531712":{i:"https://i.pinimg.com/736x/59/69/31/5969319c4ad865ac70cf612e4e5b370e.jpg",w:736,h:552,s:"Sabrina, Charmed, Halloweentown, Twitches. The years the witch became a teenage girl, read on an old family computer."},"836444355334193152":{i:"https://upload.wikimedia.org/wikipedia/commons/e/e9/I_Put_a_Spell_on_You_by_Screamin%27_Jay_Hawkins_US_vinyl.jpg",w:782,h:780,s:"One song, three spells. A man in a coffin, a woman at the piano, and a witch on stage."}
 };
 var J=document.getElementById("journal");if(!J||J.dataset.v9)return;J.dataset.v9=1;
 var LACE="https://upload.wikimedia.org/wikipedia/commons/7/76/Border_of_Valenciennes_Lace_LACMA_54.104.130_%281_of_2%29.jpg";
