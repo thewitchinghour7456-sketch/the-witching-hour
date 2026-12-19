@@ -41,7 +41,7 @@ var css=document.createElement("style");css.textContent=
 "@media(max-width:820px){#journal.v9{padding:30px 18px 90px}#journal.v9 .v9g{grid-template-columns:1fr;gap:60px}#journal.v9 .v9c:nth-child(3n+2){transform:none}.v9c .sb{opacity:1}}";
 document.head.appendChild(css);
 var bill=[].slice.call(J.querySelectorAll("article.billet"));var ids=Object.keys(D).filter(function(k){return k!=="835828502407364608"}).sort();
-var cards=bill.map(function(b){var a=b.querySelector("a.carte");if(!a)return null;var m=a.href.match(/post\/(\d+)/);if(!m)return null;var im0=a.querySelector("img");var d=D[m[1]]||{i:im0?im0.src:"",s:"",by:""},t=a.getAttribute("aria-label")||"";var f=b.querySelector(".folio"),room=f?f.textContent.split("·").pop().trim():"the hall";
+var cards=bill.map(function(b){var a=b.querySelector("a.carte");if(!a)return null;if(getComputedStyle(b).display==="none"||!b.querySelector("h2"))return null;var m=a.href.match(/post\/(\d+)/);if(!m)return null;var im0=a.querySelector("img");var d=D[m[1]]||{i:im0?im0.src:"",s:"",by:""},t=a.getAttribute("aria-label")||"";var f=b.querySelector(".folio"),room=f?f.textContent.split("·").pop().trim():"the hall";
  var n=m[1]==="835828502407364608"?"prologue":(D[m[1]]?"N° "+String(ids.indexOf(m[1])+1).padStart(2,"0"):"new");
  var c=document.createElement("a");c.className="v9c";c.href=a.href;c.setAttribute("aria-label",t);c._t=t;
  c.innerHTML='<div class="mt"><span>'+n+'</span><b>'+room+'</b></div><div class="ov"><img src="'+d.i+'" alt="" loading="lazy"></div><canvas class="lc"></canvas><div class="tt"><h3>'+t+'</h3></div><p class="sb">'+(d.s||"")+'</p>'+(d.by?'<span class="cr">photo · @'+d.by+'</span>':'');
