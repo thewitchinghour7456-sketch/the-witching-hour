@@ -89,7 +89,7 @@
     p("Gather round, coven.") +
     p("Most of you probably know this song from Hocus Pocus, Winifred on stage and the whole town dancing. It didn’t start with witches though.") +
     p("It was first recorded in 1956 by a man who wanted to be an opera singer. Nine years later Nina Simone sang it, and in 1993 three witches in Salem did. It’s the same song every time, but not the same person holding the spell.") +
-    '</div>' + wide(IMG.stage) + '</section>';
+    '</div>' + wide(IMG.crowd) + '</section>';
   H += '<section class="sp-sec sp-a" id="sp2"><div class="sp-col">' +
     '<div class="sp-side"><div class="yr">1956</div><h2>side A</h2><div class="sub">the man in the coffin</div></div>' +
     play("3sLhMSePzxSrmxluIqeoAZ", "put it on while you read") +
