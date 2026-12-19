@@ -11,6 +11,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const stage = window.SP_STAGE, SECS = window.SP_SECS, BASE = window.SP_BASE;
+window.__sp = {};
 if (stage && SECS) {
   const mobile = matchMedia('(max-width:760px)').matches;
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -22,7 +23,7 @@ if (stage && SECS) {
 
   const sc = new THREE.Scene();
   sc.background = new THREE.Color(0x0b0708);
-  sc.fog = new THREE.FogExp2(0x0b0708, 0.55);
+  sc.fog = new THREE.FogExp2(0x0b0708, 0.22);
   const pm = new THREE.PMREMGenerator(R);
   sc.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
   const cam = new THREE.PerspectiveCamera(mobile ? 42 : 32, 1, 0.01, 50);
@@ -32,7 +33,7 @@ if (stage && SECS) {
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
 
   // lumières
-  const amb = new THREE.HemisphereLight(0x3a2430, 0x050304, 0.35); sc.add(amb);
+  const amb = new THREE.HemisphereLight(0x5a3a48, 0x080506, 0.7); sc.add(amb);
   const key = new THREE.SpotLight(0xffd9a8, 18, 6, 0.42, 0.7, 1.6);
   key.position.set(0.9, 1.9, 1.1); key.castShadow = true; key.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048); key.shadow.bias = -0.0004;
   sc.add(key); sc.add(key.target);
@@ -164,13 +165,14 @@ if (stage && SECS) {
     candles.visible = sideB > 0.01; candles.position.y = -0.3 * (1 - sideB);
     const fl = sideB * (2.6 + Math.sin(T * 11) * 0.35 + Math.sin(T * 23) * 0.2); flame.intensity = fl; flame.position.set(0.15, 0.4, -0.35);
     flames.forEach(o => o.scale.y = 1 + Math.sin(T * 13 + o.id) * 0.08);
-    key.intensity = lerp(18, 7, sideB) * (1 - seg(F, 0, 0.6) * 0.5) ; key.color.setHSL(lerp(0.09, 0.07, sideB), lerp(0.55, 0.85, sideB), 0.75);
+    key.intensity = lerp(30, 12, sideB); key.color.setHSL(lerp(0.09, 0.07, sideB), lerp(0.55, 0.85, sideB), 0.75);
     key.target.position.set(0, 0.15, 0);
-    sc.fog.density = lerp(0.55, 0.38, seg(F, 1, 2));
+    sc.fog.density = lerp(0.22, 0.16, seg(F, 1, 2));
 
     const [p, t] = shot(F);
     cam.position.copy(p).add(V(Math.sin(T * 0.21) * 0.02, Math.sin(T * 0.17) * 0.015, 0)); cam.lookAt(t);
     comp.render();
+    window.__sp.F = F; window.__sp.ok = !!(lidPivot && disc);
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
