@@ -20,7 +20,7 @@
   css.textContent = [
     "article.billet > .une{display:none!important}",
     ".x-w{position:relative;width:100vw;margin-left:calc(50% - 50vw);background:#000;color:#000;font:400 15px/1.7 " + UI + ";box-sizing:border-box;overflow-x:clip}",
-    ".x-w *{box-sizing:border-box}.x-w p{margin:0 0 1.05em}",
+    ".x-w *{box-sizing:border-box}.x-w p{margin:0 0 1.05em;color:inherit}",
     // la chambre
     ".x-room{position:relative;height:340vh}",
     ".x-room .st{position:sticky;top:0;height:100vh;overflow:hidden;background:#000}",
@@ -69,8 +69,8 @@
     ".x-media .ctl{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:400 12px " + UI + ";display:flex;align-items:center;gap:12px}",
     ".x-media .bar{flex:1;height:5px;background:#3a4656;border-radius:3px;overflow:hidden}.x-media .bar i{display:block;height:100%;width:30%;background:#7fb2ff;animation:xpr 40s linear infinite}",
     "@keyframes xpr{from{width:2%}to{width:100%}}",
-    ".x-media .info{padding:18px 22px;font:400 14px/1.7 " + UI + ";max-height:none}",
-    ".x-media .info h4{margin:0 0 10px;font:700 13px " + UI + ";color:#7fb2ff}",
+    ".x-media .x-inf{padding:18px 22px;font:400 14px/1.7 " + UI + ";max-height:none}",
+    ".x-media .x-inf h4{margin:0 0 10px;font:700 13px " + UI + ";color:#7fb2ff}",
     // visionneuse
     ".x-view{max-width:520px;margin-left:auto!important;margin-top:-10vh!important}",
     ".x-view .xb{background:#f4f4f4;padding:14px;text-align:center}.x-view img{max-width:100%;max-height:60vh;display:block;margin:0 auto 8px;box-shadow:0 2px 8px rgba(0,0,0,.3)}",
@@ -87,7 +87,7 @@
     ".x-word .ruler{height:18px;background:#fff repeating-linear-gradient(90deg,#999 0 1px,transparent 1px 12px);border-bottom:1px solid #aaa;margin:0 3px}",
     ".x-word .pg{max-width:680px;margin:0 auto;background:#fff;padding:60px 70px;box-shadow:0 2px 6px rgba(0,0,0,.4);font:400 17px/1.6 " + WORD + "}",
     ".x-word .pg h3{font:700 26px " + WORD + ";margin:0 0 18px}",
-    ".x-word .pg img{width:100%;display:block;margin:10px 0 6px}.x-word .pg .fc{font:italic 13px " + WORD + ";color:#555;margin-bottom:18px}",
+    ".x-word .pg img{width:100%;max-height:440px;object-fit:cover;display:block;margin:10px 0 6px}.x-word .pg .fc{font:italic 13px " + WORD + ";color:#555;margin-bottom:18px}",
     // messagerie
     ".x-im{max-width:760px}.x-im .xb{background:#fff;display:grid;grid-template-columns:1fr 130px}",
     ".x-im .to{grid-column:1/-1;padding:6px 12px;background:linear-gradient(#f3f7fd,#dfe8f7);font:400 12px " + UI + ";border-bottom:1px solid #b6c6e2}",
@@ -114,7 +114,7 @@
     ".x-task .go{height:100%;padding:0 22px 0 14px;display:flex;align-items:center;font:italic 700 17px " + TB + ";background:linear-gradient(180deg,#3c9a3c,#3fb63f 12%,#2f9a2f 60%,#246c24);border-radius:0 12px 12px 0;text-shadow:1px 1px 2px #133e13}",
     ".x-task .ap{flex:1;display:flex;gap:4px;padding:0 8px;overflow:hidden}.x-task .ap span{padding:4px 10px;border-radius:3px;background:rgba(255,255,255,.18);white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}.x-task .ap span.a{background:rgba(0,0,40,.35)}",
     ".x-task .tr{height:100%;display:flex;align-items:center;padding:0 14px;background:linear-gradient(180deg,#0c59b9,#139ee9 8%,#18b9f0 20%,#0f8ee0 80%,#0b6ac7);border-left:1px solid #0c4aa6}",
-    ".x-toast{position:fixed;right:10px;bottom:44px;z-index:61;width:230px;background:linear-gradient(#fff,#dbe6f8);border:1px solid #5e86c9;border-radius:4px;box-shadow:0 4px 14px rgba(0,0,0,.35);font:400 12px/1.4 " + UI + ";padding:10px 12px;transform:translateY(160%);transition:transform .45s}",
+    ".x-toast{position:fixed;right:10px;bottom:44px;z-index:61;width:230px;background:linear-gradient(#fff,#dbe6f8);border:1px solid #5e86c9;border-radius:4px;box-shadow:0 4px 14px rgba(0,0,0,.35);font:400 12px/1.4 " + UI + ";color:#111;padding:10px 12px;transform:translateY(160%);transition:transform .45s}",
     ".x-toast.show{transform:none}.x-toast b{display:block;color:#1a3c8f;margin-bottom:3px}",
     // extinction
     ".x-off{background:#000;color:#e8e8e8;text-align:center;padding:24vh 8vw 18vh;font:400 13px/1.9 " + UI + "}",
@@ -135,7 +135,7 @@
   H += '<div id="xw1">' + win("x-prof", "\ud83c\udf10", "sabrina spellman's profile - Internet", '<div class="x-addr"><i>Address</i><u>http://www.profiles.net/sabrina_spellman</u></div><div class="pf"><div><h3>Sabrina</h3><img class="ph" src="' + I.cat7 + '" alt=""><div class="det">\u201csalem took this\u201d<br>16 years old<br>Westbridge, Massachusetts<br>mood: bewitched<br>on tv: ' + s.y + '</div></div><div><div class="box o"><h4>About me:</h4><div class="in">' + ps(s.p) + '</div></div><div class="box"><h4>Sabrina\'s friend space</h4><div class="in"><div class="top"><div><img src="' + I.cat1 + '" alt="">salem</div><div><img src="' + I.cat9 + '" alt="">salem again</div><div><img src="' + I.cat7 + '" alt="">also salem</div></div></div></div></div></div>', ["File", "Edit", "View", "Favorites", "Tools", "Help"]) + '</div>';
   // 2 halloweentown, lecteur
   s = S[1];
-  H += '<div id="xw2">' + win("x-media", "\u25b6", "halloweentown.avi - Media Player", '<div class="scr"><img src="' + I.pump1 + '" alt=""><div class="ctl">\u275a\u275a<div class="bar"><i></i></div>' + s.y + '</div></div><div class="info"><h4>now playing : halloweentown</h4>' + ps(s.p) + '</div>') + '</div>';
+  H += '<div id="xw2">' + win("x-media", "\u25b6", "halloweentown.avi - Media Player", '<div class="scr"><img src="' + I.pump1 + '" alt=""><div class="ctl">\u275a\u275a<div class="bar"><i></i></div>' + s.y + '</div></div><div class="x-inf"><h4>now playing : halloweentown</h4>' + ps(s.p) + '</div>') + '</div>';
   // 3 charmed, bloc-notes + visionneuse
   s = S[2];
   H += '<div id="xw3">' + win("x-note", "\ud83d\uddd2", "book of shadows.txt - Notepad", "<p>charmed, " + s.y + "</p>" + ps(s.p), ["File", "Edit", "Format", "View", "Help"]) +
@@ -167,11 +167,11 @@
   var room = w.querySelector(".x-room"), img = room.querySelector("img"), glow = room.querySelector(".glow"), cap = room.querySelector(".cap");
   function zoom() {
     var r = room.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-    var vw = innerWidth, vh = innerHeight, s0 = Math.max(vw / 736, vh / 552), s1 = vw * 1.25 / 119;
+    var vw = innerWidth, vh = innerHeight, s0 = Math.max(vw / 736, vh / 552), s1 = vw * 1.2 / 161;
     var sc = s0 * Math.pow(s1 / s0, Math.pow(p, 1.5)), e2 = Math.min(1, p * 1.6);
-    var fx = 368 + (278 - 368) * e2, fy = 276 + (155 - 276) * e2;
+    var fx = 368 + (346 - 368) * e2, fy = 276 + (236 - 276) * e2;
     img.style.transform = "translate(" + (vw / 2 - fx * sc) + "px," + (vh / 2 - fy * sc) + "px) scale(" + sc + ")";
-    glow.style.opacity = Math.max(0, (p - .6) / .4);
+    glow.style.opacity = Math.max(0, (p - .45) / .5);
     cap.style.opacity = Math.max(0, 1 - p * 3);
   }
   // fenêtres, barre des tâches, bulles
