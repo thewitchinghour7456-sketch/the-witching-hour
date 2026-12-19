@@ -114,7 +114,7 @@ if (stage && SECS) {
 
   // post-traitement : un léger halo sur les lumières
   const comp = new EffectComposer(R); comp.addPass(new RenderPass(sc, cam));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.55, 0.6, 0.82); comp.addPass(bloom); comp.addPass(new OutputPass());
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.35, 0.5, 0.93); comp.addPass(bloom); comp.addPass(new OutputPass());
 
   function size() { const w = stage.clientWidth, h = stage.clientHeight; R.setSize(w, h, false); comp.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
   addEventListener('resize', size); size();
@@ -157,8 +157,7 @@ if (stage && SECS) {
     const sideB = seg(F, 3.9, 4.2), resume = seg(F, 4.5, 4.9);
     const rpm = (1 - sideB) * 0.75 + resume * 0.55;          // tours par seconde
     spin += rpm * dt * Math.PI * 2; if (disc) disc.rotation.y = -spin;
-    if (platter) platter.rotation.y = -spin;
-    if (arm) { const lift = sideB * (1 - resume); arm.rotation.y = lerp(-0.4, 0.0, lift) * show; arm.rotation.x = -lift * 0.12; }
+        if (arm) { const lift = sideB * (1 - resume); arm.rotation.y = lerp(-0.4, 0.0, lift) * show; arm.rotation.x = -lift * 0.12; }
 
     // lumière : violet et or d'Okeh pour la face A, bougies pour la face B
     const a = seg(F, 1.3, 2.2) * (1 - sideB);
