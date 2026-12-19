@@ -60,6 +60,7 @@
     ".sp-duo img:nth-child(2){transform:translateY(34px)}",
     ".sp-q{margin:46px 0 46px;font:500 clamp(30px,3.4vw,44px)/1.15 'EB Garamond',serif;color:var(--c," + GOLD + ")}",
     ".sp-q span{display:block;margin-top:12px;font:400 17px 'EB Garamond',serif;color:" + GR + "}",
+    ".sp-play{margin:0 0 30px}.sp-play .sp-hand{display:block;font-size:17px;margin:0 0 6px 4px;transform:rotate(-2deg);transform-origin:left}.sp-play iframe{display:block;border-radius:12px}",
     ".sp-label{width:150px;height:150px;float:right;margin:0 0 14px 22px;shape-outside:circle(50%);border-radius:50%;animation:spspin 3.2s linear infinite;box-shadow:0 0 0 18px #111,0 0 0 19px #222,0 14px 40px rgba(0,0,0,.8)}",
     "@keyframes spspin{to{transform:rotate(360deg)}}",
     ".sp-sleeve{width:78%;margin:34px 0 40px auto;transform:rotate(3deg);box-shadow:0 30px 60px rgba(0,0,0,.7)}",
@@ -82,6 +83,7 @@
     '</div></section>';
   H += '<section class="sp-sec sp-a" id="sp2"><div class="sp-col fond">' +
     '<div class="sp-side"><div class="yr">1956</div><h2>side A</h2><div class="sub">the man in the coffin</div></div>' +
+    '<div class="sp-play"><span class="sp-hand">put it on while you read</span><iframe src="https://open.spotify.com/embed/track/3sLhMSePzxSrmxluIqeoAZ?utm_source=generator&theme=0" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>' +
     '<img class="sp-label" src="' + IMG.okeh + '" alt="the 1956 Okeh 45 of I Put a Spell on You">' +
     p("Jalacy Hawkins was born in Cleveland in 1929. He studied classical piano as a kid, and what he really wanted was to be an opera singer. His idol was Paul Robeson. Keep that in mind, because nothing about what happens next sounds like opera.") +
     p("He wrote I Put a Spell on You about a girl who’d decided to put him down. He’d already recorded it once, in late 1955, as a slow blues ballad for a small label called Grand. That version sat on a shelf for decades.") +
@@ -103,6 +105,7 @@
     '</div></section>';
   H += '<section class="sp-sec sp-b" id="sp4"><div class="sp-col fond">' +
     '<div class="sp-side"><div class="yr">1965</div><h2>side B</h2><div class="sub">the woman at the piano</div></div>' +
+    '<div class="sp-play"><span class="sp-hand">now hers</span><iframe src="https://open.spotify.com/embed/track/0sjxRg1VlYfx4YG7uxurrq?utm_source=generator&theme=0" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>' +
     p("Nina Simone first heard the song when Hawkins released it. Almost ten years later she recorded it for her album on Philips, which came out in June 1965 with the song as the title track. In the liner notes she called it “the kind of a song that no one can ignore”.") +
     '<img class="sp-sleeve" src="' + IMG.philips + '" alt="a Nina Simone 45 in its Philips sleeve" loading="lazy">' +
     p("Her version is the opposite of his. No screaming, no grunts, no Henry. Strings, horns, her voice low and steady, and that piano. Hawkins sounds like he’s cursing someone. Simone sounds like she’s already won. It’s not a threat anymore, it’s a declaration. The spell is hers and she knows exactly what she’s doing with it.") +
