@@ -185,7 +185,14 @@ Promise.all(['vintage_cabinet_01', 'ornate_mirror_01', 'marble_bust_01', 'brass_
   // mot au rouge à lèvres sur le miroir
   const lip = new THREE.Mesh(new THREE.PlaneGeometry(mirrorSize.x * 0.8, mirrorSize.x * 0.4), new THREE.MeshBasicMaterial({ map: inkTex(['who wore it', 'first?'], 1024, 512, "78px 'Homemade Apple'", '#d9475f', 'center', 110, -0.08), transparent: true, opacity: 0.85, depthWrite: false }));
   lip.position.set(mirrorC.x + 0.05, mirrorC.y + mirrorSize.y * 0.12, mirrorC.z + 0.06); LOGE.add(lip);
-  if (bust) { const b = fit(bust, 0.46, 'y'); b.position.set(-0.4, tableTop, -1.95); b.rotation.y = 0.35; LOGE.add(b); const bb = new THREE.Box3().setFromObject(b); const h = hat(0.3, 0.17); h.position.set(bb.getCenter(V(0, 0, 0)).x + 0.005, bb.max.y - 0.065, bb.getCenter(V(0, 0, 0)).z); h.rotation.set(0.06, 0.4, -0.08); LOGE.add(h); }
+  if (bust) { const b = fit(bust, 0.46, 'y'); b.position.set(-0.4, tableTop, -1.95); b.rotation.y = 0.35; LOGE.add(b); const bb = new THREE.Box3().setFromObject(b);
+    // le haut du crâne : centre et rayon réels de la tête (pas le centre de la boîte du buste)
+    b.updateMatrixWorld(true); const top = bb.max.y, cut = top - 0.075, hp = []; const w = new THREE.Vector3();
+    b.traverse(o => { if (!o.isMesh) return; const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i += 3) { w.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); if (w.y > cut) hp.push(w.clone()); } });
+    let cx = 0, cz = 0; hp.forEach(q => { cx += q.x; cz += q.z; }); cx /= hp.length || 1; cz /= hp.length || 1;
+    let r = 0; hp.forEach(q => { r = Math.max(r, Math.hypot(q.x - cx, q.z - cz)); });
+    const br = Math.max(0.17, (r + 0.02) / 0.42); const h = hat(0.32, br);
+    const hp2 = LOGE.worldToLocal(V(cx, top - 0.06, cz)); h.position.copy(hp2); h.rotation.set(0.04, 0.4, -0.05); LOGE.add(h); }
   else { const h = hat(); h.position.set(-0.4, tableTop + 0.02, -1.95); LOGE.add(h); }
   if (candles) { const c = fit(candles, 0.34, 'y'); c.position.set(0.48, tableTop, -1.98); LOGE.add(c); const b = new THREE.Box3().setFromObject(c); const f = flame(V(b.getCenter(V(0, 0, 0)).x, b.max.y + 0.02, b.getCenter(V(0, 0, 0)).z), 0.055); const pl = new THREE.PointLight(0xff9a4a, 1.6, 3, 2); pl.position.copy(f.position); LOGE.add(pl); bulbsLights.push(pl); }
   // le petit pot de fard vert
