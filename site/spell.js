@@ -38,6 +38,8 @@
     "@keyframes spg{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,1%)}}",
     ".sp-sec{position:relative;z-index:1;padding:12vh 6vw 6vh;background:" + INK + "}",
     ".sp-hero{background:transparent!important}",
+    ".sp-inter{background:transparent!important;min-height:260vh;padding:0;position:relative}.sp-inter .sp-hand{position:sticky;display:block;text-align:center;color:" + IV + ";font-size:clamp(20px,2.4vw,30px);text-shadow:0 2px 14px rgba(0,0,0,.95)}.sp-inter .n1{top:12vh;margin-top:40vh}.sp-inter .n2{top:80vh;margin-top:120vh;color:" + PK + "}",
+
     ".sp-col{max-width:640px;margin:0 auto;position:relative}",
     ".sp-wide{position:relative;margin:8vh auto;max-width:1150px}.sp-wide img{display:block;width:100%;height:auto;max-height:86vh;object-fit:cover;filter:contrast(1.04)}",
     ".sp-wide .note{position:absolute;font-family:'Homemade Apple',cursive;font-size:22px;color:" + PK + ";transform:rotate(-4deg);text-shadow:0 2px 10px rgba(0,0,0,.95)}",
@@ -113,6 +115,7 @@
     p("It was one of the very first shock rock acts. Alice Cooper, Arthur Brown and pretty much every goth who ever wore a cape on stage owe him something. But it also trapped him. He told the writer Nick Tosches he’d been forced to live the life of a monster, with mothers picketing outside his shows so their daughters wouldn’t see him. The opera singer became a horror prop, and the voodoo was a costume someone else had picked out for him.") +
     p("honestly, it makes me a bit sad. The guy wanted to sing like Paul Robeson and spent forty years getting out of a box.") +
     '</div>' + wide(IMG.band) + '</section>';
+  H += '<section class="sp-sec sp-inter" id="spx"><div class="sp-hand n1">side A, two minutes twenty-five</div><div class="sp-hand n2">now flip it</div></section>';
   H += '<section class="sp-sec sp-b" id="sp4"><div class="sp-col">' +
     '<div class="sp-side"><div class="yr">1965</div><h2>side B</h2><div class="sub">the woman at the piano</div></div>' +
     play("0sjxRg1VlYfx4YG7uxurrq", "now hers") +
@@ -138,7 +141,7 @@
   var w = document.createElement("div"); w.className = "sp-w"; w.innerHTML = H;
   var et = b.querySelector(".etiquettes"); if (et) b.insertBefore(w, et); else b.appendChild(w);
 
-  window.SP_SECS = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return w.querySelector("#sp" + i); });
+  window.SP_SECS = ["#sp0", "#sp1", "#sp2", "#sp3", "#spx", "#sp4", "#sp5", "#sp6"].map(function (q) { return w.querySelector(q); });
   window.SP_STAGE = w.querySelector(".sp-stage");
   window.SP_BASE = BASE;
   var m = document.createElement("script"); m.type = "module"; m.src = BASE + "site/spell-3d.js"; document.body.appendChild(m);

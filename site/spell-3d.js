@@ -83,7 +83,7 @@ if (stage && SECS) {
   const tl = new THREE.TextureLoader(); tl.setCrossOrigin('anonymous');
   const lab = tl.load(M + 'okeh-label.webp'); lab.colorSpace = THREE.SRGBColorSpace; lab.anisotropy = 8;
   const grooves = (() => { const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.fillStyle = '#808080'; g.fillRect(0, 0, 1024, 1024); for (let r = 220; r < 512; r += 1.6) { g.strokeStyle = 'rgba(' + (Math.random() < .5 ? '60,60,60' : '170,170,170') + ',.55)'; g.lineWidth = .8; g.beginPath(); g.arc(512, 512, r, 0, 7); g.stroke(); } const t = new THREE.CanvasTexture(c); return t; })();
-  new Promise(() => { }).then(s => {
+  load('record').then(s => {
     const k = 2.2; s.scale.setScalar(k); deck.add(s); const keepY = deck.position.y; deck.position.y = 0; deck.updateMatrixWorld(true);
     platter = find(s, 'Platter'); arm = find(s, 'Tonearm_#');
     const pv = find(s, 'Tonearm_Pivot');
@@ -126,17 +126,17 @@ if (stage && SECS) {
 
   // caméra : position et cible selon la progression (aligné sur le côté libre du texte sur ordinateur)
   const side = mobile ? 0 : 1;
-  const D = [-0.2, 0.2, -0.03], s1 = mobile ? 0 : 1;
+  const D = [-0.2, 0.2, -0.03];
   const at = (dx, dy, dz) => [D[0] + dx, D[1] + dy, D[2] + dz];
+  // 0 cercueil · 1 intro · 2 face A · 3 le cercueil · 4 l'intermède du tourne-disque · 5 face B · 6 bonus · 7 fin
   const shots = [
-    [0, [0, 0.72, 2.6], [0, 0.6, 0]],                                 // le cercueil fermé
-    [0.9, [0, 0.64, 2.05], [0, 0.58, 0]],                             // il s'ouvre
-    [1.7, at(0.15, 0.6, 0.8), at(-0.28 * s1, -0.02, 0)],              // le tourne-disque, à droite du texte
-    [2.5, at(0.05, 0.44, 0.56), at(-0.2 * s1, 0, 0)],                 // face A
-    [3.4, at(-0.08, 0.3, 0.34), at(0.13 * s1, 0, 0)],                 // gros plan sur l'étiquette Okeh, à gauche du texte
-    [4.4, at(0.25, 0.42, 0.75), at(-0.2 * s1, 0.06, -0.16)],          // face B, les bougies derrière
-    [5.4, at(-0.5, 0.75, 1.3), at(0.3 * s1, 0, -0.05)],               // bonus : on recule
-    [6.4, [0, 1.3, 2.6], [0, 0.2, 0]]
+    [0, [0, 0.72, 2.6], [0, 0.6, 0]],
+    [0.9, [0, 0.64, 2.05], [0, 0.58, 0]],
+    [3.9, at(0.2, 0.75, 0.95), at(0, -0.02, 0)],
+    [4.35, at(0.06, 0.4, 0.5), at(0, 0, 0)],
+    [4.7, at(-0.05, 0.26, 0.3), at(0.02, 0, 0)],
+    [5.0, at(0.35, 0.6, 0.9), at(0, 0.02, 0)],
+    [5.4, at(0.35, 0.6, 0.9), at(0, 0.02, 0)]
   ];
   function shot(f) { let i = 0; while (i < shots.length - 2 && f > shots[i + 1][0]) i++; const a = shots[i], b = shots[i + 1], t = sm3(cl((f - a[0]) / (b[0] - a[0]))); return [V(...a[1]).lerp(V(...b[1]), t), V(...a[2]).lerp(V(...b[2]), t)]; }
 
@@ -150,19 +150,19 @@ if (stage && SECS) {
     const open = seg(F, 0.15, 0.85);
     if (lidPivot) lidPivot.rotation.y = -open * 1.9;
     inside.intensity = open * 6 * (0.9 + 0.1 * Math.sin(T * 9));
-    const gone = seg(F, 1.05, 1.7);
+    const gone = seg(F, 1.05, 1.7) * (F < 3 ? 1 : 1);
     coffinG.position.set(0, -gone * 1.4, -gone * 0.6); coffinG.visible = gone < 0.999;
     smoke.forEach((s, i) => { const u = s.userData; const t = (T * u.sp + u.ph) % 1; s.position.set(u.x + Math.sin(T * .3 + i) * .05, 0.25 + t * 1.2, 0.25 + u.z); s.scale.setScalar(u.s * (0.6 + t)); s.material.opacity = open * (1 - gone) * Math.sin(t * Math.PI) * 0.16; });
 
     // tourne-disque : monte de l'ombre, joue face A, s'arrête, repart face B
-    const show = seg(F, 1.0, 1.7); deck.visible = show > 0.001; deck.position.y = -0.5 * (1 - show);
-    const sideB = seg(F, 3.9, 4.2), resume = seg(F, 4.5, 4.9);
+    const show = seg(F, 3.6, 4.05) * (1 - seg(F, 5.0, 5.3)); deck.visible = show > 0.001; deck.position.y = -0.5 * (1 - show);
+    const sideB = seg(F, 4.72, 4.95), resume = 0;
     const rpm = (1 - sideB) * 0.75 + resume * 0.55;          // tours par seconde
     spin += rpm * dt * Math.PI * 2; if (disc) disc.rotation.y = -spin;
         if (arm) { const lift = sideB * (1 - resume); arm.rotation.y = lerp(-0.3, 0.0, lift) * show; arm.rotation.x = -lift * 0.12; }
 
     // lumière : violet et or d'Okeh pour la face A, bougies pour la face B
-    const a = seg(F, 1.3, 2.2) * (1 - sideB);
+    const a = show * (1 - sideB * 0.6);
     rimP.intensity = a * 5; rimG.intensity = a * 3.2;
     candles.visible = sideB > 0.01; candles.position.y = -0.3 * (1 - sideB);
     const fl = sideB * (2.6 + Math.sin(T * 11) * 0.35 + Math.sin(T * 23) * 0.2); flame.intensity = fl; flame.position.set(0.0, 0.4, -0.4);
@@ -173,8 +173,8 @@ if (stage && SECS) {
 
     const [p, t] = shot(F);
     cam.position.copy(p).add(V(Math.sin(T * 0.21) * 0.02, Math.sin(T * 0.17) * 0.015, 0)); cam.lookAt(t);
-    if (F < 1.3) comp.render();
-    window.__sp.F = F; window.__sp.ok = !!lidPivot;
+    if (F < 1.3 || (F > 3.5 && F < 5.35)) comp.render();
+    window.__sp.F = F; window.__sp.ok = !!(lidPivot && disc);
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
