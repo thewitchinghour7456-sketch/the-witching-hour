@@ -107,9 +107,9 @@ if (stage && SECS) {
   const candles = new THREE.Group(); candles.visible = false; sc.add(candles);
   const flames = [];
   load('candle').then(s => {
-    const b = new THREE.Box3().setFromObject(s), h = b.max.y - b.min.y; const k = 0.2 / h; s.scale.setScalar(k);
+    const b = new THREE.Box3().setFromObject(s), h = b.max.y - b.min.y; const k = 0.3 / h; s.scale.setScalar(k);
     s.traverse(o => { if (o.isMesh && /flame/.test(o.name)) { o.castShadow = false; o.material = o.material.clone(); o.material.emissive = new THREE.Color(0xffa040); o.material.emissiveIntensity = 3; flames.push(o); } });
-    [[0.25, 0, -0.48, 1], [-0.62, 0, -0.52, 0.8], [-0.05, 0, -0.8, 0.65]].forEach(p => { const c = s.clone(); c.position.set(p[0], -b.min.y * k * p[3], p[2]); c.scale.multiplyScalar(p[3]); candles.add(c); });
+    [[0.36, 0, 0.32, 1], [0.58, 0, 0.02, 0.8], [0.5, 0, -0.32, 0.65]].forEach(p => { const c = s.clone(); c.position.set(p[0], -b.min.y * k * p[3], p[2]); c.scale.multiplyScalar(p[3]); candles.add(c); });
   });
 
   // post-traitement : un léger halo sur les lumières
@@ -165,7 +165,7 @@ if (stage && SECS) {
     const a = seg(F, 1.3, 2.2) * (1 - sideB);
     rimP.intensity = a * 5; rimG.intensity = a * 3.2;
     candles.visible = sideB > 0.01; candles.position.y = -0.3 * (1 - sideB);
-    const fl = sideB * (2.6 + Math.sin(T * 11) * 0.35 + Math.sin(T * 23) * 0.2); flame.intensity = fl; flame.position.set(-0.1, 0.45, -0.5);
+    const fl = sideB * (2.6 + Math.sin(T * 11) * 0.35 + Math.sin(T * 23) * 0.2); flame.intensity = fl; flame.position.set(0.45, 0.42, 0.05);
     flames.forEach(o => o.scale.y = 1 + Math.sin(T * 13 + o.id) * 0.08);
     key.intensity = lerp(30, 12, sideB); key.color.setHSL(lerp(0.09, 0.07, sideB), lerp(0.55, 0.85, sideB), 0.75);
     key.target.position.set(0, 0.15, 0);
