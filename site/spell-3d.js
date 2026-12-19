@@ -57,8 +57,9 @@ if (stage && SECS) {
   let lidPivot = null;
   load('coffin').then(s => {
     // le modèle contient deux cercueils : on garde le premier (lid + coffin)
-    ['lid1', 'coffin2'].forEach(n => { const o = find(s, n); if (o) o.visible = false; });
-    const box0 = new THREE.Box3(); ['lid_', 'coffin_'].forEach(n => { s.traverse(o => { if (o.isMesh && o.visible && o.name.indexOf(n) === 0) box0.expandByObject(o); }); });
+    const kill = []; s.traverse(o => { if (o.isMesh && /^(lid1|coffin2)/.test(o.name)) kill.push(o); }); kill.forEach(o => o.removeFromParent());
+    s.updateMatrixWorld(true);
+    const box0 = new THREE.Box3(); ['lid_', 'coffin_'].forEach(n => { s.traverse(o => { if (o.isMesh && o.name.indexOf(n) === 0) box0.expandByObject(o); }); });
     const c0 = box0.getCenter(V(0, 0, 0)), sz = box0.getSize(V(0, 0, 0));
     const holder = new THREE.Group(); holder.add(s); s.position.sub(c0);
     holder.rotation.order = 'YZX'; holder.rotation.z = Math.PI / 2; holder.rotation.y = Math.PI / 2;
@@ -149,7 +150,7 @@ if (stage && SECS) {
     inside.intensity = open * 6 * (0.9 + 0.1 * Math.sin(T * 9));
     const gone = seg(F, 1.05, 1.7);
     coffinG.position.set(0, -gone * 1.4, -gone * 0.6); coffinG.visible = gone < 0.999;
-    smoke.forEach((s, i) => { const u = s.userData; const t = (T * u.sp + u.ph) % 1; s.position.set(u.x + Math.sin(T * .3 + i) * .05, 0.25 + t * 1.2, 0.25 + u.z); s.scale.setScalar(u.s * (0.6 + t)); s.material.opacity = open * (1 - gone) * Math.sin(t * Math.PI) * 0.35; });
+    smoke.forEach((s, i) => { const u = s.userData; const t = (T * u.sp + u.ph) % 1; s.position.set(u.x + Math.sin(T * .3 + i) * .05, 0.25 + t * 1.2, 0.25 + u.z); s.scale.setScalar(u.s * (0.6 + t)); s.material.opacity = open * (1 - gone) * Math.sin(t * Math.PI) * 0.16; });
 
     // tourne-disque : monte de l'ombre, joue face A, s'arrête, repart face B
     const show = seg(F, 1.0, 1.7); deck.visible = show > 0.001; deck.position.y = -0.5 * (1 - show);
