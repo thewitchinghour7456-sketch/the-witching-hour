@@ -134,7 +134,7 @@ if (stage && SECS) {
     [1.7, at(0.15, 0.6, 0.8), at(-0.28 * s1, -0.02, 0)],              // le tourne-disque, à droite du texte
     [2.5, at(0.05, 0.44, 0.56), at(-0.2 * s1, 0, 0)],                 // face A
     [3.4, at(-0.08, 0.3, 0.34), at(0.13 * s1, 0, 0)],                 // gros plan sur l'étiquette Okeh, à gauche du texte
-    [4.4, at(0.35, 0.5, 0.78), at(-0.26 * s1, 0.02, -0.08)],          // face B, les bougies derrière
+    [4.4, at(0.62, 0.36, 0.86), at(-0.12 * s1, 0.0, -0.02)],          // face B, les bougies derrière
     [5.4, at(-0.5, 0.75, 1.3), at(0.3 * s1, 0, -0.05)],               // bonus : on recule
     [6.4, [0, 1.3, 2.6], [0, 0.2, 0]]
   ];
