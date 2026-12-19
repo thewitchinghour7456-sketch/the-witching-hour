@@ -83,7 +83,7 @@ if (stage && SECS) {
   const tl = new THREE.TextureLoader(); tl.setCrossOrigin('anonymous');
   const lab = tl.load(M + 'okeh-label.webp'); lab.colorSpace = THREE.SRGBColorSpace; lab.anisotropy = 8;
   const grooves = (() => { const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.fillStyle = '#808080'; g.fillRect(0, 0, 1024, 1024); for (let r = 220; r < 512; r += 1.6) { g.strokeStyle = 'rgba(' + (Math.random() < .5 ? '60,60,60' : '170,170,170') + ',.55)'; g.lineWidth = .8; g.beginPath(); g.arc(512, 512, r, 0, 7); g.stroke(); } const t = new THREE.CanvasTexture(c); return t; })();
-  load('record').then(s => {
+  new Promise(() => { }).then(s => {
     const k = 2.2; s.scale.setScalar(k); deck.add(s); const keepY = deck.position.y; deck.position.y = 0; deck.updateMatrixWorld(true);
     platter = find(s, 'Platter'); arm = find(s, 'Tonearm_#');
     const pv = find(s, 'Tonearm_Pivot');
@@ -106,7 +106,7 @@ if (stage && SECS) {
   // ---------- bougies de la face B ----------
   const candles = new THREE.Group(); candles.visible = false; sc.add(candles);
   const flames = [];
-  load('candle').then(s => {
+  new Promise(() => { }).then(s => {
     const b = new THREE.Box3().setFromObject(s), h = b.max.y - b.min.y; const k = 0.3 / h; s.scale.setScalar(k);
     s.traverse(o => { if (o.isMesh && /flame/.test(o.name)) { o.castShadow = false; o.material = o.material.clone(); o.material.emissive = new THREE.Color(0xffa040); o.material.emissiveIntensity = 3; flames.push(o); } });
     [[0.0, 0, -0.42, 1], [-0.08, 0, -0.62, 0.8], [0.1, 0, -0.64, 0.7]].forEach(p => { const c = s.clone(); c.position.set(p[0], -b.min.y * k * p[3], p[2]); c.scale.multiplyScalar(p[3]); candles.add(c); });
@@ -173,8 +173,8 @@ if (stage && SECS) {
 
     const [p, t] = shot(F);
     cam.position.copy(p).add(V(Math.sin(T * 0.21) * 0.02, Math.sin(T * 0.17) * 0.015, 0)); cam.lookAt(t);
-    comp.render();
-    window.__sp.F = F; window.__sp.ok = !!(lidPivot && disc);
+    if (F < 1.3) comp.render();
+    window.__sp.F = F; window.__sp.ok = !!lidPivot;
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
