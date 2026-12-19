@@ -84,7 +84,7 @@ if (stage && SECS) {
   const lab = tl.load(M + 'okeh-label.webp'); lab.colorSpace = THREE.SRGBColorSpace; lab.anisotropy = 8;
   const grooves = (() => { const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.fillStyle = '#808080'; g.fillRect(0, 0, 1024, 1024); for (let r = 220; r < 512; r += 1.6) { g.strokeStyle = 'rgba(' + (Math.random() < .5 ? '60,60,60' : '170,170,170') + ',.55)'; g.lineWidth = .8; g.beginPath(); g.arc(512, 512, r, 0, 7); g.stroke(); } const t = new THREE.CanvasTexture(c); return t; })();
   load('record').then(s => {
-    const k = 2.2; s.scale.setScalar(k); deck.add(s); s.updateMatrixWorld(true);
+    const k = 2.2; s.scale.setScalar(k); deck.add(s); const keepY = deck.position.y; deck.position.y = 0; deck.updateMatrixWorld(true);
     platter = find(s, 'Platter'); arm = find(s, 'Tonearm_#');
     const pv = find(s, 'Tonearm_Pivot');
     const pb = new THREE.Box3().setFromObject(platter), pc = pb.getCenter(V(0, 0, 0)), pr = (pb.max.x - pb.min.x) / 2;
@@ -100,7 +100,7 @@ if (stage && SECS) {
     disc.add(vin, label, edge); deck.add(disc);
     // le bras pivote autour de son axe
     if (arm && pv) { const vb = new THREE.Box3().setFromObject(pv), c = vb.getCenter(V(0, 0, 0)); const g = new THREE.Group(); g.position.copy(c); deck.add(g); g.updateMatrixWorld(true); g.attach(arm); arm = g; }
-    const db = new THREE.Box3().setFromObject(deck); deck.userData.c = db.getCenter(V(0, 0, 0)); deck.userData.disc = disc.position.clone();
+    deck.position.y = keepY;
   });
 
   // ---------- bougies de la face B ----------
