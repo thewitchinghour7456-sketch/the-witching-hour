@@ -1,0 +1,861 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0",
+    "extras": {
+      "author": "✞BloodTea✞ (https://sketchfab.com/bloodtea)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/coffin-40f961bc1b6b423fadb406e3eff9f006",
+      "title": "Coffin"
+    }
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 420,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 240,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC4",
+      "componentType": 5120,
+      "count": 240,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 5544,
+      "normalized": false,
+      "byteOffset": 840,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 2140,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 1572,
+      "normalized": false,
+      "byteOffset": 11928,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 748,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 4
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 2140,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 5
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 1572,
+      "normalized": false,
+      "byteOffset": 15072,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 765,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 6
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 240,
+      "max": [
+        32767,
+        1540,
+        13929
+      ],
+      "min": [
+        -32767,
+        -1540,
+        -13929
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 7
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 240,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 8
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 2140,
+      "max": [
+        32767,
+        1632,
+        15741
+      ],
+      "min": [
+        -32767,
+        -1632,
+        -15741
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 9
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 2140,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 10
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 748,
+      "max": [
+        32767,
+        6160,
+        13989
+      ],
+      "min": [
+        -32767,
+        -6160,
+        -13989
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 11
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 748,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 12
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 765,
+      "max": [
+        32767,
+        6160,
+        13989
+      ],
+      "min": [
+        -32767,
+        -6160,
+        -13989
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 13
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 765,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 14
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 18216,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 3094,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 9108
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 18216,
+      "byteLength": 960,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 3096,
+          "byteLength": 217,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 240
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 19176,
+      "byteLength": 960,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 3316,
+          "byteLength": 212,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 240
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 20136,
+      "byteLength": 8560,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 3528,
+          "byteLength": 4450,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 2140
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 28696,
+      "byteLength": 2992,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 7980,
+          "byteLength": 616,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 748
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 31688,
+      "byteLength": 8560,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 8596,
+          "byteLength": 4450,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 2140
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 40248,
+      "byteLength": 3060,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 13048,
+          "byteLength": 616,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 765
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 43308,
+      "byteLength": 1920,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 13664,
+          "byteLength": 1144,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 240
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 45228,
+      "byteLength": 960,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 14808,
+          "byteLength": 885,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 240
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 46188,
+      "byteLength": 17120,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 15696,
+          "byteLength": 9418,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 2140
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 63308,
+      "byteLength": 8560,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 25116,
+          "byteLength": 5981,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 2140
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 71868,
+      "byteLength": 5984,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 31100,
+          "byteLength": 3641,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 748
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 77852,
+      "byteLength": 2992,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 34744,
+          "byteLength": 2631,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 748
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 80844,
+      "byteLength": 6120,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 37376,
+          "byteLength": 3711,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 765
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 86964,
+      "byteLength": 3060,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 41088,
+          "byteLength": 2697,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 765
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 0
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 2
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 3
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "mimeType": "image/webp",
+      "uri": "textures/phongE4_baseColor.webp"
+    },
+    {
+      "mimeType": "image/webp",
+      "uri": "textures/phongE4_normal.webp"
+    },
+    {
+      "mimeType": "image/webp",
+      "uri": "textures/phongE3_baseColor.webp"
+    },
+    {
+      "mimeType": "image/webp",
+      "uri": "textures/coffin1_baseColor.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "scene.bin",
+      "byteLength": 43788
+    },
+    {
+      "byteLength": 90024,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "phongE4",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "roughnessFactor": 0.8942628736559436,
+        "metallicFactor": 0.3639404001920221,
+        "baseColorTexture": {
+          "index": 0
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.18699136761509505
+        }
+      }
+    },
+    {
+      "name": "phongE3",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "roughnessFactor": 0.8942628736559436,
+        "metallicFactor": 0.3395336370779632,
+        "baseColorTexture": {
+          "index": 2
+        }
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.37614378174905155
+        }
+      }
+    },
+    {
+      "name": "coffin1",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "roughnessFactor": 0.6,
+        "metallicFactor": 0.21749982150766867,
+        "baseColorTexture": {
+          "index": 3
+        }
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.09546600593737414
+        }
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "lid_phongE4_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "TANGENT": 2,
+            "POSITION": 10,
+            "TEXCOORD_0": 11
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    },
+    {
+      "name": "coffin_phongE3_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 4,
+            "POSITION": 12,
+            "TEXCOORD_0": 13
+          },
+          "mode": 4,
+          "material": 1,
+          "indices": 3
+        }
+      ]
+    },
+    {
+      "name": "coffin_coffin1_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 6,
+            "POSITION": 14,
+            "TEXCOORD_0": 15
+          },
+          "mode": 4,
+          "material": 2,
+          "indices": 5
+        }
+      ]
+    },
+    {
+      "name": "coffin2_phongE3_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 7,
+            "POSITION": 12,
+            "TEXCOORD_0": 13
+          },
+          "mode": 4,
+          "material": 1,
+          "indices": 3
+        }
+      ]
+    },
+    {
+      "name": "coffin2_coffin1_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 9,
+            "POSITION": 16,
+            "TEXCOORD_0": 17
+          },
+          "mode": 4,
+          "material": 2,
+          "indices": 8
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Sketchfab_model",
+      "rotation": [
+        -0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "children": [
+        1
+      ]
+    },
+    {
+      "name": "94bbef9cbc864ffe9947cbabd37a97ab.fbx",
+      "rotation": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "children": [
+        2
+      ]
+    },
+    {
+      "name": "RootNode",
+      "children": [
+        3,
+        5,
+        8,
+        10
+      ]
+    },
+    {
+      "name": "lid",
+      "translation": [
+        -0.029989225789904594,
+        0.40746453404426575,
+        2.8509325981140137
+      ],
+      "children": [
+        4
+      ]
+    },
+    {
+      "name": "lid_phongE4_0",
+      "translation": [
+        1.968157172203064,
+        0.4962754249572754,
+        -5.4171082973480225
+      ],
+      "scale": [
+        2.715704560279846,
+        2.715704560279846,
+        2.715704560279846
+      ],
+      "mesh": 0
+    },
+    {
+      "name": "coffin",
+      "translation": [
+        0,
+        0.4248805046081543,
+        0.06646943092346191
+      ],
+      "children": [
+        6,
+        7
+      ]
+    },
+    {
+      "name": "coffin_phongE3_0",
+      "translation": [
+        1.858795702457428,
+        0.1089039146900177,
+        -2.6336395740509033
+      ],
+      "scale": [
+        2.5237926840782166,
+        2.5237926840782166,
+        2.5237926840782166
+      ],
+      "mesh": 1
+    },
+    {
+      "name": "coffin_coffin1_0",
+      "translation": [
+        1.9527142941951752,
+        0,
+        -2.6336395740509033
+      ],
+      "scale": [
+        2.6601831018924713,
+        2.6601831018924713,
+        2.6601831018924713
+      ],
+      "mesh": 2
+    },
+    {
+      "name": "lid1",
+      "translation": [
+        -0.719414234161377,
+        -2.774777889251709,
+        5.821431636810303
+      ],
+      "rotation": [
+        0.3086052933722894,
+        -0.061475234229474145,
+        -0.018485807838109557,
+        0.9490215189275778
+      ],
+      "children": [
+        9
+      ]
+    },
+    {
+      "name": "lid1_phongE4_0",
+      "translation": [
+        1.968157172203064,
+        0.4962754249572754,
+        -5.4171082973480225
+      ],
+      "scale": [
+        2.715704560279846,
+        2.715704560279846,
+        2.715704560279846
+      ],
+      "mesh": 0
+    },
+    {
+      "name": "coffin2",
+      "translation": [
+        0,
+        0.49190935492515564,
+        3.09386944770813
+      ],
+      "children": [
+        11,
+        12
+      ]
+    },
+    {
+      "name": "coffin2_phongE3_0",
+      "translation": [
+        1.858795702457428,
+        0.1089039146900177,
+        -2.6336395740509033
+      ],
+      "scale": [
+        2.5237926840782166,
+        2.5237926840782166,
+        2.5237926840782166
+      ],
+      "mesh": 3
+    },
+    {
+      "name": "coffin2_coffin1_0",
+      "translation": [
+        1.9527142941951752,
+        0,
+        -2.6336395740509033
+      ],
+      "scale": [
+        2.6601831018924713,
+        2.6601831018924713,
+        2.6601831018924713
+      ],
+      "mesh": 4
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Sketchfab_Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_materials_specular",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+  ]
+}

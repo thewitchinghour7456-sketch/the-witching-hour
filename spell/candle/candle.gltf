@@ -1,0 +1,931 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.1",
+    "version": "2.0",
+    "extras": {
+      "author": "rytphy (https://sketchfab.com/rytphy)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/melted-candle-9a35a81dc78a4de0a3e2cc572130da5b",
+      "title": "Melted Candle"
+    }
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 372096,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 65532,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 145740,
+      "normalized": false,
+      "byteOffset": 744192,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 30460,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 852,
+      "normalized": false,
+      "byteOffset": 1035672,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 191,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 6,
+      "normalized": false,
+      "byteOffset": 1037376,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 4,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 4
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 65532,
+      "max": [
+        32767,
+        26879,
+        31515
+      ],
+      "min": [
+        -32767,
+        -26879,
+        -31515
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 5
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 30460,
+      "max": [
+        31187,
+        32767,
+        31143
+      ],
+      "min": [
+        -31187,
+        -32767,
+        -31143
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 6
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 191,
+      "max": [
+        16894,
+        15069,
+        32767
+      ],
+      "min": [
+        -16894,
+        -15069,
+        -32767
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 7
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 4,
+      "max": [
+        13209,
+        32767,
+        0
+      ],
+      "min": [
+        -13209,
+        -32767,
+        0
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 8
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 4,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 9
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 1037388,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 195142,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 518694
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 1037388,
+      "byteLength": 262128,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 195144,
+          "byteLength": 90789,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 65532
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 1299516,
+      "byteLength": 121840,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 285936,
+          "byteLength": 47294,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 30460
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 1421356,
+      "byteLength": 764,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 333232,
+          "byteLength": 426,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 191
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 1422120,
+      "byteLength": 16,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 333660,
+          "byteLength": 37,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 4
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 1422136,
+      "byteLength": 524256,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 333700,
+          "byteLength": 277995,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 65532
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 1946392,
+      "byteLength": 243680,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 611696,
+          "byteLength": 133367,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 30460
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 2190072,
+      "byteLength": 1528,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 745064,
+          "byteLength": 1175,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 191
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 2191600,
+      "byteLength": 32,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 746240,
+          "byteLength": 62,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 4
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 2191632,
+      "byteLength": 16,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 746304,
+          "byteLength": 53,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 4
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 33071,
+      "wrapT": 33071
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 0
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "mimeType": "image/webp",
+      "uri": "textures/candle_flame_emissive.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "scene.bin",
+      "byteLength": 746360
+    },
+    {
+      "byteLength": 2191648,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "Material.001",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.8,
+          0.472073,
+          0.161425,
+          1
+        ],
+        "roughnessFactor": 0.8771964033051757
+      },
+      "extensions": {
+        "KHR_materials_specular": {}
+      }
+    },
+    {
+      "name": "Material",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "metallicFactor": 0
+      }
+    },
+    {
+      "name": "candle_flame",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "roughnessFactor": 0.1788854381999832,
+        "metallicFactor": 0.24838170935378087
+      },
+      "emissiveFactor": [
+        1,
+        1,
+        1
+      ],
+      "emissiveTexture": {
+        "index": 0
+      },
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 10
+        }
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Cylinder_Material.001_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 8
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    },
+    {
+      "name": "Cylinder_Material.001_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 3,
+            "POSITION": 9
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 2
+        }
+      ]
+    },
+    {
+      "name": "Cylinder.001_Material_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 5,
+            "POSITION": 10
+          },
+          "mode": 4,
+          "material": 1,
+          "indices": 4
+        }
+      ]
+    },
+    {
+      "name": "candle flame_candle flame_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 7,
+            "POSITION": 11,
+            "TEXCOORD_0": 12
+          },
+          "mode": 4,
+          "material": 2,
+          "indices": 6
+        }
+      ]
+    },
+    {
+      "name": "candle flame.003_candle flame_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 7,
+            "POSITION": 11,
+            "TEXCOORD_0": 12
+          },
+          "mode": 4,
+          "material": 2,
+          "indices": 6
+        }
+      ]
+    },
+    {
+      "name": "candle flame.004_candle flame_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 7,
+            "POSITION": 11,
+            "TEXCOORD_0": 12
+          },
+          "mode": 4,
+          "material": 2,
+          "indices": 6
+        }
+      ]
+    },
+    {
+      "name": "candle flame.010_candle flame_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 7,
+            "POSITION": 11,
+            "TEXCOORD_0": 12
+          },
+          "mode": 4,
+          "material": 2,
+          "indices": 6
+        }
+      ]
+    },
+    {
+      "name": "candle flame.013_candle flame_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 7,
+            "POSITION": 11,
+            "TEXCOORD_0": 12
+          },
+          "mode": 4,
+          "material": 2,
+          "indices": 6
+        }
+      ]
+    },
+    {
+      "name": "candle flame.015_candle flame_0",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 7,
+            "POSITION": 11,
+            "TEXCOORD_0": 12
+          },
+          "mode": 4,
+          "material": 2,
+          "indices": 6
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Sketchfab_model",
+      "rotation": [
+        -0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "children": [
+        1
+      ]
+    },
+    {
+      "name": "18ffbada0cfa4a43ac656ac19b017930.fbx",
+      "rotation": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "children": [
+        2
+      ]
+    },
+    {
+      "name": "RootNode",
+      "children": [
+        3,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18
+      ]
+    },
+    {
+      "name": "Cylinder",
+      "translation": [
+        216.30308532714844,
+        2471.27685546875,
+        171.96173095703125
+      ],
+      "rotation": [
+        -0.7071068387877038,
+        0,
+        0,
+        0.7071067235853866
+      ],
+      "scale": [
+        2887.229736328125,
+        2887.229736328125,
+        2887.229736328125
+      ],
+      "children": [
+        4,
+        5
+      ]
+    },
+    {
+      "name": "Cylinder_Material.001_0",
+      "translation": [
+        -0.02578437328338623,
+        0.2510870397090912,
+        0.1773497462272644
+      ],
+      "scale": [
+        1.2241767644882202,
+        1.2241767644882202,
+        1.2241767644882202
+      ],
+      "mesh": 0
+    },
+    {
+      "name": "Cylinder_Material.001_0",
+      "translation": [
+        -0.06785386800765991,
+        -0.04565650224685669,
+        0.17100903391838074
+      ],
+      "scale": [
+        1.231678068637848,
+        1.231678068637848,
+        1.231678068637848
+      ],
+      "mesh": 1
+    },
+    {
+      "name": "Cylinder.001",
+      "translation": [
+        157.61734008789062,
+        5133.73583984375,
+        118.6792984008789
+      ],
+      "rotation": [
+        -0.7071068387877036,
+        0,
+        0,
+        0.7071067235853866
+      ],
+      "scale": [
+        127.138671875,
+        127.13867187500001,
+        127.13867187500001
+      ],
+      "children": [
+        7
+      ]
+    },
+    {
+      "name": "Cylinder.001_Material_0",
+      "translation": [
+        -0.8892239332199097,
+        0.7250091433525085,
+        2.8145900666713715
+      ],
+      "scale": [
+        3.6985839903354645,
+        3.6985839903354645,
+        3.6985839903354645
+      ],
+      "mesh": 2
+    },
+    {
+      "name": "candle flame",
+      "translation": [
+        -24.138376235961914,
+        6838.91455078125,
+        -22.743364334106445
+      ],
+      "rotation": [
+        1.5454312631847285e-8,
+        0.7071067544940085,
+        -1.5454311465079186e-8,
+        0.7071068078790852
+      ],
+      "scale": [
+        2887.229736328125,
+        2887.229736328125,
+        2887.229736328125
+      ],
+      "children": [
+        9
+      ]
+    },
+    {
+      "name": "candle flame_candle flame_0",
+      "translation": [
+        0.03318515419960022,
+        -0.004317358136177063,
+        -0.018344519659876823
+      ],
+      "scale": [
+        0.4999999850988388,
+        0.4999999850988388,
+        0.4999999850988388
+      ],
+      "mesh": 3
+    },
+    {
+      "name": "candle flame.003",
+      "translation": [
+        -24.138376235961914,
+        6838.91455078125,
+        -22.743364334106445
+      ],
+      "rotation": [
+        -5.656670552867072e-9,
+        0.965925820290034,
+        -2.111098238151069e-8,
+        -0.2588190674912193
+      ],
+      "scale": [
+        2887.229736328125,
+        2887.229736328125,
+        2887.229736328125
+      ],
+      "children": [
+        11
+      ]
+    },
+    {
+      "name": "candle flame.003_candle flame_0",
+      "translation": [
+        -0.0007057487964630127,
+        -0.004317358136177063,
+        0.037911444902420044
+      ],
+      "scale": [
+        0.4999999850988388,
+        0.4999999850988388,
+        0.4999999850988388
+      ],
+      "mesh": 4
+    },
+    {
+      "name": "candle flame.004",
+      "translation": [
+        -24.138376235961914,
+        6838.91455078125,
+        -22.743364334106445
+      ],
+      "rotation": [
+        1.0927786643896174e-8,
+        0.8660270276757432,
+        -1.892762247552523e-8,
+        0.49999718732720577
+      ],
+      "scale": [
+        2887.229736328125,
+        2887.229736328125,
+        2887.2297363281245
+      ],
+      "children": [
+        13
+      ]
+    },
+    {
+      "name": "candle flame.004_candle flame_0",
+      "translation": [
+        0.037911444902420044,
+        -0.004317358136177063,
+        0.0007060060161165893
+      ],
+      "scale": [
+        0.4999999850988388,
+        0.4999999850988388,
+        0.4999999850988388
+      ],
+      "mesh": 5
+    },
+    {
+      "name": "candle flame.010",
+      "translation": [
+        -24.138376235961914,
+        6838.91455078125,
+        -22.743364334106445
+      ],
+      "rotation": [
+        5.656589613666502e-9,
+        0.9659268075993951,
+        -2.111099608661774e-8,
+        0.25881538277475075
+      ],
+      "scale": [
+        2887.229736328125,
+        2887.229736328125,
+        2887.229736328125
+      ],
+      "children": [
+        15
+      ]
+    },
+    {
+      "name": "candle flame.010_candle flame_0",
+      "translation": [
+        0.03247925639152527,
+        -0.004317358136177063,
+        0.01956716924905777
+      ],
+      "scale": [
+        0.4999999850988388,
+        0.4999999850988388,
+        0.4999999850988388
+      ],
+      "mesh": 6
+    },
+    {
+      "name": "candle flame.013",
+      "translation": [
+        -24.138376235961914,
+        6838.91455078125,
+        -22.743364334106445
+      ],
+      "rotation": [
+        1.0927921163917938e-8,
+        -0.8660234513950219,
+        1.8927539714290673e-8,
+        0.5000033816224182
+      ],
+      "scale": [
+        2887.229736328126,
+        2887.229736328125,
+        2887.229736328126
+      ],
+      "children": [
+        17
+      ]
+    },
+    {
+      "name": "candle flame.013_candle flame_0",
+      "translation": [
+        -0.01956719160079956,
+        -0.004317358136177063,
+        0.032479241490364075
+      ],
+      "scale": [
+        0.4999999850988388,
+        0.4999999850988388,
+        0.4999999850988388
+      ],
+      "mesh": 7
+    },
+    {
+      "name": "candle flame.015",
+      "translation": [
+        -24.138376235961914,
+        6838.91455078125,
+        -22.743364334106445
+      ],
+      "rotation": [
+        -7.987334470849993e-14,
+        0.999999999993332,
+        -2.1855694204455796e-8,
+        -0.0000036517765860642385
+      ],
+      "scale": [
+        2887.229736328126,
+        2887.229736328125,
+        2887.229736328126
+      ],
+      "children": [
+        19
+      ]
+    },
+    {
+      "name": "candle flame.015_candle flame_0",
+      "translation": [
+        0.01834428310394287,
+        -0.004317358136177063,
+        0.033185288310050964
+      ],
+      "scale": [
+        0.4999999850988388,
+        0.4999999850988388,
+        0.4999999850988388
+      ],
+      "mesh": 8
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Sketchfab_Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_materials_emissive_strength",
+    "KHR_materials_specular",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+  ]
+}
