@@ -76,10 +76,12 @@
     // face B : monochrome bleu
     ".sp-b{--d:" + BL2 + ";background:" + BL + ";color:#fff}",
     ".sp-b .sp-hand{color:#fff}",
+    ".sp-b .duo{background:#0f2290}.sp-b .duo img{mix-blend-mode:screen;filter:grayscale(1) contrast(1.2) brightness(1.3)}.sp-b .duo::after{mix-blend-mode:normal;background-image:radial-gradient(rgba(10,25,120,.5) .9px,transparent 1.5px)}",
+    ".lift img{filter:grayscale(1) contrast(1.25) brightness(1.9)!important}",
     ".sp-mastb{position:relative;margin:-12vh -6vw 8vh;height:112vh;overflow:hidden}",
     ".sp-mastb .duo{position:absolute;right:0;top:0;width:62%;height:100%}",
-    ".sp-mastb .big{position:absolute;left:-1vw;bottom:-4vw;z-index:2;font:800 33vw/.78 " + GRO + ";letter-spacing:-.05em;color:#fff;mix-blend-mode:difference}",
-    ".sp-mastb .meta{position:absolute;left:5vw;top:14vh;z-index:2;font:500 17px/1.45 " + GRO + ";max-width:300px}",
+    ".sp-mastb .big{position:absolute;left:-1vw;bottom:-4vw;z-index:2;font:800 33vw/.78 " + GRO + ";letter-spacing:-.05em;color:#fff}",
+    ".sp-mastb .meta{position:absolute;left:5vw;top:14vh;z-index:2;font:500 17px/1.45 " + GRO + ";max-width:300px;color:#fff}",
     ".sp-mastb .meta b{display:block;font:800 34px/1 " + GRO + ";margin-bottom:8px}",
     ".sp-tracks{margin:6vh 0 12vh;font:500 clamp(26px,3.3vw,52px)/1.18 " + GRO + ";letter-spacing:-.02em;color:" + ICE + "}",
     ".sp-tracks span{white-space:nowrap}.sp-tracks span:after{content:'  ';white-space:pre}.sp-tracks sup{font-size:.36em;vertical-align:.95em;margin-right:.25em;opacity:.7}",
@@ -138,7 +140,7 @@
     p("Hawkins said no at first. His answer is my favourite line in this whole story.") +
     '</div><div class="sp-quote">No black dude gets in a <em>coffin</em> alive</div><div class="who">Screamin’ Jay Hawkins, turning down Alan Freed</div><div class="sp-col" style="margin-left:auto">' +
     p("He did it anyway. Smoke, a long cape, the lid opening, and him rising out of it singing. Over the years the act got bigger. Rubber snakes, fireworks, a bone through the nose, and a skull on a stick that smoked cigarettes. The skull had a name, Henry.") +
-    '</div><div class="sp-skulls">' + duo(IMG.skull1, "s1") + duo(IMG.skull2, "s2") + duo(IMG.skull3, "s3") + '<div class="henry">HENRY</div></div><div class="sp-col">' +
+    '</div><div class="sp-skulls">' + duo(IMG.skull1, "s1 lift") + duo(IMG.skull2, "s2") + duo(IMG.skull3, "s3 lift") + '<div class="henry">HENRY</div></div><div class="sp-col">' +
     p("It was one of the very first shock rock acts. Alice Cooper, Arthur Brown and pretty much every goth who ever wore a cape on stage owe him something. But it also trapped him. He told the writer Nick Tosches he’d been forced to live the life of a monster, with mothers picketing outside his shows so their daughters wouldn’t see him. The opera singer became a horror prop, and the voodoo was a costume someone else had picked out for him.") +
     p("honestly, it makes me a bit sad. The guy wanted to sing like Paul Robeson and spent forty years getting out of a box.") +
     '</div>' + duo(IMG.band, "sp-band") + '</section>';
