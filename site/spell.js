@@ -141,7 +141,7 @@
     '</div><div class="sp-quote">No black dude gets in a <em>coffin</em> alive</div><div class="who">Screamin’ Jay Hawkins, turning down Alan Freed</div><div class="sp-col" style="margin-left:auto">' +
     p("He did it anyway. Smoke, a long cape, the lid opening, and him rising out of it singing. Over the years the act got bigger. Rubber snakes, fireworks, a bone through the nose, and a skull on a stick that smoked cigarettes. The skull had a name, Henry.") +
     '</div><div class="sp-skulls">' + duo(IMG.skull1, "s1 lift") + duo(IMG.skull2, "s2") + duo(IMG.skull3, "s3 lift") + '<div class="henry">HENRY</div></div><div class="sp-col">' +
-    p("It was one of the very first shock rock acts. Alice Cooper, Arthur Brown and pretty much every goth who ever wore a cape on stage owe him something. But it also trapped him. He told the writer Nick Tosches he’d been forced to live the life of a monster, with mothers picketing outside his shows so their daughters wouldn’t see him. The opera singer became a horror prop, and the voodoo was a costume someone else had picked out for him.") +
+    p("It was one of the very first shock rock acts. Alice Cooper, Arthur Brown and pretty much every goth who ever wore a cape on stage owe him something. But it also trapped him. He told the writer Nick Tosches he’d been forced to live the life of a monster, with mothers picketing outside his shows so their daughters wouldn’t see him. He trained to sing opera and ended up as a horror act, in a voodoo costume he hadn’t chosen.") +
     p("honestly, it makes me a bit sad. The guy wanted to sing like Paul Robeson and spent forty years getting out of a box.") +
     '</div>' + duo(IMG.band, "sp-band") + '</section>';
   H += '<section class="sp-sec sp-inter" id="spx"><div class="sp-hand n1">side A, two minutes twenty-five</div><div class="sp-hand n2">now flip it</div></section>';
@@ -151,7 +151,7 @@
     '<div class="sp-split"><div class="sp-col">' +
     play("0sjxRg1VlYfx4YG7uxurrq", "now hers") +
     p("Nina Simone first heard the song when Hawkins released it. Almost ten years later she recorded it for her album on Philips, which came out in June 1965 with the song as the title track. In the liner notes she called it “the kind of a song that no one can ignore”.") +
-    p("Her version is the opposite of his. No screaming, no grunts, no Henry. Strings, horns, her voice low and steady, and that piano. Hawkins sounds like he’s cursing someone. Simone sounds like she’s already won. It’s not a threat anymore, it’s a declaration. The spell is hers and she knows exactly what she’s doing with it.") +
+    p("Her version is the opposite of his. No screaming, no grunts, no Henry. Strings, horns, her voice low and steady, and that piano. When Hawkins sings it he sounds like he’s cursing someone. When Simone sings it she sounds sure of herself. The spell is hers and she knows exactly what she’s doing with it.") +
     '</div><div style="padding-top:12vh"><img class="sp-sleeve" src="' + IMG.philips + '" alt="a Nina Simone 45 in its Philips sleeve" loading="lazy"></div></div>' +
     '<div class="sp-tracks"><span class="sp-hand">the album, side A then side B</span>' + TR.map(function (t) { var x = t.split("|"); return '<span' + (x[2] ? ' class="on"' : '') + '><sup>' + x[0] + '</sup>' + x[1] + '</span>'; }).join(" ") + '</div>' +
     '<div class="sp-col" style="margin-left:auto">' +

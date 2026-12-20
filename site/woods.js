@@ -198,7 +198,7 @@
     "</div>" +
     "<div class='wd-col' style='margin-top:9vh'>" +
     "<p>So why can't the baker and his wife have a baby? Because of the witch next door. Years ago the baker's father stole from her garden. Greens for his pregnant wife, who was craving them, and a handful of beans he really shouldn't have touched. The witch caught him. She took the couple's newborn daughter as payment, and she cursed the house so the family would end with his son.</p>" +
-    "<p>That daughter is Rapunzel. The baker is her brother. He just doesn't know it yet.</p>" +
+    "<p>That daughter is Rapunzel. The baker is her brother, and he has no idea.</p>" +
     "<p>Then one day the witch knocks on the bakery door and offers a deal. Bring her four things before the third midnight, and she'll lift the curse. She even writes it down for them. Well, she doesn't, but I did.</p>" +
     "</div></section>";
 
@@ -254,7 +254,7 @@
     "<p class='leg'>Meryl Streep as the Witch, before and after the potion, in Rob Marshall's film, 2014.</p>" +
     "<div class='wd-col' style='margin-top:8vh'>" +
     "<p>At the end of the first act she drinks it, and it works. She's young and beautiful again. But there's a catch she didn't see coming: her magic goes away with the ugliness. She gets her face back and loses her power.</p>" +
-    "<p>I think about this a lot. The witch only stops being dangerous at the exact moment she becomes pretty. That's the whole witch costume we talked about in <em>the hat, the nose and the wart</em>, turned into one scene.</p>" +
+    "<p>I think about this a lot. It's the whole witch costume we talked about in <em>the hat, the nose and the wart</em>, turned into one scene.</p>" +
     "<p>It's also the kind of part every generation gets its own version of. Bernadette Peters created it on Broadway in 1987. Meryl Streep played it in Disney's film in 2014. And now Kate Fleetwood, who one critic says has been the go-to for terrifying women ever since her Lady Macbeth.</p>" +
     "</div>" +
     "<div class='wd-trio'>" +
@@ -277,7 +277,7 @@
   h += "<section class='wd-sec wd-bois'><div class='fd'></div>" +
     "<div class='wd-col'>" +
     "<p class='wd-k'>a book behind the show</p><h2 class='wd-h'>why the woods</h2>" +
-    "<p>Sondheim and Lapine started from a book: <em>The Uses of Enchantment</em>, published in 1976 by the child psychologist Bruno Bettelheim. His idea was that fairy tales aren't sweet little bedtime stories. They're how children rehearse growing up, and the dark forest is where it happens. You go in a child, and you come out different. Or you don't come out.</p>" +
+    "<p>Sondheim and Lapine started from a book: <em>The Uses of Enchantment</em>, published in 1976 by the child psychologist Bruno Bettelheim. His idea was that fairy tales aren't sweet little bedtime stories. They're how children rehearse growing up, and the dark forest is where it happens.</p>" +
     "<p>The London production takes that literally. Tom Scutt, who designed it, opens the show on almost nothing: the characters lined up on a bare stage around a raised platform, against black, a bit startled to find us looking at them, as if they're waiting for someone to tell them their story. Then the trees arrive, all at once. Critics keep describing those woods as huge and nightmarish, and very clearly inside the characters' heads.</p>" +
     "</div>" +
     "<div class='wd-gal'>" +
