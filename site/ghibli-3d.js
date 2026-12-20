@@ -137,10 +137,11 @@ export function mount(host, opts = {}) {
   const put = (o, x, y, z, ry = 0) => { if (!o) return null; o.position.set(x, y, z); o.rotation.y = ry; sc.add(o); return o; };
   const ids = ['painted_wooden_table', 'painted_wooden_cabinet', 'barrel_stove', 'Rockingchair_01', 'tea_set_01', 'brass_pot_01', 'jug_01', 'wooden_bowl_01', 'food_apple_01', 'decorative_book_set_01', 'book_encyclopedia_set_01', 'vintage_oil_lamp', 'ceramic_vase_01', 'ceramic_vase_02', 'ceramic_vase_03', 'antique_ceramic_vase_01', 'wicker_basket_01', 'yellow_onion', 'pot_enamel_01', 'wooden_broom', 'fern_02', 'nettle_plant', 'potted_plant_01', 'mantel_clock_01', 'wooden_bookshelf_worn', 'carved_wooden_plate', 'brass_pan_01', 'wooden_stool_01', 'spinning_wheel_01', 'throw_pillows_01', 'fir_tree_01', 'pine_tree_01', 'shrub_01', 'shrub_02', 'shrub_04', 'tree_stump_01', 'wooden_axe_02', 'wooden_bucket_01', 'wooden_lantern_01', 'rock_moss_set_01', 'grass_medium_01', 'flower_heliophila', 'flower_ursinia', 'wooden_candlestick'];
   let loaded = 0;
-  const all = Promise.all(ids.map(id => model(id).then(s => { loaded++; return s; }).catch(e => { console.warn('ghibli', id, e); return null; })));
-  all.then(M => {
-    const m = Object.fromEntries(ids.map((id, i) => [id, M[i]]));
-    const cl = k => m[k] ? m[k].clone() : null;
+  const m = {}; const cl = k => m[k] ? m[k].clone() : null;
+  const EXT = ['fir_tree_01', 'pine_tree_01', 'shrub_01', 'shrub_02', 'shrub_04', 'grass_medium_01', 'fern_02', 'rock_moss_set_01', 'tree_stump_01', 'wooden_axe_02', 'wooden_bucket_01', 'wooden_lantern_01'];
+  const INT = ids.filter(id => EXT.indexOf(id) < 0);
+  const loadSet = list => Promise.all(list.map(id => model(id).then(s => { m[id] = s; loaded++; }).catch(e => console.warn('ghibli', id, e))));
+  loadSet(EXT).then(() => {
     // dehors : la forêt
     const rnd = (a => () => (a = (a * 16807) % 2147483647) / 2147483647)(7);
     for (let i = 0; i < 90; i++) {
@@ -159,6 +160,9 @@ export function mount(host, opts = {}) {
     box(0.06, 1.0, 0.06, -0.35, 0.5, 5.4, darkWood);
     tag(['no pigs allowed'], 0.62, V(-0.35, 0.92, 5.44), [0, -0.15, 0.04], { paper: '#d9c7a0', fs: 96, ratio: 0.38 });
 
+    API.ready = true; if (opts.onReady) opts.onReady();
+    return loadSet(INT);
+  }).then(() => {
     // dedans
     const table = m.painted_wooden_table && put(fit(m.painted_wooden_table, 1.5, 'x'), 0.55, 0, -1.85);
     const ty = table ? top(table) : 0.78;
@@ -231,7 +235,7 @@ export function mount(host, opts = {}) {
     if (m.wooden_candlestick) [[0.0, -1.5], [-2.2, 0.7]].forEach(([x, z], i) => { const c = put(fit(cl('wooden_candlestick'), 0.24), x, i ? 1.12 : ty, z); });
     // herbes qui sèchent sous les poutres
     const herbs = []; for (let i = 0; i < 20; i++) { const src = i % 2 ? m.nettle_plant : m.fern_02; if (!src) continue; const h = fit(src.clone(), 0.42 + (i % 3) * 0.1); h.rotation.x = Math.PI; h.position.set(-2.2 + (i % 10) * 0.48, H - 0.12, z0 + 0.55 + (i > 9 ? 1.2 : 0) + 0.02); h.rotation.y = i; sc.add(h); herbs.push(h); const s = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.12), darkWood); s.position.set(h.position.x, H - 0.06, h.position.z); sc.add(s); }
-    API.herbs = herbs; API.ready = true; if (opts.onReady) opts.onReady();
+    API.herbs = herbs; API.done = true;
   });
 
   // ---------- rendu peint ----------
@@ -291,7 +295,7 @@ export function mount(host, opts = {}) {
     doorPivot.rotation.y = -1.85 * ease(Math.max(0, Math.min(1, (f - 1.0) / 0.6)));
     // lumière : matin doré dehors, puis fin d'après-midi, puis soir
     const k = f / (K.length - 1);
-    sun.position.set(6 - k * 4, 9 - k * 5.5, -11 + k * 3); sun.target.position.set(0, 0, 0);
+    const bl = ease(Math.max(0, Math.min(1, (f - 1.4) / 1.0))); sun.position.set(-7 + bl * (10.5 - k * 3), 10 - bl * 2 - k * 3.5, 12 - bl * 23 + k * 2); sun.target.position.set(0, 0, 0);
     sun.color.copy(c0).lerp(c1, k); sun.intensity = 3.6 - k * 1.2;
     sc.fog.density = 0.03 * (1 - Math.min(1, f / 2)) + 0.004;
     kw.uniforms.warm.value = k * 0.8;
