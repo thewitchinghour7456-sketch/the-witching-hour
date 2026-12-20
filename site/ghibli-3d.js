@@ -28,6 +28,7 @@ export function mount(host, opts = {}) {
   const SKYH = opts.skyh || 2.2, SKYY = opts.skyy == null ? 2.2 : opts.skyy;
   const tl = new THREE.TextureLoader(); tl.setCrossOrigin('anonymous');
   const tx = (id, rep) => { const t = tl.load(PH + 'Textures/jpg/1k/' + id + '/' + id + '_diff_1k.jpg'); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); t.anisotropy = 8; return t; };
+  const mkCanvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const tt = new THREE.CanvasTexture(c); tt.colorSpace = THREE.SRGBColorSpace; return tt; };
   const grad = new THREE.DataTexture(new Uint8Array([95, 95, 95, 255, 165, 165, 165, 255, 220, 220, 220, 255, 255, 255, 255, 255]), 4, 1);
   grad.minFilter = grad.magFilter = THREE.NearestFilter; grad.needsUpdate = true;
   const mat = (t, c) => new THREE.MeshToonMaterial({ map: t || null, color: c == null ? 0xffffff : c, gradientMap: grad });
@@ -42,10 +43,12 @@ export function mount(host, opts = {}) {
   const wallT = tx('worn_mossy_plasterwall', [2.2, 1.2]), wallIn = tx('white_plaster_rough_01', [2.4, 1.2]), floorT = tx('old_wood_floor', [2.6, 2.4]);
   const beamT = tx('roof_planks', [1, 3]), thatchT = tx('thatch_roof_angled', [3, 2]), stoneT = tx('mossy_stone_wall', [1, 2]);
   const groundT = tx('forest_ground_04', [70, 70]), pathT = tx('stony_dirt_path', [1, 6]);
-  const wallM = mat(wallIn, 0xfbf3e4), wallOut = mat(wallT, 0xf1ead8), woodM = mat(beamT, 0x8a5c3c), darkWood = mat(beamT, 0x5a3a26);
+  const wallM = mat(wallIn, 0xfff9ee), wallOut = mat(wallT, 0xf1ead8), woodM = mat(beamT, 0x8a5c3c), darkWood = mat(beamT, 0x5a3a26);
   const box = (w, h, d, x, y, z, m, p = sc) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; p.add(b); return b; };
   // sol de la forêt et chemin
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.32, color: 0x1d2a3a })); ground.rotation.x = -Math.PI / 2; ground.position.y = 0.001; ground.receiveShadow = true; sc.add(ground);
+  const fadeT = mkCanvasTex(256, 256, (x) => { const g = x.createRadialGradient(128, 128, 40, 128, 128, 128); g.addColorStop(0, '#fff'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); }); fadeT.colorSpace = THREE.NoColorSpace;
+  const patch = new THREE.Mesh(new THREE.CircleGeometry(11, 48), new THREE.MeshToonMaterial({ map: tx('forest_ground_04', [6, 6]), color: 0xcfd6ae, gradientMap: grad, alphaMap: fadeT, transparent: true, depthWrite: false })); patch.rotation.x = -Math.PI / 2; patch.position.set(0, 0.0015, 3.5); patch.receiveShadow = true; sc.add(patch);
   const path = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 14), mat(pathT, 0xe8dcc0)); path.rotation.x = -Math.PI / 2; path.position.set(-1.3, 0.002, zf + 7.1); path.receiveShadow = true; sc.add(path);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, zf - z0), mat(floorT, 0xf3dfc2)); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0.01, (z0 + zf) / 2); floor.receiveShadow = true; sc.add(floor);
   // murs : intérieur clair, extérieur moussu (deux couches)
@@ -99,7 +102,6 @@ export function mount(host, opts = {}) {
   new RGBELoader().load(PH + 'HDRIs/hdr/2k/mossy_forest_2k.hdr', h => { h.mapping = THREE.EquirectangularReflectionMapping; sc.background = h; sc.backgroundIntensity = 0.85; const sky = new GroundProjectedSkybox(h); sky.scale.setScalar(70); sky.height = SKYH; sky.radius = 70; sky.position.y = SKYY; sky.material.fog = false; sky.material.color = new THREE.Color(0.85, 0.85, 0.85); sc.add(sky); FX.push(sky); API.sky = sky; });
 
   // rayons et poussière près de la fenêtre du fond
-  const mkCanvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const tt = new THREE.CanvasTexture(c); tt.colorSpace = THREE.SRGBColorSpace; return tt; };
   const rayT = mkCanvasTex(64, 256, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,236,190,.55)'); g.addColorStop(1, 'rgba(255,236,190,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); const g2 = x.createLinearGradient(0, 0, w, 0); g2.addColorStop(0, '#000'); g2.addColorStop(.25, 'rgba(0,0,0,0)'); g2.addColorStop(.75, 'rgba(0,0,0,0)'); g2.addColorStop(1, '#000'); x.globalCompositeOperation = 'destination-out'; x.fillStyle = g2; x.fillRect(0, 0, w, h); });
   const rayM = new THREE.MeshBasicMaterial({ map: rayT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, opacity: .26, fog: false });
   const rays = []; for (let i = 0; i < 3; i++) { const r = new THREE.Mesh(new THREE.PlaneGeometry(1.0 - i * .18, 3.2), rayM); r.position.set(0.6 + i * .08, 1.05, -1.35); r.rotation.set(-0.95, 0.35 + i * .12, 0.1); sc.add(r); rays.push(r); }
@@ -210,9 +212,15 @@ export function mount(host, opts = {}) {
     tag(["Kiki's Delivery Service", 'anything, anywhere', 'by broom'], 0.24, V(-2.455, 1.32, 0.9), [0, Math.PI / 2, -0.04], { paper: '#f3e9d6', ratio: 0.6, fs: 64 });
     // la bibliothèque à gauche (Terremer)
     if (m.wooden_bookshelf_worn) put(fit(cl('wooden_bookshelf_worn'), 1.9), -2.22, 0, 0.05, Math.PI / 2);
-    if (m.book_encyclopedia_set_01) put(fit(cl('book_encyclopedia_set_01'), 0.42, 'x'), -1.6, 0, 0.55, 1.2);
-    tag(['Tehanu', 'Le Guin, 1990'], 0.2, V(-1.55, 0.36, 0.58), [-Math.PI / 2, 0, 0.6], { ratio: 0.5, fs: 72 });
-    tag(['to Madame Suliman', 'Royal Palace, Kingsbury'], 0.22, V(-1.72, 0.37, 0.4), [-Math.PI / 2, 0, -0.3], { paper: '#e9dcc0', ratio: 0.55, fs: 62 });
+    // la bibliothèque remplie de livres
+    if (m.wooden_bookshelf_worn && m.book_encyclopedia_set_01) {
+      const bs = new THREE.Box3().setFromObject(sc.children[sc.children.length - 1]);
+      const shelvesY = [0.08, 0.5, 0.92, 1.34];
+      shelvesY.forEach((y, r) => { for (let c = 0; c < 2; c++) { const bk = fit(cl('book_encyclopedia_set_01'), 0.36 - (r % 2) * 0.05, 'x'); bk.rotation.y = Math.PI / 2 + (c ? 0.04 : -0.03); bk.position.set(-2.24, y + 0.02, -0.18 + c * 0.42); sc.add(bk); } });
+    }
+    tag(['Tehanu', 'Le Guin, 1990'], 0.15, V(-2.03, 1.0, 0.05), [0, Math.PI / 2, 0.05], { ratio: 0.5, fs: 78 });
+    tag(['to Madame Suliman', 'Royal Palace, Kingsbury'], 0.17, V(-2.03, 0.62, 0.32), [0, Math.PI / 2, -0.06], { paper: '#e9dcc0', ratio: 0.55, fs: 64 });
+    if (m.wicker_basket_01) { put(fit(cl('wicker_basket_01'), 0.36, 'x'), -2.05, 0, 1.25, 0.3); tag(['deliveries', 'bakery → clock tower'], 0.14, V(-1.9, 0.33, 1.3), [-1.1, 0.5, 0], { shape: 'tag', ratio: 0.45, fs: 70 }); }
     if (m.spinning_wheel_01) put(fit(cl('spinning_wheel_01'), 1.0), -1.85, 0, 1.55, 2.4);
     // coin du feu
     const st = m.barrel_stove && put(fit(m.barrel_stove, 0.95), 1.95, 0, -1.3, -Math.PI / 2);
@@ -276,10 +284,10 @@ export function mount(host, opts = {}) {
     [V(-1.0, 1.45, 1.35), V(0.4, 1.1, -2.3)],     // 2 on est entré
     [V(0.15, 1.22, -0.55), V(0.25, 0.8, -1.85)],  // 3 i  la table, les livres
     [V(-1.2, 1.5, -0.9), V(-2.4, 1.25, -1.25)],   // 4 ii les bocaux et les mots
-    [V(-0.9, 1.35, 0.55), V(-2.5, 1.3, 1.15)],    // 5 iii le coin de Kiki
+    [V(-0.7, 1.35, 0.3), V(-2.4, 0.95, 1.45)],    // 5 iii le coin de Kiki
     [V(0.75, 1.2, 0.45), V(1.7, 0.6, -1.1)],      // 6 iv le coin du feu
     [V(0.7, 1.5, -1.0), V(0.72, 1.55, -6)],       // 7 v  la fenêtre
-    [V(-1.0, 1.15, 0.9), V(-1.75, 0.3, 0.45)],    // 8 vi Terremer
+    [V(-0.75, 1.35, 0.75), V(-2.25, 1.05, 0.1)],   // 8 vi Terremer
     [V(0.3, 1.62, 1.85), V(0.3, 0.95, -2.2)]      // 9 vii la pièce entière
   ];
   const API = { ready: false, f: 0, target: 0, herbs: null, steps: K.length };
@@ -301,7 +309,7 @@ export function mount(host, opts = {}) {
     const bl = ease(Math.max(0, Math.min(1, (f - 1.4) / 1.0))); sun.position.set(-7 + bl * (10.5 - k * 3), 10 - bl * 2 - k * 3.5, 12 - bl * 23 + k * 2); sun.target.position.set(0, 0, 0);
     sun.color.copy(c0).lerp(c1, k); sun.intensity = 3.6 - k * 1.2;
     sc.fog.density = 0.03 * (1 - Math.min(1, f / 2)) + 0.004;
-    kw.uniforms.warm.value = k * 0.8;
+    kw.uniforms.warm.value = k * 0.5;
     fire.intensity = (1.6 + k * 1.6) * (0.85 + 0.1 * Math.sin(T * 9) + 0.05 * Math.sin(T * 23));
     rayM.opacity = 0.26 * (1 - k * 0.6);
     const a = dust.geometry.attributes.position; for (let n = 0; n < N; n++) a.array[n * 3 + 1] += Math.sin(T + n) * 0.0004; a.needsUpdate = true;
