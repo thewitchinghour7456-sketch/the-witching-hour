@@ -92,12 +92,12 @@ export function mount(host, opts = {}) {
   });
 
   // ---------- lumières ----------
-  const hemi = new THREE.HemisphereLight(0xc6d8ff, 0x7a6448, 1.6); sc.add(hemi);
+  const hemi = new THREE.HemisphereLight(0xd6e2ff, 0x8a7a66, 1.6); sc.add(hemi);
   const sun = new THREE.DirectionalLight(0xffdca8, 3.6); sc.add(sun, sun.target);
   sun.castShadow = true; sun.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 0.5, far: 40 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02; sun.shadow.radius = 3;
   const fire = new THREE.PointLight(0xff8a3c, 2.4, 5, 1.6); fire.position.set(1.95, 0.7, -1.15); sc.add(fire);
-  const amb = new THREE.AmbientLight(0xfff1dc, 0.0); sc.add(amb);
+  const amb = new THREE.AmbientLight(0xf4f2ee, 0.0); sc.add(amb);
   const fill = new THREE.PointLight(0xffe4bd, 1.6, 7); fill.position.set(-1.2, 1.9, 0.8); sc.add(fill);
   const lantern = new THREE.PointLight(0xffb36a, 1.6, 4, 1.8); lantern.position.set(-2.05, 1.75, zf + 0.35); sc.add(lantern);
   new RGBELoader().load(PH + 'HDRIs/hdr/2k/mossy_forest_2k.hdr', h => { h.mapping = THREE.EquirectangularReflectionMapping; sc.background = h; sc.backgroundIntensity = 0.85; const sky = new GroundProjectedSkybox(h); sky.scale.setScalar(70); sky.height = SKYH; sky.radius = 70; sky.position.y = SKYY; sky.material.fog = false; sky.material.color = new THREE.Color(0.85, 0.85, 0.85); sc.add(sky); FX.push(sky); API.sky = sky; });
@@ -125,8 +125,8 @@ export function mount(host, opts = {}) {
       x.globalAlpha = .08; for (let i = 0; i < 900; i++) { x.fillStyle = Math.random() > .5 ? '#7a5a30' : '#fff'; x.fillRect(Math.random() * px, Math.random() * ph, 2, 2); } x.globalAlpha = 1;
       if (o.shape === 'tag') { x.fillStyle = '#3b2c20'; x.beginPath(); x.arc(46, ph / 2, 10, 0, 7); x.fill(); }
       x.fillStyle = o.ink || '#1f160f'; x.textAlign = 'center'; x.textBaseline = 'middle';
-      const fs = (o.fs || 92) * 1.15; const L = Array.isArray(lines) ? lines : [lines];
-      L.forEach((l, i) => { x.font = (o.kanji && i === 0 ? fs * 1.05 + "px 'Hiragino Mincho ProN','Yu Mincho',serif" : fs + 'px ' + HAND); x.fillText(l, px / 2 + (o.shape === 'tag' ? 18 : 0), ph / 2 + (i - (L.length - 1) / 2) * fs * 0.95); });
+      const fs = (o.fs || 92) * 1.75; const L = Array.isArray(lines) ? lines : [lines];
+      x.lineWidth = 2.2; x.strokeStyle = o.ink || '#1f160f'; L.forEach((l, i) => { x.font = (o.kanji && i === 0 ? fs * 0.9 + "px 'Hiragino Mincho ProN','Yu Mincho',serif" : fs + 'px ' + HAND); const sz = x.measureText(l).width; if (sz > px * 0.86) x.font = x.font.replace(/^[0-9.]+px/, (fs * px * 0.86 / sz) + 'px'); x.strokeText(l, px / 2 + (o.shape === 'tag' ? 18 : 0), ph / 2 + (i - (L.length - 1) / 2) * fs * 0.95); x.fillText(l, px / 2 + (o.shape === 'tag' ? 18 : 0), ph / 2 + (i - (L.length - 1) / 2) * fs * 0.95); });
     });
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * ratio), new THREE.MeshBasicMaterial({ map: tt, color: o.lum || 0xd9d0bf, side: THREE.DoubleSide, transparent: true }));
     m.position.copy(pos); m.rotation.set(rot[0], rot[1], rot[2]); m.layers.enable(1); m.castShadow = true; TAGS.add(m); return m;
@@ -243,7 +243,7 @@ export function mount(host, opts = {}) {
     // herbes qui sèchent sous les poutres
     const herbs = []; for (let i = 0; i < 20; i++) { const src = i % 2 ? m.nettle_plant : m.fern_02; if (!src) continue; const h = fit(src.clone(), 0.42 + (i % 3) * 0.1); h.rotation.x = Math.PI; h.position.set(-2.2 + (i % 10) * 0.48, H - 0.12, z0 + 0.55 + (i > 9 ? 1.2 : 0) + 0.02); h.rotation.y = i; sc.add(h); herbs.push(h); const s = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.12), darkWood); s.position.set(h.position.x, H - 0.06, h.position.z); sc.add(s); }
     for (let i = 0; i < 9; i++) { const src = i % 2 ? m.fern_02 : m.nettle_plant; if (!src) continue; const h = fit(src.clone(), 0.35 + (i % 3) * 0.08); h.rotation.x = Math.PI; h.position.set(-2.0 + i * 0.5, H - 0.12, z0 + 2.95); h.rotation.y = i * 2; sc.add(h); herbs.push(h); }
-    const rugM = mat(tx('quatrefoil_jacquard_fabric', [2, 3]), 0xd8a58a); const rug = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 1.4), rugM); rug.rotation.x = -Math.PI / 2; rug.position.set(0.7, 0.014, -0.4); rug.receiveShadow = true; sc.add(rug);
+    const rugM = mat(tx('quatrefoil_jacquard_fabric', [2, 3]), 0xa88f74); const rug = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 1.4), rugM); rug.rotation.x = -Math.PI / 2; rug.position.set(0.7, 0.014, -0.4); rug.receiveShadow = true; sc.add(rug);
     const rug2 = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.8), mat(tx('fabric_pattern_07', [1, 1]), 0xc9b898)); rug2.rotation.set(-Math.PI / 2, 0, 0.3); rug2.position.set(-1.2, 0.016, 0.9); sc.add(rug2);
     [[-1.7, 0, -2.1, 0.5], [2.3, 0, 0.75, 0.45], [-0.4, 0, 1.9, 0.4], [1.5, 0.99, -2.32, 0.22], [-2.3, cy, -1.95, 0.25]].forEach(([x, y, z, sz], i) => { const k = i % 2 ? 'fern_02' : 'nettle_plant'; if (m[k]) put(fit(cl(k), sz), x, y, z, i); });
     if (m.book_encyclopedia_set_01) [[-0.35, 0, -1.25], [1.45, 0, -1.95]].forEach(([x, y, z], i) => { for (let j = 0; j < 3; j++) { const bk = fit(cl('book_encyclopedia_set_01'), 0.3, 'x'); bk.rotation.set(0, i + j * 0.4, Math.PI / 2); bk.position.set(x, y + 0.05 + j * 0.06, z); sc.add(bk); } });
