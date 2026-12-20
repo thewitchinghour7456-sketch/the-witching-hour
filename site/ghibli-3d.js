@@ -39,11 +39,11 @@ export function mount(host, opts = {}) {
   const W = 5.2, H = 2.4, z0 = -2.4, zf = 2.2, t = 0.26, RIDGE = 4.0;
   const wallT = tx('worn_mossy_plasterwall', [2.2, 1.2]), wallIn = tx('white_plaster_rough_01', [2.4, 1.2]), floorT = tx('old_wood_floor', [2.6, 2.4]);
   const beamT = tx('roof_planks', [1, 3]), thatchT = tx('thatch_roof_angled', [3, 2]), stoneT = tx('mossy_stone_wall', [1, 2]);
-  const groundT = tx('forest_ground_04', [26, 26]), pathT = tx('stony_dirt_path', [1, 6]);
+  const groundT = tx('forest_ground_04', [70, 70]), pathT = tx('stony_dirt_path', [1, 6]);
   const wallM = mat(wallIn, 0xfbf3e4), wallOut = mat(wallT, 0xf1ead8), woodM = mat(beamT, 0x8a5c3c), darkWood = mat(beamT, 0x5a3a26);
   const box = (w, h, d, x, y, z, m, p = sc) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; p.add(b); return b; };
   // sol de la forêt et chemin
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 140), mat(groundT, 0xc9d3a8)); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.005; ground.receiveShadow = true; sc.add(ground);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), mat(groundT, 0xc9d3a8)); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.005; ground.receiveShadow = true; sc.add(ground);
   const path = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 14), mat(pathT, 0xe8dcc0)); path.rotation.x = -Math.PI / 2; path.position.set(-1.3, 0.002, zf + 7.1); path.receiveShadow = true; sc.add(path);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, zf - z0), mat(floorT, 0xf3dfc2)); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0.01, (z0 + zf) / 2); floor.receiveShadow = true; sc.add(floor);
   // murs : intérieur clair, extérieur moussu (deux couches)
@@ -94,7 +94,7 @@ export function mount(host, opts = {}) {
   const fire = new THREE.PointLight(0xff8a3c, 2.4, 5, 1.6); fire.position.set(1.95, 0.7, -1.15); sc.add(fire);
   const fill = new THREE.PointLight(0xffe4bd, 0.8, 6); fill.position.set(-1.2, 1.9, 0.8); sc.add(fill);
   const lantern = new THREE.PointLight(0xffb36a, 1.6, 4, 1.8); lantern.position.set(-2.05, 1.75, zf + 0.35); sc.add(lantern);
-  new RGBELoader().load(PH + 'HDRIs/hdr/2k/mossy_forest_2k.hdr', h => { h.mapping = THREE.EquirectangularReflectionMapping; sc.background = h; sc.backgroundIntensity = 1.0; sc.backgroundBlurriness = 0.02; });
+  new RGBELoader().load(PH + 'HDRIs/hdr/2k/mossy_forest_2k.hdr', h => { h.mapping = THREE.EquirectangularReflectionMapping; sc.background = h; sc.backgroundIntensity = 0.8; sc.backgroundBlurriness = 0.02; });
 
   // rayons et poussière près de la fenêtre du fond
   const mkCanvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const tt = new THREE.CanvasTexture(c); tt.colorSpace = THREE.SRGBColorSpace; return tt; };
@@ -128,9 +128,10 @@ export function mount(host, opts = {}) {
   }
 
   // ---------- modèles ----------
+  const BLANK = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mN8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==';
   const urlMap = {}; const mgr = new THREE.LoadingManager(); mgr.setURLModifier(u => urlMap[u] || u);
   const gl = new GLTFLoader(mgr);
-  async function model(id) { const j = await (await fetch('https://api.polyhaven.com/files/' + id)).json(); const g = j.gltf['1k'].gltf, base = g.url.slice(0, g.url.lastIndexOf('/') + 1); for (const k in g.include) urlMap[base + k] = g.include[k].url; return (await gl.loadAsync(g.url)).scene; }
+  async function model(id) { const j = await (await fetch('https://api.polyhaven.com/files/' + id)).json(); const g = j.gltf['1k'].gltf, base = g.url.slice(0, g.url.lastIndexOf('/') + 1); for (const k in g.include) urlMap[base + k] = /_(nor|rough|arm|ao|disp|metal|spec|bump)[_.]/i.test(k) ? BLANK : g.include[k].url; return (await gl.loadAsync(g.url)).scene; }
   function fit(o, size, axis = 'y') { const b = new THREE.Box3().setFromObject(o), s = b.getSize(V(0, 0, 0)); o.scale.multiplyScalar(size / s[axis]); const b2 = new THREE.Box3().setFromObject(o), c = b2.getCenter(V(0, 0, 0)); o.position.x -= c.x; o.position.z -= c.z; o.position.y -= b2.min.y; const g = new THREE.Group(); g.add(o); toon(g); return g; }
   const top = o => new THREE.Box3().setFromObject(o).max.y;
   const put = (o, x, y, z, ry = 0) => { if (!o) return null; o.position.set(x, y, z); o.rotation.y = ry; sc.add(o); return o; };
@@ -142,8 +143,8 @@ export function mount(host, opts = {}) {
     const cl = k => m[k] ? m[k].clone() : null;
     // dehors : la forêt
     const rnd = (a => () => (a = (a * 16807) % 2147483647) / 2147483647)(7);
-    for (let i = 0; i < 46; i++) {
-      const a = rnd() * Math.PI * 2, r = 7 + rnd() * 30; const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    for (let i = 0; i < 90; i++) {
+      const a = rnd() * Math.PI * 2, r = i < 50 ? 7 + rnd() * 24 : 30 + rnd() * 60; const x = Math.cos(a) * r, z = Math.sin(a) * r;
       if (Math.abs(x + 1.3) < 3.2 && z > 1 && z < 20) continue;
       const src = rnd() > .45 ? 'fir_tree_01' : 'pine_tree_01'; if (!m[src]) continue;
       put(fit(cl(src), 7 + rnd() * 9), x, 0, z, rnd() * 6);
