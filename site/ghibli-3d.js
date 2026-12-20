@@ -9,6 +9,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { GroundedSkybox } from 'three/addons/objects/GroundedSkybox.js';
 
 export function mount(host, opts = {}) {
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -43,7 +44,7 @@ export function mount(host, opts = {}) {
   const wallM = mat(wallIn, 0xfbf3e4), wallOut = mat(wallT, 0xf1ead8), woodM = mat(beamT, 0x8a5c3c), darkWood = mat(beamT, 0x5a3a26);
   const box = (w, h, d, x, y, z, m, p = sc) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; p.add(b); return b; };
   // sol de la forêt et chemin
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), mat(groundT, 0xc9d3a8)); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.005; ground.receiveShadow = true; sc.add(ground);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.32, color: 0x1d2a3a })); ground.rotation.x = -Math.PI / 2; ground.position.y = 0.001; ground.receiveShadow = true; sc.add(ground);
   const path = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 14), mat(pathT, 0xe8dcc0)); path.rotation.x = -Math.PI / 2; path.position.set(-1.3, 0.002, zf + 7.1); path.receiveShadow = true; sc.add(path);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, zf - z0), mat(floorT, 0xf3dfc2)); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0.01, (z0 + zf) / 2); floor.receiveShadow = true; sc.add(floor);
   // murs : intérieur clair, extérieur moussu (deux couches)
@@ -94,7 +95,7 @@ export function mount(host, opts = {}) {
   const fire = new THREE.PointLight(0xff8a3c, 2.4, 5, 1.6); fire.position.set(1.95, 0.7, -1.15); sc.add(fire);
   const fill = new THREE.PointLight(0xffe4bd, 0.8, 6); fill.position.set(-1.2, 1.9, 0.8); sc.add(fill);
   const lantern = new THREE.PointLight(0xffb36a, 1.6, 4, 1.8); lantern.position.set(-2.05, 1.75, zf + 0.35); sc.add(lantern);
-  new RGBELoader().load(PH + 'HDRIs/hdr/2k/mossy_forest_2k.hdr', h => { h.mapping = THREE.EquirectangularReflectionMapping; sc.background = h; sc.backgroundIntensity = 0.8; sc.backgroundBlurriness = 0.02; });
+  new RGBELoader().load(PH + 'HDRIs/hdr/2k/mossy_forest_2k.hdr', h => { h.mapping = THREE.EquirectangularReflectionMapping; sc.background = h; sc.backgroundIntensity = 0.85; const sky = new GroundedSkybox(h, 2.2, 70); sky.position.y = 2.2 - 0.02; sky.material.fog = false; sky.material.color = new THREE.Color(0.85, 0.85, 0.85); sc.add(sky); FX.push(sky); API.sky = sky; });
 
   // rayons et poussière près de la fenêtre du fond
   const mkCanvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const tt = new THREE.CanvasTexture(c); tt.colorSpace = THREE.SRGBColorSpace; return tt; };
@@ -135,10 +136,10 @@ export function mount(host, opts = {}) {
   function fit(o, size, axis = 'y') { const b = new THREE.Box3().setFromObject(o), s = b.getSize(V(0, 0, 0)); o.scale.multiplyScalar(size / s[axis]); const b2 = new THREE.Box3().setFromObject(o), c = b2.getCenter(V(0, 0, 0)); o.position.x -= c.x; o.position.z -= c.z; o.position.y -= b2.min.y; const g = new THREE.Group(); g.add(o); toon(g); return g; }
   const top = o => new THREE.Box3().setFromObject(o).max.y;
   const put = (o, x, y, z, ry = 0) => { if (!o) return null; o.position.set(x, y, z); o.rotation.y = ry; sc.add(o); return o; };
-  const ids = ['painted_wooden_table', 'painted_wooden_cabinet', 'barrel_stove', 'Rockingchair_01', 'tea_set_01', 'brass_pot_01', 'jug_01', 'wooden_bowl_01', 'food_apple_01', 'decorative_book_set_01', 'book_encyclopedia_set_01', 'vintage_oil_lamp', 'ceramic_vase_01', 'ceramic_vase_02', 'ceramic_vase_03', 'antique_ceramic_vase_01', 'wicker_basket_01', 'yellow_onion', 'pot_enamel_01', 'wooden_broom', 'fern_02', 'nettle_plant', 'potted_plant_01', 'mantel_clock_01', 'wooden_bookshelf_worn', 'carved_wooden_plate', 'brass_pan_01', 'wooden_stool_01', 'spinning_wheel_01', 'throw_pillows_01', 'fir_tree_01', 'pine_tree_01', 'shrub_01', 'shrub_02', 'shrub_04', 'tree_stump_01', 'wooden_axe_02', 'wooden_bucket_01', 'wooden_lantern_01', 'rock_moss_set_01', 'grass_medium_01', 'flower_heliophila', 'flower_ursinia', 'wooden_candlestick'];
+  const ids = ['painted_wooden_table', 'painted_wooden_cabinet', 'barrel_stove', 'Rockingchair_01', 'tea_set_01', 'brass_pot_01', 'jug_01', 'wooden_bowl_01', 'food_apple_01', 'book_encyclopedia_set_01', 'vintage_oil_lamp', 'ceramic_vase_01', 'ceramic_vase_02', 'ceramic_vase_03', 'antique_ceramic_vase_01', 'wicker_basket_01', 'yellow_onion', 'pot_enamel_01', 'wooden_broom', 'fern_02', 'nettle_plant', 'mantel_clock_01', 'wooden_bookshelf_worn', 'carved_wooden_plate', 'brass_pan_01', 'wooden_stool_01', 'spinning_wheel_01', 'throw_pillows_01', 'shrub_03', 'shrub_02', 'shrub_04', 'tree_stump_01', 'wooden_axe_02', 'wooden_bucket_01', 'wooden_lantern_01', 'rock_moss_set_01', 'grass_medium_01', 'flower_heliophila', 'flower_ursinia', 'moss_01'];
   let loaded = 0;
   const m = {}; const cl = k => m[k] ? m[k].clone() : null;
-  const EXT = ['fir_tree_01', 'pine_tree_01', 'shrub_01', 'shrub_02', 'shrub_04', 'grass_medium_01', 'fern_02', 'rock_moss_set_01', 'tree_stump_01', 'wooden_axe_02', 'wooden_bucket_01', 'wooden_lantern_01'];
+  const EXT = ['shrub_03', 'shrub_02', 'shrub_04', 'grass_medium_01', 'fern_02', 'rock_moss_set_01', 'tree_stump_01', 'wooden_axe_02', 'wooden_bucket_01', 'wooden_lantern_01'];
   const INT = ids.filter(id => EXT.indexOf(id) < 0);
   const loadSet = list => Promise.all(list.map(id => model(id).then(s => { m[id] = s; loaded++; }).catch(e => console.warn('ghibli', id, e))));
   loadSet(EXT).then(() => {
@@ -150,7 +151,7 @@ export function mount(host, opts = {}) {
       const src = rnd() > .45 ? 'fir_tree_01' : 'pine_tree_01'; if (!m[src]) continue;
       put(fit(cl(src), 7 + rnd() * 9), x, 0, z, rnd() * 6);
     }
-    [['shrub_01', -3.3, 1.2], ['shrub_02', 3.2, 2.6], ['shrub_04', 2.9, -0.5], ['shrub_01', -3.1, -1.8], ['shrub_02', 0.4, 3.1], ['shrub_04', -2.6, 3.4], ['shrub_01', 1.9, 3.0]].forEach(([k, x, z], i) => m[k] && put(fit(cl(k), 0.9 + (i % 3) * 0.3), x, 0, z, i));
+    [['shrub_03', -3.3, 1.2], ['shrub_02', 3.2, 2.6], ['shrub_04', 2.9, -0.5], ['shrub_03', -3.1, -1.8], ['shrub_02', 0.4, 3.1], ['shrub_04', -2.6, 3.4], ['shrub_03', 1.9, 3.0], ['shrub_02', -4.2, 5.5], ['shrub_04', 3.8, 6.2], ['shrub_03', -0.2, -3.4]].forEach(([k, x, z], i) => m[k] && put(fit(cl(k), 0.9 + (i % 3) * 0.3), x, 0, z, i));
     for (let i = 0; i < 22; i++) { const k = i % 3 ? 'grass_medium_01' : 'fern_02'; if (!m[k]) continue; const x = -6 + rnd() * 12, z = 2.6 + rnd() * 10; if (Math.abs(x + 1.3) < 0.9) continue; put(fit(cl(k), 0.35 + rnd() * 0.35), x, 0, z, rnd() * 6); }
     if (m.rock_moss_set_01) put(fit(cl('rock_moss_set_01'), 2.2, 'x'), 1.4, 0, 6.5, 0.4);
     if (m.tree_stump_01) { const s = put(fit(cl('tree_stump_01'), 0.55), 1.2, 0, 4.0, 1); if (m.wooden_axe_02) { const ax = put(fit(cl('wooden_axe_02'), 0.8, 'x'), 1.2, top(s) + 0.02, 4.0, 0.6); ax.rotation.z = 0.5; } }
@@ -176,14 +177,14 @@ export function mount(host, opts = {}) {
     toon(pie); pie.position.set(1.12, ty, -1.95); sc.add(pie);
     tag(['for Granny', "(it's her favourite)"], 0.2, V(1.2, ty + 0.012, -1.74), [-Math.PI / 2, 0, -0.3], { ratio: 0.6, fs: 80 });
     // livres de Le Guin et Pratchett, billet de train, lettre
-    if (m.decorative_book_set_01) put(fit(cl('decorative_book_set_01'), 0.4, 'x'), -0.05, ty, -2.02, 0.15);
+    if (m.book_encyclopedia_set_01) put(fit(cl('book_encyclopedia_set_01'), 0.36, 'x'), -0.05, ty, -2.02, 0.15);
     tag(['A Wizard of Earthsea', 'U. K. Le Guin, 1968'], 0.24, V(-0.1, ty + 0.012, -1.62), [-Math.PI / 2, 0, 0.12], { ratio: 0.5, fs: 64 });
     tag(['Equal Rites', 'T. Pratchett, 1987'], 0.2, V(0.16, ty + 0.012, -1.48), [-Math.PI / 2, 0, -0.2], { ratio: 0.5, fs: 66 });
     tag(['ONE WAY', 'to Swamp Bottom', '6th stop'], 0.15, V(0.48, ty + 0.012, -1.44), [-Math.PI / 2, 0, 0.5], { paper: '#cfe0d6', ratio: 0.6, fs: 70 });
     if (m.vintage_oil_lamp) put(fit(cl('vintage_oil_lamp'), 0.36), 1.22, ty, -2.1);
     // fleurs bleues et jaunes à la fenêtre
     if (m.jug_01) { const j = put(fit(cl('jug_01'), 0.22), 0.95, 0.99, -2.32); ['flower_heliophila', 'flower_ursinia', 'flower_heliophila'].forEach((k, i) => { if (m[k]) { const f = fit(cl(k), 0.22); f.position.set(0.95 + (i - 1) * 0.03, 1.12, -2.32); f.rotation.set(0, i * 2, (i - 1) * 0.25); sc.add(f); } }); }
-    if (m.potted_plant_01) put(fit(cl('potted_plant_01'), 0.3), 0.3, 0.99, -2.33);
+    if (m.nettle_plant) put(fit(cl('nettle_plant'), 0.3), 0.3, 0.99, -2.33);
     // buffet et grands bocaux (chapitre des mots)
     const cab = m.painted_wooden_cabinet && put(fit(m.painted_wooden_cabinet, 1.3, 'x'), -2.18, 0, -1.25, Math.PI / 2);
     const cy = cab ? top(cab) : 1.0;
@@ -232,7 +233,7 @@ export function mount(host, opts = {}) {
     if (m.wicker_basket_01) { put(fit(cl('wicker_basket_01'), 0.42, 'x'), -0.95, 0, -1.6, 0.5); if (m.yellow_onion) for (let i = 0; i < 5; i++) put(fit(cl('yellow_onion'), 0.09), -1.0 + (i % 3) * 0.08, 0.22, -1.62 + (i % 2) * 0.08, i); }
     if (m.carved_wooden_plate) { const p = put(fit(cl('carved_wooden_plate'), 0.34, 'x'), -1.0, 1.95, z0 + 0.15); p.rotation.x = Math.PI / 2; }
     if (m.brass_pan_01) for (let i = 0; i < 3; i++) { const p = fit(cl('brass_pan_01'), 0.26 + i * 0.05, 'x'); p.rotation.set(0, -Math.PI / 2, Math.PI / 2); p.position.set(2.44, 1.5 + i * 0.05, 0.1 + i * 0.3); sc.add(p); }
-    if (m.wooden_candlestick) [[0.0, -1.5], [-2.2, 0.7]].forEach(([x, z], i) => { const c = put(fit(cl('wooden_candlestick'), 0.24), x, i ? 1.12 : ty, z); });
+    if (m.moss_01) [[1.6, 2.5], [-2.9, 0.4], [2.8, -1.6]].forEach(([x, z], i) => put(fit(cl('moss_01'), 0.8, 'x'), x, 0, z, i));
     // herbes qui sèchent sous les poutres
     const herbs = []; for (let i = 0; i < 20; i++) { const src = i % 2 ? m.nettle_plant : m.fern_02; if (!src) continue; const h = fit(src.clone(), 0.42 + (i % 3) * 0.1); h.rotation.x = Math.PI; h.position.set(-2.2 + (i % 10) * 0.48, H - 0.12, z0 + 0.55 + (i > 9 ? 1.2 : 0) + 0.02); h.rotation.y = i; sc.add(h); herbs.push(h); const s = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.12), darkWood); s.position.set(h.position.x, H - 0.06, h.position.z); sc.add(s); }
     API.herbs = herbs; API.done = true;
