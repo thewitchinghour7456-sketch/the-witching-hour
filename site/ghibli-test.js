@@ -18,8 +18,8 @@ R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.out
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
 host.appendChild(R.domElement);
 const sc = new THREE.Scene();
-const cam = new THREE.PerspectiveCamera(52, innerWidth / innerHeight, 0.05, 200);
-cam.position.set(-0.1, 1.42, 1.9);
+const cam = new THREE.PerspectiveCamera(56, innerWidth / innerHeight, 0.05, 200);
+cam.position.set(0.2, 1.3, 1.25);
 
 const PH = 'https://dl.polyhaven.org/file/ph-assets/';
 const tl = new THREE.TextureLoader(); tl.setCrossOrigin('anonymous');
@@ -37,11 +37,11 @@ const toon = (o) => o.traverse(m => {
 const mat = (t, c) => new THREE.MeshToonMaterial({ map: t, color: c || 0xffffff, gradientMap: grad });
 
 // la pièce
-const W = 5.2, D = 4.6, H = 2.7, z0 = -2.4;
+const W = 5.2, D = 4.6, H = 2.4, z0 = -2.4;
 const floorT = tx('old_wood_floor', [2.5, 2.2]), wallT = tx('white_plaster_rough_01', [2.5, 1.4]), beamT = tx('roof_planks', [2, 2]);
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), mat(floorT, 0xe8d2b4)); floor.rotation.x = -Math.PI / 2; floor.position.z = z0 + D / 2; floor.receiveShadow = true; sc.add(floor);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), mat(floorT, 0xf6e4c8)); floor.rotation.x = -Math.PI / 2; floor.position.z = z0 + D / 2; floor.receiveShadow = true; sc.add(floor);
 const ceil = new THREE.Mesh(new THREE.PlaneGeometry(W, D), mat(beamT, 0xb08a68)); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, H, z0 + D / 2); sc.add(ceil);
-const wallM = mat(wallT, 0xf3e6cf);
+const wallM = mat(wallT, 0xfbf5ea);
 const box = (w, h, d, x, y, z, m) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; sc.add(b); return b; };
 // mur du fond avec une fenêtre (x 0.05..1.35, y 0.95..2.05)
 const wx0 = 0.05, wx1 = 1.35, wy0 = 0.95, wy1 = 2.05, t = 0.25;
@@ -61,7 +61,7 @@ for (let i = 0; i < 4; i++) box(W, 0.16, 0.18, 0, H - 0.08, z0 + 0.5 + i * 1.05,
 box(0.18, 0.16, D, -0.9, H - 0.24, z0 + D / 2, woodM);
 
 // lumières : soleil doré par la fenêtre, ombres teintées de bleu
-const hemi = new THREE.HemisphereLight(0xa9c2ff, 0x6b4a32, 0.9); sc.add(hemi);
+const hemi = new THREE.HemisphereLight(0xc4d6ff, 0x7a6048, 1.25); sc.add(hemi);
 const sun = new THREE.DirectionalLight(0xffd59a, 4.2); sun.position.set(2.6, 4.4, -7.5); sun.target.position.set(-0.3, 0.4, 0.2); sc.add(sun, sun.target);
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 20 }); sun.shadow.bias = -0.0006; sun.shadow.radius = 3;
 const fire = new THREE.PointLight(0xff8a3c, 2.2, 4.5, 1.6); fire.position.set(1.95, 0.75, -1.2); sc.add(fire);
@@ -75,7 +75,7 @@ const rc = document.createElement('canvas'); rc.width = 64; rc.height = 256; con
 const rg = rx.createLinearGradient(0, 0, 0, 256); rg.addColorStop(0, 'rgba(255,236,190,.55)'); rg.addColorStop(1, 'rgba(255,236,190,0)'); rx.fillStyle = rg; rx.fillRect(0, 0, 64, 256);
 const hg = rx.createLinearGradient(0, 0, 64, 0); hg.addColorStop(0, 'rgba(0,0,0,1)'); hg.addColorStop(.25, 'rgba(0,0,0,0)'); hg.addColorStop(.75, 'rgba(0,0,0,0)'); hg.addColorStop(1, 'rgba(0,0,0,1)'); rx.globalCompositeOperation = 'destination-out'; rx.fillStyle = hg; rx.fillRect(0, 0, 64, 256);
 const rayT = new THREE.CanvasTexture(rc);
-const rayM = new THREE.MeshBasicMaterial({ map: rayT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, opacity: .55 });
+const rayM = new THREE.MeshBasicMaterial({ map: rayT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, opacity: .28 });
 for (let i = 0; i < 3; i++) { const r = new THREE.Mesh(new THREE.PlaneGeometry(1.1 - i * .2, 3.4), rayM); r.position.set(0.55 + i * .08, 1.05, -1.3); r.rotation.set(-0.95, 0.35 + i * .12, 0.1); sc.add(r); }
 const N = 260, dp = new Float32Array(N * 3); for (let i = 0; i < N; i++) { dp[i * 3] = -0.2 + Math.random() * 1.6; dp[i * 3 + 1] = 0.3 + Math.random() * 1.8; dp[i * 3 + 2] = -2.2 + Math.random() * 2.2; }
 const dc = document.createElement('canvas'); dc.width = dc.height = 32; const dx = dc.getContext('2d'); const dg = dx.createRadialGradient(16, 16, 0, 16, 16, 16); dg.addColorStop(0, 'rgba(255,240,210,1)'); dg.addColorStop(1, 'rgba(255,240,210,0)'); dx.fillStyle = dg; dx.fillRect(0, 0, 32, 32);
@@ -127,11 +127,27 @@ Promise.all(ids.map(id => model(id).catch(e => { console.warn('ghibli-test', id,
   if (m.wooden_stool_01) put(fit(m.wooden_stool_01, 0.5), -0.55, 0, -1.25, 0.7);
   if (m.carved_wooden_plate) { const p = put(fit(m.carved_wooden_plate, 0.34, 'x'), -1.6, 1.75, z0 + 0.14); p.rotation.x = Math.PI / 2; }
   if (m.brass_pan_01) { const p = put(fit(m.brass_pan_01, 0.4, 'x'), 2.37, 1.55, -1.9, -Math.PI / 2); p.rotation.z = Math.PI / 2; }
+
+  // étagères chargées de part et d'autre de la fenêtre
+  const jars = ['ceramic_vase_01', 'ceramic_vase_02', 'ceramic_vase_03', 'antique_ceramic_vase_01', 'jug_01', 'brass_pot_01', 'pot_enamel_01'].filter(k => m[k]);
+  const shelf = (x0, x1, y, z, rot) => {
+    box(x1 - x0, 0.04, 0.26, (x0 + x1) / 2, y, z, woodM);
+    let x = x0 + 0.08, k = 0;
+    while (x < x1 - 0.08) { const src = m[jars[k % jars.length]]; const sz = 0.12 + ((k * 37) % 9) * 0.012; const o = fit(src.clone(), sz); o.position.set(x, y + 0.02, z + ((k % 2) ? 0.04 : -0.04)); o.rotation.y = k; sc.add(o); x += sz * 0.9 + 0.03; k++; }
+  };
+  [1.3, 1.72].forEach(y => { shelf(-1.55, -0.12, y, z0 + 0.25); shelf(1.52, 2.35, y, z0 + 0.25); });
+  shelf(-1.55, -0.12, 0.98, z0 + 0.25);
+  // casseroles et bouquets suspendus au-dessus du poêle
+  if (m.brass_pan_01) for (let i = 0; i < 3; i++) { const p = fit(m.brass_pan_01.clone(), 0.28 + i * 0.05, 'x'); p.rotation.set(0, -Math.PI / 2, Math.PI / 2); p.position.set(2.42, 1.45 + i * 0.05, -0.9 + i * 0.32); sc.add(p); }
+  // livres empilés par terre et sur le tabouret
+  if (m.decorative_book_set_01) { put(fit(m.decorative_book_set_01.clone(), 0.36, 'x'), -0.55, 0.5, -1.25, 1.1); put(fit(m.decorative_book_set_01.clone(), 0.42, 'x'), -1.35, 0, -0.6, 0.4); }
+  if (m.wicker_basket_01) put(fit(m.wicker_basket_01.clone(), 0.36, 'x'), 1.25, 0, -1.95, 1.2);
+  if (m.potted_plant_01) { put(fit(m.potted_plant_01.clone(), 0.55), -1.75, 0, -2.0); }
   // herbes qui sèchent, accrochées tête en bas aux poutres
   const herbs = [];
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < 18; i++) {
     const src = i % 2 ? m.nettle_plant : m.fern_02; if (!src) continue;
-    const h = fit(src.clone(), 0.42 + (i % 3) * 0.08); h.rotation.x = Math.PI; h.position.set(-1.9 + i * 0.45, H - 0.14, z0 + 0.5 + (i % 3) * 1.05 + 0.02); h.rotation.y = i; sc.add(h); herbs.push(h);
+    const h = fit(src.clone(), 0.42 + (i % 3) * 0.08); h.rotation.x = Math.PI; h.position.set(-2.1 + (i % 9) * 0.5 + (i > 8 ? 0.25 : 0), H - 0.12, z0 + 0.5 + (i > 8 ? 1.05 : 0) + 0.02); h.rotation.y = i; sc.add(h); herbs.push(h);
     const s = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.12), woodM); s.position.set(h.position.x, H - 0.08, h.position.z); sc.add(s);
   }
   window.__herbs = herbs;
@@ -159,10 +175,10 @@ comp.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.3
 comp.addPass(new OutputPass());
 const kw = new ShaderPass(Kuwahara); comp.addPass(kw);
 
-const look = V(0.35, 1.05, -2.2); let t0 = performance.now();
+const look = V(0.55, 1.08, -2.2); let t0 = performance.now();
 window.__ghibliFrame = (sec) => {
   const tt = sec;
-  cam.position.set(-0.1 + Math.sin(tt * 0.15) * 0.12, 1.42 + Math.sin(tt * 0.21) * 0.03, 1.9); cam.lookAt(look);
+  cam.position.set(0.2 + Math.sin(tt * 0.15) * 0.1, 1.3 + Math.sin(tt * 0.21) * 0.03, 1.25); cam.lookAt(look);
   const a = dust.geometry.attributes.position; for (let i = 0; i < N; i++) { a.array[i * 3 + 1] += Math.sin(tt + i) * 0.0004; } a.needsUpdate = true;
   if (window.__herbs) window.__herbs.forEach((h, i) => h.rotation.z = Math.PI + Math.sin(tt * 0.8 + i) * 0.03);
   fire.intensity = 2.2 * (0.85 + 0.1 * Math.sin(tt * 9) + 0.05 * Math.sin(tt * 23));
