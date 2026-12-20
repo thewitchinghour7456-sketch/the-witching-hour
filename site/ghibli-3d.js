@@ -97,6 +97,7 @@ export function mount(host, opts = {}) {
   sun.castShadow = true; sun.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 0.5, far: 40 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02; sun.shadow.radius = 3;
   const fire = new THREE.PointLight(0xff8a3c, 2.4, 5, 1.6); fire.position.set(1.95, 0.7, -1.15); sc.add(fire);
+  const amb = new THREE.AmbientLight(0xfff1dc, 0.0); sc.add(amb);
   const fill = new THREE.PointLight(0xffe4bd, 1.6, 7); fill.position.set(-1.2, 1.9, 0.8); sc.add(fill);
   const lantern = new THREE.PointLight(0xffb36a, 1.6, 4, 1.8); lantern.position.set(-2.05, 1.75, zf + 0.35); sc.add(lantern);
   new RGBELoader().load(PH + 'HDRIs/hdr/2k/mossy_forest_2k.hdr', h => { h.mapping = THREE.EquirectangularReflectionMapping; sc.background = h; sc.backgroundIntensity = 0.85; const sky = new GroundProjectedSkybox(h); sky.scale.setScalar(70); sky.height = SKYH; sky.radius = 70; sky.position.y = SKYY; sky.material.fog = false; sky.material.color = new THREE.Color(0.85, 0.85, 0.85); sc.add(sky); FX.push(sky); API.sky = sky; });
@@ -156,14 +157,14 @@ export function mount(host, opts = {}) {
       put(fit(cl(src), 7 + rnd() * 9), x, 0, z, rnd() * 6);
     }
     [['shrub_03', -3.3, 1.2], ['shrub_02', 3.2, 2.6], ['shrub_04', 2.9, -0.5], ['shrub_03', -3.1, -1.8], ['shrub_02', 0.4, 3.1], ['shrub_04', -2.6, 3.4], ['shrub_03', 1.9, 3.0], ['shrub_02', -4.2, 5.5], ['shrub_04', 3.8, 6.2], ['shrub_03', -0.2, -3.4]].forEach(([k, x, z], i) => m[k] && put(fit(cl(k), 0.9 + (i % 3) * 0.3), x, 0, z, i));
-    for (let i = 0; i < 22; i++) { const k = i % 3 ? 'grass_medium_01' : 'fern_02'; if (!m[k]) continue; const x = -6 + rnd() * 12, z = 2.6 + rnd() * 10; if (Math.abs(x + 1.3) < 0.9) continue; put(fit(cl(k), 0.35 + rnd() * 0.35), x, 0, z, rnd() * 6); }
+    for (let i = 0; i < 22; i++) { const k = i % 3 ? 'grass_medium_01' : 'fern_02'; if (!m[k]) continue; const x = -6 + rnd() * 12, z = 2.6 + rnd() * 10; if (Math.abs(x + 1.3) < 0.9) continue; put(fit(cl(k), k === 'fern_02' ? 0.22 + rnd() * 0.18 : 0.3 + rnd() * 0.3), x, 0, z, rnd() * 6); }
     if (m.rock_moss_set_01) put(fit(cl('rock_moss_set_01'), 2.2, 'x'), 1.4, 0, 6.5, 0.4);
     if (m.tree_stump_01) { const s = put(fit(cl('tree_stump_01'), 0.55), 1.2, 0, 4.0, 1); if (m.wooden_axe_02) { const ax = put(fit(cl('wooden_axe_02'), 0.7), 1.25, top(s) - 0.02, 4.0, 0.6); ax.rotation.z = 1.2; } }
     if (m.wooden_bucket_01) put(fit(cl('wooden_bucket_01'), 0.38), -2.35, 0, zf + 0.55, 0.3);
     if (m.wooden_lantern_01) put(fit(cl('wooden_lantern_01'), 0.4), -2.05, 1.55, zf + 0.35);
     // panneau du chemin
     box(0.06, 1.0, 0.06, -0.35, 0.5, 5.4, darkWood);
-    tag(['no pigs allowed'], 0.62, V(-0.35, 0.92, 5.44), [0, -0.15, 0.04], { paper: '#d9c7a0', fs: 96, ratio: 0.38 });
+    tag(['no pigs allowed'], 0.837, V(-0.35, 0.92, 5.44), [0, -0.15, 0.04], { paper: '#d9c7a0', fs: 96, ratio: 0.38 });
 
     API.ready = true; if (opts.onReady) opts.onReady();
     return loadSet(INT);
@@ -172,19 +173,19 @@ export function mount(host, opts = {}) {
     const table = m.painted_wooden_table && put(fit(m.painted_wooden_table, 1.5, 'x'), 0.55, 0, -1.85);
     const ty = table ? top(table) : 0.78;
     if (m.tea_set_01) put(fit(m.tea_set_01, 0.42, 'x'), 0.25, ty, -1.82, 0.4);
-    tag(['tea for Zeniba'], 0.15, V(0.12, ty + 0.012, -1.62), [-Math.PI / 2, 0, 0.25], { shape: 'tag', ratio: 0.36 });
+    tag(['tea for Zeniba'], 0.203, V(0.12, ty + 0.012, -1.62), [-Math.PI / 2, 0, 0.25], { shape: 'tag', ratio: 0.36 });
     if (m.wooden_bowl_01) { put(fit(m.wooden_bowl_01, 0.3, 'x'), 0.78, ty, -1.6); if (m.food_apple_01) for (let i = 0; i < 4; i++) put(fit(cl('food_apple_01'), 0.075), 0.74 + (i % 2) * 0.07, ty + 0.04 + (i > 1 ? 0.05 : 0), -1.62 + (i % 3 - 1) * 0.05, i); }
     // la tarte au hareng et à la citrouille
     const pie = new THREE.Group(); const crust = mat(null, 0xc88a4a); const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.13, 0.05, 32), crust); dish.position.y = 0.025; pie.add(dish);
     const top2 = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.012, 32), mat(null, 0xd89a52)); top2.position.y = 0.052; pie.add(top2);
     for (let i = 0; i < 2; i++) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.09, 4), mat(null, 0xb87a40)); f.rotation.z = Math.PI / 2; f.scale.set(1, 1, 0.35); f.position.set(-0.03 + i * 0.07, 0.062, 0.02 - i * 0.04); f.rotation.y = i * 1.2; pie.add(f); }
     toon(pie); pie.position.set(1.12, ty, -1.95); sc.add(pie);
-    tag(['for Granny', "(her favourite)"], 0.13, V(1.2, ty + 0.012, -1.74), [-Math.PI / 2, 0, -0.3], { ratio: 0.6, fs: 80 });
+    tag(['for Granny', "(her favourite)"], 0.176, V(1.2, ty + 0.012, -1.74), [-Math.PI / 2, 0, -0.3], { ratio: 0.6, fs: 80 });
     // livres de Le Guin et Pratchett, billet de train, lettre
     if (m.book_encyclopedia_set_01) put(fit(cl('book_encyclopedia_set_01'), 0.36, 'x'), -0.05, ty, -2.02, 0.15);
-    tag(['A Wizard of Earthsea', 'Le Guin, 1968'], 0.17, V(-0.1, ty + 0.012, -1.62), [-Math.PI / 2, 0, 0.12], { ratio: 0.5, fs: 64 });
-    tag(['Equal Rites', 'Pratchett, 1987'], 0.14, V(0.16, ty + 0.012, -1.48), [-Math.PI / 2, 0, -0.2], { ratio: 0.5, fs: 66 });
-    tag(['one way', 'Swamp Bottom', '6th stop'], 0.11, V(0.48, ty + 0.012, -1.44), [-Math.PI / 2, 0, 0.5], { paper: '#cfe0d6', ratio: 0.6, fs: 70 });
+    tag(['A Wizard of Earthsea', 'Le Guin, 1968'], 0.230, V(-0.1, ty + 0.012, -1.62), [-Math.PI / 2, 0, 0.12], { ratio: 0.5, fs: 64 });
+    tag(['Equal Rites', 'Pratchett, 1987'], 0.189, V(0.16, ty + 0.012, -1.48), [-Math.PI / 2, 0, -0.2], { ratio: 0.5, fs: 66 });
+    tag(['one way', 'Swamp Bottom', '6th stop'], 0.149, V(0.48, ty + 0.012, -1.44), [-Math.PI / 2, 0, 0.5], { paper: '#cfe0d6', ratio: 0.6, fs: 70 });
     if (m.vintage_oil_lamp) put(fit(cl('vintage_oil_lamp'), 0.36), 1.22, ty, -2.1);
     // fleurs bleues et jaunes à la fenêtre
     if (m.jug_01) { const j = put(fit(cl('jug_01'), 0.22), 0.95, 0.99, -2.32); ['flower_heliophila', 'flower_ursinia', 'flower_heliophila'].forEach((k, i) => { if (m[k]) { const f = fit(cl(k), 0.22); f.position.set(0.95 + (i - 1) * 0.03, 1.12, -2.32); f.rotation.set(0, i * 2, (i - 1) * 0.25); sc.add(f); } }); }
@@ -194,43 +195,38 @@ export function mount(host, opts = {}) {
     const cy = cab ? top(cab) : 1.0;
     if (m.ceramic_vase_02) put(fit(cl('ceramic_vase_02'), 0.3), -2.22, cy, -1.6, 0.3);
     if (m.antique_ceramic_vase_01) put(fit(cl('antique_ceramic_vase_01'), 0.3), -2.22, cy, -0.95, 2);
-    tag(['魔女', 'majo'], 0.22, V(-2.08, cy + 0.12, -1.6), [0, Math.PI / 2, 0.03], { shape: 'tag', kanji: true, ratio: 0.55, fs: 78 });
-    tag(['魔法使い', 'mahōtsukai'], 0.24, V(-2.08, cy + 0.12, -0.95), [0, Math.PI / 2, -0.03], { shape: 'tag', kanji: true, ratio: 0.55, fs: 70 });
+    tag(['魔女', 'majo'], 0.297, V(-2.08, cy + 0.12, -1.6), [0, Math.PI / 2, 0.03], { shape: 'tag', kanji: true, ratio: 0.55, fs: 78 });
+    tag(['魔法使い', 'mahōtsukai'], 0.324, V(-2.08, cy + 0.12, -0.95), [0, Math.PI / 2, -0.03], { shape: 'tag', kanji: true, ratio: 0.55, fs: 70 });
     if (m.mantel_clock_01) put(fit(cl('mantel_clock_01'), 0.24), -2.22, cy, -1.28, Math.PI / 2);
     // étagères chargées
     const jars = ['ceramic_vase_01', 'ceramic_vase_02', 'ceramic_vase_03', 'antique_ceramic_vase_01', 'jug_01', 'brass_pot_01', 'pot_enamel_01'].filter(k => m[k]);
     const jarTags = ["Kiki's mum's remedy", 'turnip seeds', 'bath tokens', 'nettle', 'dried lavender', 'for sleep', 'moonwort'];
     let jt = 0;
-    const shelf = (x0, x1, y, z) => { box(x1 - x0, 0.04, 0.26, (x0 + x1) / 2, y, z, woodM); let x = x0 + 0.08, k = 0; while (x < x1 - 0.08) { const sz = 0.12 + ((k * 37) % 9) * 0.012; const o = fit(cl(jars[k % jars.length]), sz); o.position.set(x, y + 0.02, z + ((k % 2) ? 0.03 : -0.03)); o.rotation.y = k; sc.add(o); if (k % 3 === 1 && jt < jarTags.length) { tag(jarTags[jt++], 0.13, V(x, y + 0.02 + sz * 0.45, z + 0.115), [0, 0, (k % 2 ? 0.06 : -0.05)], { shape: 'tag', ratio: 0.42, fs: 74 }); } x += sz * 0.9 + 0.035; k++; } };
+    const shelf = (x0, x1, y, z) => { box(x1 - x0, 0.04, 0.26, (x0 + x1) / 2, y, z, woodM); let x = x0 + 0.08, k = 0; while (x < x1 - 0.08) { const sz = 0.12 + ((k * 37) % 9) * 0.012; const o = fit(cl(jars[k % jars.length]), sz); o.position.set(x, y + 0.02, z + ((k % 2) ? 0.03 : -0.03)); o.rotation.y = k; sc.add(o); if (k % 3 === 1 && jt < jarTags.length) { tag(jarTags[jt++], 0.176, V(x, y + 0.02 + sz * 0.45, z + 0.115), [0, 0, (k % 2 ? 0.06 : -0.05)], { shape: 'tag', ratio: 0.42, fs: 74 }); } x += sz * 0.9 + 0.035; k++; } };
     [1.3, 1.72].forEach(y => { shelf(-1.6, -0.15, y, z0 + 0.27); shelf(1.55, 2.38, y, z0 + 0.27); });
     shelf(-1.6, -0.15, 0.98, z0 + 0.27);
     // coin de Kiki près de la porte : balai, nœud rouge, carte
-    if (m.wooden_broom) { const b = put(fit(cl('wooden_broom'), 1.4), -2.35, 0, 1.75); b.rotation.z = 0.13; b.rotation.y = 0.4; }
+    if (m.wooden_broom) { const b = put(fit(cl('wooden_broom'), 1.45), -2.3, 0, 1.55); b.rotation.z = 0.16; b.rotation.y = 0.3; }
     const bow = new THREE.Group(); const red = mat(null, 0xd63a3a);
     [-1, 1].forEach(s => { const l = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.016, 8, 24), red); l.scale.set(1.25, 0.75, 0.5); l.position.x = s * 0.055; l.rotation.z = s * 0.25; bow.add(l); const tl2 = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.11, 0.006), red); tl2.position.set(s * 0.025, -0.07, 0); tl2.rotation.z = s * 0.35; bow.add(tl2); });
     const knot = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 8), red); bow.add(knot); toon(bow); bow.position.set(-2.44, 1.55, 1.25); bow.rotation.y = Math.PI / 2; sc.add(bow);
-    tag(["Kiki's Delivery Service", 'anything, anywhere', 'by broom'], 0.24, V(-2.455, 1.32, 0.9), [0, Math.PI / 2, -0.04], { paper: '#f3e9d6', ratio: 0.6, fs: 64 });
+    tag(["Kiki's Delivery Service", 'anything, anywhere', 'by broom'], 0.324, V(-2.455, 1.32, 0.9), [0, Math.PI / 2, -0.04], { paper: '#f3e9d6', ratio: 0.6, fs: 64 });
     // la bibliothèque à gauche (Terremer)
-    if (m.wooden_bookshelf_worn) put(fit(cl('wooden_bookshelf_worn'), 1.9), -2.22, 0, 0.05, Math.PI / 2);
-    // la bibliothèque remplie de livres
-    if (m.wooden_bookshelf_worn && m.book_encyclopedia_set_01) {
-      const bs = new THREE.Box3().setFromObject(sc.children[sc.children.length - 1]);
-      const shelvesY = [0.08, 0.5, 0.92, 1.34];
-      shelvesY.forEach((y, r) => { for (let c = 0; c < 2; c++) { const bk = fit(cl('book_encyclopedia_set_01'), 0.36 - (r % 2) * 0.05, 'x'); bk.rotation.y = Math.PI / 2 + (c ? 0.04 : -0.03); bk.position.set(-2.24, y + 0.02, -0.18 + c * 0.42); sc.add(bk); } });
-    }
-    tag(['Tehanu', 'Le Guin, 1990'], 0.15, V(-2.03, 1.0, 0.05), [0, Math.PI / 2, 0.05], { ratio: 0.5, fs: 78 });
-    tag(['to Madame Suliman', 'Royal Palace, Kingsbury'], 0.17, V(-2.03, 0.62, 0.32), [0, Math.PI / 2, -0.06], { paper: '#e9dcc0', ratio: 0.55, fs: 64 });
-    if (m.wicker_basket_01) { put(fit(cl('wicker_basket_01'), 0.36, 'x'), -2.05, 0, 1.25, 0.3); tag(['deliveries', 'bakery → clock tower'], 0.14, V(-1.9, 0.33, 1.3), [-1.1, 0.5, 0], { shape: 'tag', ratio: 0.45, fs: 70 }); }
-    if (m.spinning_wheel_01) put(fit(cl('spinning_wheel_01'), 1.0), -1.85, 0, 1.55, 2.4);
+    // la bibliothèque : planches au mur, pleines de livres
+    { const sx = -2.33, z1 = -0.4, z2 = 0.6; [0.32, 0.74, 1.16, 1.58].forEach((y, r) => { box(0.3, 0.035, z2 - z1, sx + 0.02, y, (z1 + z2) / 2, woodM); if (m.book_encyclopedia_set_01) { let z = z1 + 0.02; let c = 0; while (z < z2 - 0.12) { const w = 0.3 + ((r * 3 + c) % 3) * 0.05; const bk = fit(cl('book_encyclopedia_set_01'), w, 'x'); bk.rotation.y = Math.PI / 2; bk.position.set(sx + 0.02, y + 0.018, z + w / 2); sc.add(bk); z += w + 0.03; c++; } } }); box(0.3, 1.75, 0.04, sx + 0.02, 0.88, z1 - 0.02, woodM); box(0.3, 1.75, 0.04, sx + 0.02, 0.88, z2 + 0.02, woodM); }
+    tag(['Tehanu', 'Le Guin, 1990'], 0.270, V(-2.14, 1.0, 0.1), [0, Math.PI / 2, 0.05], { ratio: 0.5, fs: 78 });
+    tag(['to Madame Suliman', 'Royal Palace, Kingsbury'], 0.297, V(-2.14, 0.58, 0.25), [0, Math.PI / 2, -0.06], { paper: '#e9dcc0', ratio: 0.55, fs: 64 });
+    if (m.wicker_basket_01) { put(fit(cl('wicker_basket_01'), 0.36, 'x'), -2.05, 0, 1.25, 0.3); tag(['deliveries', 'bakery → clock tower'], 0.189, V(-1.9, 0.33, 1.3), [-1.1, 0.5, 0], { shape: 'tag', ratio: 0.45, fs: 70 }); }
+    if (m.spinning_wheel_01) put(fit(cl('spinning_wheel_01'), 1.0), 1.95, 0, 1.45, -2.2);
     // coin du feu
     const st = m.barrel_stove && put(fit(m.barrel_stove, 0.95), 1.95, 0, -1.3, -Math.PI / 2);
     const sty = st ? top(st) : 0.9;
     if (m.pot_enamel_01) put(fit(cl('pot_enamel_01'), 0.24), 1.95, sty, -1.3);
     const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.0, 16), mat(null, 0x2e2a28)); pipe.position.set(1.95, sty + 0.5, -1.3); sc.add(pipe); const pipe2 = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.7, 16), mat(null, 0x2e2a28)); pipe2.rotation.z = Math.PI / 2; pipe2.position.set(2.25, sty + 1.0, -1.3); sc.add(pipe2);
     const logs = new THREE.Group(); const bark = mat(tx('tree_bark_03', [1, 1]), 0xb89c80); for (let i = 0; i < 9; i++) { const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.5, 10), bark); lg.rotation.z = Math.PI / 2; lg.position.set(0, 0.06 + Math.floor(i / 4) * 0.1, (i % 4) * 0.115 - 0.17); logs.add(lg); } toon(logs); logs.position.set(2.2, 0, -0.45); sc.add(logs);
-    tag(["Calcifer's logs", 'dry ones only!!'], 0.2, V(2.2, 0.37, -0.44), [-Math.PI / 2, 0, 1.3], { shape: 'tag', ratio: 0.48, fs: 76 });
+    tag(["Calcifer's logs", 'dry ones only!!'], 0.270, V(2.2, 0.37, -0.44), [-Math.PI / 2, 0, 1.3], { shape: 'tag', ratio: 0.48, fs: 76 });
     const sootM = mat(null, 0x161210); for (let i = 0; i < 7; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.025 + (i % 3) * 0.008, 10, 8), sootM); s.position.set(1.55 + (i % 4) * 0.05, 0.02, -1.0 + Math.floor(i / 4) * 0.06); sc.add(s); }
-    tag(['bacon', 'eggs', 'bread', '(+ something for C.)'], 0.16, V(2.465, 1.3, -0.95), [0, -Math.PI / 2, 0.05], { ratio: 1.0, fs: 74 });
+    tag(['bacon', 'eggs', 'bread', '(+ something for C.)'], 0.216, V(2.465, 1.3, -0.95), [0, -Math.PI / 2, 0.05], { ratio: 1.0, fs: 74 });
     if (m.Rockingchair_01) put(fit(cl('Rockingchair_01'), 1.0), 1.2, 0, -0.25, -2.4);
     if (m.throw_pillows_01) put(fit(cl('throw_pillows_01'), 0.36, 'x'), 1.24, 0.42, -0.22, -2.4);
     // le tricot de Zeniba et l'élastique violet
@@ -238,7 +234,7 @@ export function mount(host, opts = {}) {
       const ball = new THREE.Mesh(new THREE.SphereGeometry(0.07, 20, 14), mat(tx('knitted_fleece', [1, 1]), 0x9a7bc4)); ball.position.set(0.5, sy + 0.07, -0.55); sc.add(ball);
       const knit = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.012, 0.14), mat(tx('knitted_fleece', [2, 2]), 0xb6a2d8)); knit.position.set(0.62, sy + 0.008, -0.5); knit.rotation.y = 0.4; sc.add(knit);
       const tie = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.006, 8, 24), new THREE.MeshToonMaterial({ color: 0xb48cff, gradientMap: grad, emissive: 0x3a1a6a })); tie.rotation.x = Math.PI / 2; tie.position.set(0.66, sy + 0.022, -0.48); sc.add(tie);
-      tag(['made by everyone'], 0.13, V(0.7, sy + 0.016, -0.6), [-Math.PI / 2, 0, -0.4], { shape: 'tag', ratio: 0.4, fs: 80 });
+      tag(['made by everyone'], 0.176, V(0.7, sy + 0.016, -0.6), [-Math.PI / 2, 0, -0.4], { shape: 'tag', ratio: 0.4, fs: 80 });
       [-1, 1].forEach(s2 => { const n = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.26, 6), mat(null, 0xd8c8a0)); n.rotation.z = Math.PI / 2 + s2 * 0.25; n.rotation.y = 0.4; n.position.set(0.62, sy + 0.02, -0.5); sc.add(n); }); }
     if (m.wicker_basket_01) { put(fit(cl('wicker_basket_01'), 0.42, 'x'), -0.95, 0, -1.6, 0.5); if (m.yellow_onion) for (let i = 0; i < 5; i++) put(fit(cl('yellow_onion'), 0.09), -1.0 + (i % 3) * 0.08, 0.22, -1.62 + (i % 2) * 0.08, i); }
     if (m.carved_wooden_plate) { const p = put(fit(cl('carved_wooden_plate'), 0.34, 'x'), -1.0, 1.95, z0 + 0.15); p.rotation.x = Math.PI / 2; }
@@ -246,6 +242,11 @@ export function mount(host, opts = {}) {
     if (m.moss_01) [[1.6, 2.5], [-2.9, 0.4], [2.8, -1.6]].forEach(([x, z], i) => put(fit(cl('moss_01'), 0.8, 'x'), x, 0, z, i));
     // herbes qui sèchent sous les poutres
     const herbs = []; for (let i = 0; i < 20; i++) { const src = i % 2 ? m.nettle_plant : m.fern_02; if (!src) continue; const h = fit(src.clone(), 0.42 + (i % 3) * 0.1); h.rotation.x = Math.PI; h.position.set(-2.2 + (i % 10) * 0.48, H - 0.12, z0 + 0.55 + (i > 9 ? 1.2 : 0) + 0.02); h.rotation.y = i; sc.add(h); herbs.push(h); const s = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.12), darkWood); s.position.set(h.position.x, H - 0.06, h.position.z); sc.add(s); }
+    for (let i = 0; i < 9; i++) { const src = i % 2 ? m.fern_02 : m.nettle_plant; if (!src) continue; const h = fit(src.clone(), 0.35 + (i % 3) * 0.08); h.rotation.x = Math.PI; h.position.set(-2.0 + i * 0.5, H - 0.12, z0 + 2.95); h.rotation.y = i * 2; sc.add(h); herbs.push(h); }
+    const rugM = mat(tx('quatrefoil_jacquard_fabric', [2, 3]), 0xd8a58a); const rug = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 1.4), rugM); rug.rotation.x = -Math.PI / 2; rug.position.set(0.7, 0.014, -0.4); rug.receiveShadow = true; sc.add(rug);
+    const rug2 = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.8), mat(tx('fabric_pattern_07', [1, 1]), 0xc9b898)); rug2.rotation.set(-Math.PI / 2, 0, 0.3); rug2.position.set(-1.2, 0.016, 0.9); sc.add(rug2);
+    [[-1.7, 0, -2.1, 0.5], [2.3, 0, 0.75, 0.45], [-0.4, 0, 1.9, 0.4], [1.5, 0.99, -2.32, 0.22], [-2.3, cy, -1.95, 0.25]].forEach(([x, y, z, sz], i) => { const k = i % 2 ? 'fern_02' : 'nettle_plant'; if (m[k]) put(fit(cl(k), sz), x, y, z, i); });
+    if (m.book_encyclopedia_set_01) [[-0.35, 0, -1.25], [1.45, 0, -1.95]].forEach(([x, y, z], i) => { for (let j = 0; j < 3; j++) { const bk = fit(cl('book_encyclopedia_set_01'), 0.3, 'x'); bk.rotation.set(0, i + j * 0.4, Math.PI / 2); bk.position.set(x, y + 0.05 + j * 0.06, z); sc.add(bk); } });
     API.herbs = herbs; API.done = true;
   });
 
@@ -309,6 +310,7 @@ export function mount(host, opts = {}) {
     const bl = ease(Math.max(0, Math.min(1, (f - 1.4) / 1.0))); sun.position.set(-7 + bl * (10.5 - k * 3), 10 - bl * 2 - k * 3.5, 12 - bl * 23 + k * 2); sun.target.position.set(0, 0, 0);
     sun.color.copy(c0).lerp(c1, k); sun.intensity = 3.6 - k * 1.2;
     sc.fog.density = 0.03 * (1 - Math.min(1, f / 2)) + 0.004;
+    amb.intensity = 0.55 * Math.min(1, Math.max(0, f - 1.5));
     kw.uniforms.warm.value = k * 0.5;
     fire.intensity = (1.6 + k * 1.6) * (0.85 + 0.1 * Math.sin(T * 9) + 0.05 * Math.sin(T * 23));
     rayM.opacity = 0.26 * (1 - k * 0.6);
