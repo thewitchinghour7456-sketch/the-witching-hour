@@ -9,7 +9,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { GroundedSkybox } from 'three/addons/objects/GroundedSkybox.js';
+import { GroundProjectedSkybox } from 'three/addons/objects/GroundProjectedSkybox.js';
 
 export function mount(host, opts = {}) {
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -25,6 +25,7 @@ export function mount(host, opts = {}) {
   const cam = new THREE.PerspectiveCamera(mobile ? 64 : 54, host.clientWidth / host.clientHeight, 0.05, 300);
 
   const PH = 'https://dl.polyhaven.org/file/ph-assets/';
+  const SKYH = opts.skyh || 2.2, SKYY = opts.skyy == null ? 2.2 : opts.skyy;
   const tl = new THREE.TextureLoader(); tl.setCrossOrigin('anonymous');
   const tx = (id, rep) => { const t = tl.load(PH + 'Textures/jpg/1k/' + id + '/' + id + '_diff_1k.jpg'); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); t.anisotropy = 8; return t; };
   const grad = new THREE.DataTexture(new Uint8Array([95, 95, 95, 255, 165, 165, 165, 255, 220, 220, 220, 255, 255, 255, 255, 255]), 4, 1);
@@ -95,7 +96,7 @@ export function mount(host, opts = {}) {
   const fire = new THREE.PointLight(0xff8a3c, 2.4, 5, 1.6); fire.position.set(1.95, 0.7, -1.15); sc.add(fire);
   const fill = new THREE.PointLight(0xffe4bd, 0.8, 6); fill.position.set(-1.2, 1.9, 0.8); sc.add(fill);
   const lantern = new THREE.PointLight(0xffb36a, 1.6, 4, 1.8); lantern.position.set(-2.05, 1.75, zf + 0.35); sc.add(lantern);
-  new RGBELoader().load(PH + 'HDRIs/hdr/2k/mossy_forest_2k.hdr', h => { h.mapping = THREE.EquirectangularReflectionMapping; sc.background = h; sc.backgroundIntensity = 0.85; const sky = new GroundedSkybox(h, 2.2, 70); sky.position.y = 2.2 - 0.02; sky.material.fog = false; sky.material.color = new THREE.Color(0.85, 0.85, 0.85); sc.add(sky); FX.push(sky); API.sky = sky; });
+  new RGBELoader().load(PH + 'HDRIs/hdr/2k/mossy_forest_2k.hdr', h => { h.mapping = THREE.EquirectangularReflectionMapping; sc.background = h; sc.backgroundIntensity = 0.85; const sky = new GroundProjectedSkybox(h); sky.scale.setScalar(70); sky.height = SKYH; sky.radius = 70; sky.position.y = SKYY; sky.material.fog = false; sky.material.color = new THREE.Color(0.85, 0.85, 0.85); sc.add(sky); FX.push(sky); API.sky = sky; });
 
   // rayons et poussière près de la fenêtre du fond
   const mkCanvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const tt = new THREE.CanvasTexture(c); tt.colorSpace = THREE.SRGBColorSpace; return tt; };
