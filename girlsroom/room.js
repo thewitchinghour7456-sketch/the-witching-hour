@@ -168,10 +168,11 @@ export async function mount(host, opts = {}) {
   phTex('curly_teddy_natural', [3, 2]).then(t => { const r = new THREE.Mesh(new THREE.CircleGeometry(.95, 64), new THREE.MeshStandardMaterial({ color: '#f2c3cb', roughness: 1, ...t, map: t.map })); r.material.color.set('#f6cbd2'); r.rotation.x = -Math.PI / 2; r.scale.set(1.35, 1, 1); r.position.set(0.25, .005, 0.1); r.receiveShadow = true; scene.add(r) });
 
   function framePic(o, url) {
-    if (!url) return; let best = null, area = 0;
-    o.traverse(m => { if (m.isMesh) { const n = (m.name + ' ' + (m.material.name || '')).toLowerCase(); const bb = new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3()); const a = Math.max(bb.x * bb.y, bb.y * bb.z, bb.x * bb.z); if (/pic|photo|image|canvas|art|glass|inner/.test(n) && a > area) { best = m; area = a } } });
-    if (!best) return; tl.load((url.startsWith('http') ? '' : (opts.base || '')) + url, t => { t.colorSpace = THREE.SRGBColorSpace; best.material = new THREE.MeshStandardMaterial({ map: t, roughness: .5 }) });
+    if (!url) return; let art = null;
+    o.traverse(m => { if (!m.isMesh) return; const n = (m.material.name || m.name).toLowerCase(); if (/artwork/.test(n)) art = m; if (/glass/.test(n)) { m.material = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .05, metalness: 0, transparent: true, opacity: .08, depthWrite: false }) } });
+    if (!art) return; tl.load((url.startsWith('http') ? '' : (opts.base || '')) + url, t => { t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; art.material = new THREE.MeshStandardMaterial({ map: t, roughness: .6 }) });
   }
+
 
 
   // ---------- taped photos + valentines on the wall by the bed ----------
