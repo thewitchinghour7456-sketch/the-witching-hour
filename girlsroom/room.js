@@ -154,7 +154,7 @@ export async function mount(host, opts = {}) {
     const dgeo = new THREE.PlaneGeometry(sz.x * .95, sz.z * .62, 40, 40); const dp = dgeo.attributes.position;
     for (let i = 0; i < dp.count; i++) { const x = dp.getX(i), y = dp.getY(i); dp.setZ(i, .03 * Math.sin(x * 9 + y * 3) + .02 * Math.sin(y * 13) + (Math.abs(x) > sz.x * .42 ? -(Math.abs(x) - sz.x * .42) * 2.2 : 0)) }
     dgeo.computeVertexNormals();
-    const duvet = new THREE.Mesh(dgeo, new THREE.MeshStandardMaterial({ color: '#f7d9dc', roughness: .95, normalMap: lin.normalMap, side: THREE.DoubleSide }));
+    const fl = await phTex('floral_jacquard', [3, 2]); const duvet = new THREE.Mesh(dgeo, new THREE.MeshStandardMaterial({ color: '#ffe6ea', roughness: .95, map: fl.map, normalMap: fl.normalMap || lin.normalMap, side: THREE.DoubleSide }));
     duvet.rotation.x = -Math.PI / 2; duvet.position.set(c.x, mat.position.y + .11, c.z + sz.z * .17); duvet.castShadow = duvet.receiveShadow = true; scene.add(duvet);
     if (groups.pillows) { groups.pillows.position.set(c.x, mat.position.y + .1, b.min.z + .25) }
   }
@@ -169,6 +169,30 @@ export async function mount(host, opts = {}) {
     o.traverse(m => { if (m.isMesh) { const n = (m.name + ' ' + (m.material.name || '')).toLowerCase(); const bb = new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3()); const a = Math.max(bb.x * bb.y, bb.y * bb.z, bb.x * bb.z); if (/pic|photo|image|canvas|art|glass|inner/.test(n) && a > area) { best = m; area = a } } });
     if (!best) return; tl.load(url, t => { t.colorSpace = THREE.SRGBColorSpace; best.material = new THREE.MeshStandardMaterial({ map: t, roughness: .5 }) });
   }
+
+
+  // ---------- taped photos + valentines on the wall by the bed ----------
+  const base = opts.base || '';
+  const taped = opts.taped || [
+    ['p_face', -RX + .07, 1.62, -1.55, .30, -.06], ['p_reading', -RX + .07, 1.30, -1.25, .26, .05], ['val3', -RX + .07, 1.70, -1.15, .20, .1],
+    ['p_roses', -RX + .07, 1.92, -1.62, .22, .04], ['val1', -RX + .07, 1.38, -1.72, .18, -.12], ['p_bush', -RX + .07, 1.98, -1.22, .24, -.04],
+    ['val2', -RX + .07, 1.12, -1.50, .16, .14], ['p_cape', -1.65, 1.78, -RZ + .07, .26, .05], ['val4', -1.25, 1.95, -RZ + .07, .17, -.1], ['p_mirror', -0.85, 1.72, -RZ + .07, .24, -.05]];
+  const tapeMat = new THREE.MeshStandardMaterial({ color: '#f4ecd8', roughness: .9, transparent: true, opacity: .8 });
+  taped.forEach(([n, x, y, z, w, r]) => tl.load(base + 'img/' + n + '.webp', t => {
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; const a = t.image.height / t.image.width;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * a), new THREE.MeshStandardMaterial({ map: t, roughness: .55, side: THREE.DoubleSide, alphaTest: .05, transparent: n.startsWith('val') }));
+    const g = new THREE.Group(); g.add(m); g.position.set(x, y, z);
+    if (Math.abs(x + RX - .07) < .01) g.rotation.y = Math.PI / 2; g.rotateZ(r); m.receiveShadow = true;
+    if (!n.startsWith('val')) { const tp = new THREE.Mesh(new THREE.PlaneGeometry(.07, .025), tapeMat); tp.position.set(0, w * a / 2, .002); tp.rotation.z = .2; g.add(tp) }
+    scene.add(g);
+  }));
+  // fairy lights over the bed
+  const bulbs = new THREE.Group(); scene.add(bulbs);
+  const bulbMat = new THREE.MeshBasicMaterial({ color: '#ffd9a0' });
+  const pA = new THREE.Vector3(-RX + .05, 2.35, -RZ + .05), pB = new THREE.Vector3(-RX + .05, 2.25, 0.3), pC = new THREE.Vector3(0.0, 2.38, -RZ + .05);
+  [[pA, pB], [pA, pC]].forEach(([a, b]) => { const n = 22; const pts = []; for (let i = 0; i <= n; i++) { const t = i / n; const p = a.clone().lerp(b, t); p.y -= Math.sin(t * Math.PI) * .22; pts.push(p); if (i % 2 == 1) { const s = new THREE.Mesh(new THREE.SphereGeometry(.014, 10, 8), bulbMat); s.position.copy(p); s.position.y -= .02; bulbs.add(s) } }
+    const c = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, .002, 4), new THREE.MeshBasicMaterial({ color: '#3b3330' })); bulbs.add(c) });
+  const fairy = new THREE.PointLight('#ffc98a', .8, 2.5, 2); fairy.position.set(-1.6, 2.1, -1.3); scene.add(fairy);
 
   // ---------- camera path ----------
   const K = opts.keys || [
