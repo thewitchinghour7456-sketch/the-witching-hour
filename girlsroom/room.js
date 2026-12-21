@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 
 const PH = 'https://api.polyhaven.com/files/';
 const ffetch = (u) => fetch(u).then(r => r.json());
@@ -14,7 +15,7 @@ export async function mount(host, opts = {}) {
   renderer.setSize(W(), H());
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.3;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   host.appendChild(renderer.domElement);
@@ -39,7 +40,10 @@ export async function mount(host, opts = {}) {
   async function phModel(id) {
     const f = await ffetch(PH + id);
     const g = f.gltf['1k'] || f.gltf['2k'];
-    return new Promise((res, rej) => gltf.load(g.gltf.url, d => { d.scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; if (o.material.map) o.material.map.anisotropy = maxAniso } }); res(d.scene) }, undefined, rej));
+    const inc = g.gltf.include || {}; const map = {}; for (const k in inc) map[k.split('/').pop()] = inc[k].url;
+    const mgr = new THREE.LoadingManager(); mgr.setURLModifier(u => { const b = decodeURIComponent(u.split('?')[0].split('/').pop()); return map[b] || u });
+    const ld = new GLTFLoader(mgr); ld.setCrossOrigin('anonymous');
+    return new Promise((res, rej) => ld.load(g.gltf.url, d => { d.scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; if (o.material.map) o.material.map.anisotropy = maxAniso } }); res(d.scene) }, undefined, rej));
   }
 
   // ---------- room shell ----------
@@ -68,22 +72,23 @@ export async function mount(host, opts = {}) {
   box(WW + .3, .04, .22, trimMat, WX, WY0 - .02, -RZ + .1); // sill
 
   // ---------- light ----------
-  const hemi = new THREE.HemisphereLight('#ffe8dc', '#b98a7a', .55); scene.add(hemi);
+  const hemi = new THREE.HemisphereLight('#ffe8dc', '#b98a7a', 1.0); scene.add(hemi);
   const sun = new THREE.DirectionalLight('#ffc98f', 4.2);
   sun.position.set(WX + 1.6, 3.4, -RZ - 5.5); sun.target.position.set(-0.6, 0.2, 0.4);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = .02;
   Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: .5, far: 16 });
   scene.add(sun, sun.target);
   const bounce = new THREE.PointLight('#ffb89a', .9, 6, 2); bounce.position.set(-0.4, 0.6, -0.6); scene.add(bounce);
-  const lampGlow = new THREE.PointLight('#ffd8a8', 0, 3, 2); scene.add(lampGlow);
+  RectAreaLightUniformsLib.init();
+  const winLight = new THREE.RectAreaLight('#ffe2c8', 5, WW, WY1 - WY0); winLight.position.set(WX, (WY0 + WY1) / 2, -RZ + .08); winLight.lookAt(WX, 1.2, 1); scene.add(winLight);
 
   // environment / view through the window
   const rgbe = new RGBELoader(); rgbe.setCrossOrigin('anonymous');
   ffetch(PH + (opts.hdri || 'evening_field')).then(f => rgbe.load(f.hdri['1k'].hdr, t => {
     t.mapping = THREE.EquirectangularReflectionMapping;
-    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(t).texture; scene.environmentIntensity = .35;
+    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(t).texture; scene.environmentIntensity = .7;
     const sky = new THREE.Mesh(new THREE.SphereGeometry(60, 48, 24), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, toneMapped: true }));
-    sky.rotation.y = opts.skyRot ?? 1.2; sky.material.color.setScalar(1.6); scene.add(sky); scene.background = null;
+    sky.rotation.y = opts.skyRot ?? 1.2; sky.material.color.setScalar(.95); scene.add(sky); scene.background = null;
   }));
 
   // light shafts (soft beams through the window)
@@ -154,7 +159,7 @@ export async function mount(host, opts = {}) {
     if (groups.pillows) { groups.pillows.position.set(c.x, mat.position.y + .1, b.min.z + .25) }
   }
   // floor + walls textures
-  phTex('old_wood_floor', [3, 3]).then(t => { Object.assign(floorMat, t); floorMat.color.set('#ffffff'); floorMat.needsUpdate = true });
+  phTex(opts.floor || 'old_wood_floor', [3, 3]).then(t => { Object.assign(floorMat, t); floorMat.color.set('#ffffff'); floorMat.needsUpdate = true });
   phTex('painted_plaster_wall', [2, 1.2]).then(t => { wallMat.normalMap = t.normalMap; wallMat.roughnessMap = t.roughnessMap; wallMat.needsUpdate = true });
   // rug
   phTex('curly_teddy_natural', [3, 2]).then(t => { const r = new THREE.Mesh(new THREE.CircleGeometry(.95, 64), new THREE.MeshStandardMaterial({ color: '#f2c3cb', roughness: 1, ...t, map: t.map })); r.material.color.set('#f6cbd2'); r.rotation.x = -Math.PI / 2; r.scale.set(1.35, 1, 1); r.position.set(0.25, .005, 0.1); r.receiveShadow = true; scene.add(r) });
