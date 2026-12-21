@@ -66,29 +66,29 @@ export async function mount(host, opts = {}) {
   // skirting + window frame
   [[-RX + .02, 0, 0, .03, .14, RZ * 2], [RX - .02, 0, 0, .03, .14, RZ * 2]].forEach(([x, , , w, h, d]) => box(w, h, d, trimMat, x, h / 2, 0));
   box(RX * 2, .14, .03, trimMat, 0, .07, -RZ + .07);
-  const fr = .07; box(WW + fr * 2, fr, .16, trimMat, WX, WY0 - fr / 2 + .01, -RZ + .02); box(WW + fr * 2, fr, .16, trimMat, WX, WY1 + fr / 2, -RZ + .02);
+  const fr = .07; box(WW + fr * 2, fr, .16, trimMat, WX, WY0 - fr / 2 + .01, -RZ + .02, true); box(WW + fr * 2, fr, .16, trimMat, WX, WY1 + fr / 2, -RZ + .02, true);
   box(fr, WY1 - WY0, .16, trimMat, WX - WW / 2 - fr / 2, (WY0 + WY1) / 2, -RZ + .02); box(fr, WY1 - WY0, .16, trimMat, WX + WW / 2 + fr / 2, (WY0 + WY1) / 2, -RZ + .02);
-  box(.04, WY1 - WY0, .05, trimMat, WX, (WY0 + WY1) / 2, -RZ); box(WW, .04, .05, trimMat, WX, (WY0 + WY1) / 2 + .15, -RZ);
+  box(.04, WY1 - WY0, .05, trimMat, WX, (WY0 + WY1) / 2, -RZ, true); box(WW, .04, .05, trimMat, WX, (WY0 + WY1) / 2 + .15, -RZ, true);
   box(WW + .3, .04, .22, trimMat, WX, WY0 - .02, -RZ + .1); // sill
 
   // ---------- light ----------
   const hemi = new THREE.HemisphereLight('#ffe8dc', '#b98a7a', 1.0); scene.add(hemi);
-  const sun = new THREE.DirectionalLight('#ffc98f', 4.2);
-  sun.position.set(WX + 1.6, 3.4, -RZ - 5.5); sun.target.position.set(-0.6, 0.2, 0.4);
+  const sun = new THREE.DirectionalLight('#ffb878', 6);
+  sun.position.set(5.0, 4.2, -6.0); sun.target.position.set(-1.0, 0.6, -1.0);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = .02;
-  Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: .5, far: 16 });
+  Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: .5, far: 20 });
   scene.add(sun, sun.target);
   const bounce = new THREE.PointLight('#ffb89a', .9, 6, 2); bounce.position.set(-0.4, 0.6, -0.6); scene.add(bounce);
   RectAreaLightUniformsLib.init();
   const winLight = new THREE.RectAreaLight('#ffe2c8', 5, WW, WY1 - WY0); winLight.position.set(WX, (WY0 + WY1) / 2, -RZ + .08); winLight.lookAt(WX, 1.2, 1); scene.add(winLight);
 
   // environment / view through the window
-  const rgbe = new RGBELoader(); rgbe.setCrossOrigin('anonymous');
+  let envTex = null; const rgbe = new RGBELoader(); rgbe.setCrossOrigin('anonymous');
   ffetch(PH + (opts.hdri || 'evening_field')).then(f => rgbe.load(f.hdri['1k'].hdr.url, t => {
     t.mapping = THREE.EquirectangularReflectionMapping;
-    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(t).texture; scene.environmentIntensity = .7;
+    const pm = new THREE.PMREMGenerator(renderer); envTex = pm.fromEquirectangular(t).texture;
     const sky = new THREE.Mesh(new THREE.SphereGeometry(60, 48, 24), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, toneMapped: true }));
-    sky.rotation.y = opts.skyRot ?? 1.2; sky.material.color.setScalar(.95); scene.add(sky); scene.background = null;
+    sky.rotation.y = opts.skyRot ?? 1.2; sky.material.color.setScalar(2.4); scene.add(sky); scene.background = null;
   }));
 
   // light shafts (soft beams through the window)
@@ -132,6 +132,9 @@ export async function mount(host, opts = {}) {
   put('wicker_basket_02', 1.15, 0, -1.85, 0.3);
   put('potted_plant_02', -0.65, 0, -1.95, 0);
   put('painted_wooden_cabinet', -RX + .35, 0, 1.25, Math.PI / 2, 1, o => groups.wardrobe = o);
+  put('Ottoman_01', 0.9, 0, 0.75, 0.4);
+  put('brass_candleholders', WX - .35, WY0, -RZ + .12, 0, 1);
+  put('ceramic_vase_02', WX + .35, WY0, -RZ + .12, 0, 1);
   put('throw_pillows_01', -1.25, 0.55, -1.75, 0, 1, o => groups.pillows = o);
 
   await Promise.all(P);
