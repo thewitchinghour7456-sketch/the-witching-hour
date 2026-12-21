@@ -84,7 +84,7 @@ export async function mount(host, opts = {}) {
 
   // environment / view through the window
   const rgbe = new RGBELoader(); rgbe.setCrossOrigin('anonymous');
-  ffetch(PH + (opts.hdri || 'evening_field')).then(f => rgbe.load(f.hdri['1k'].hdr, t => {
+  ffetch(PH + (opts.hdri || 'evening_field')).then(f => rgbe.load(f.hdri['1k'].hdr.url, t => {
     t.mapping = THREE.EquirectangularReflectionMapping;
     const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(t).texture; scene.environmentIntensity = .7;
     const sky = new THREE.Mesh(new THREE.SphereGeometry(60, 48, 24), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, toneMapped: true }));
@@ -139,9 +139,9 @@ export async function mount(host, opts = {}) {
   const top = (o) => new THREE.Box3().setFromObject(o).max.y;
   const Q = [];
   if (groups.night) { const y = top(groups.night); Q.push(phModel('alarm_clock_01').then(o => { o.position.set(-0.1, y, -1.9); o.rotation.y = .5; scene.add(o) }), phModel('portable_cassette_player').then(o => { o.position.set(0.08, y, -1.95); o.rotation.y = -.3; scene.add(o) })) }
-  if (groups.dresser) { const y = top(groups.dresser); Q.push(phModel('standing_picture_frame_01').then(o => { o.position.set(RX - .3, y, -0.75); o.rotation.y = -Math.PI / 2 - .3; scene.add(o); framePic(o, IMG.f1) }), phModel('standing_picture_frame_02').then(o => { o.position.set(RX - .28, y, 0.05); o.rotation.y = -Math.PI / 2 + .25; scene.add(o); framePic(o, IMG.f2) }), phModel('antique_ceramic_vase_01').then(o => { o.position.set(RX - .3, y, -0.4); scene.add(o) })) }
-  Q.push(phModel('hanging_picture_frame_01').then(o => { o.position.set(-RX + .07, 1.75, -0.6); o.rotation.y = Math.PI / 2; scene.add(o); framePic(o, IMG.h1) }));
-  Q.push(phModel('hanging_picture_frame_02').then(o => { o.position.set(-RX + .07, 1.55, 0.05); o.rotation.y = Math.PI / 2; scene.add(o); framePic(o, IMG.h2) }));
+  if (groups.dresser) { const y = top(groups.dresser); Q.push(phModel('standing_picture_frame_01').then(o => { o.position.set(RX - .3, y, -0.75); o.rotation.y = -Math.PI / 2 - .3; scene.add(o); framePic(o, IMG.f1 || 'img/p_reading.webp') }), phModel('standing_picture_frame_02').then(o => { o.position.set(RX - .28, y, 0.05); o.rotation.y = Math.PI + .25; scene.add(o); framePic(o, IMG.f2 || 'img/val3.webp') }), phModel('antique_ceramic_vase_01').then(o => { o.position.set(RX - .3, y, -0.4); scene.add(o) })) }
+  Q.push(phModel('hanging_picture_frame_01').then(o => { o.position.set(-RX + .07, 1.75, -0.6); o.rotation.y = Math.PI / 2; scene.add(o); framePic(o, IMG.h1 || 'img/p_roses.webp') }));
+  Q.push(phModel('hanging_picture_frame_02').then(o => { o.position.set(-RX + .07, 1.55, 0.05); o.rotation.y = Math.PI / 2; scene.add(o); framePic(o, IMG.h2 || 'img/p_face.webp') }));
   await Promise.all(Q);
 
   // bed linen: mattress + duvet if the frame has none
@@ -154,7 +154,7 @@ export async function mount(host, opts = {}) {
     const dgeo = new THREE.PlaneGeometry(sz.x * .95, sz.z * .62, 40, 40); const dp = dgeo.attributes.position;
     for (let i = 0; i < dp.count; i++) { const x = dp.getX(i), y = dp.getY(i); dp.setZ(i, .03 * Math.sin(x * 9 + y * 3) + .02 * Math.sin(y * 13) + (Math.abs(x) > sz.x * .42 ? -(Math.abs(x) - sz.x * .42) * 2.2 : 0)) }
     dgeo.computeVertexNormals();
-    const fl = await phTex('floral_jacquard', [3, 2]); const duvet = new THREE.Mesh(dgeo, new THREE.MeshStandardMaterial({ color: '#ffe6ea', roughness: .95, map: fl.map, normalMap: fl.normalMap || lin.normalMap, side: THREE.DoubleSide }));
+    const fl = await phTex('floral_jacquard', [3, 2]); const duvet = new THREE.Mesh(dgeo, new THREE.MeshStandardMaterial({ color: '#f4c9cf', roughness: .95, map: null, normalMap: fl.normalMap || lin.normalMap, side: THREE.DoubleSide }));
     duvet.rotation.x = -Math.PI / 2; duvet.position.set(c.x, mat.position.y + .11, c.z + sz.z * .17); duvet.castShadow = duvet.receiveShadow = true; scene.add(duvet);
     if (groups.pillows) { groups.pillows.position.set(c.x, mat.position.y + .1, b.min.z + .25) }
   }
@@ -167,7 +167,7 @@ export async function mount(host, opts = {}) {
   function framePic(o, url) {
     if (!url) return; let best = null, area = 0;
     o.traverse(m => { if (m.isMesh) { const n = (m.name + ' ' + (m.material.name || '')).toLowerCase(); const bb = new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3()); const a = Math.max(bb.x * bb.y, bb.y * bb.z, bb.x * bb.z); if (/pic|photo|image|canvas|art|glass|inner/.test(n) && a > area) { best = m; area = a } } });
-    if (!best) return; tl.load(url, t => { t.colorSpace = THREE.SRGBColorSpace; best.material = new THREE.MeshStandardMaterial({ map: t, roughness: .5 }) });
+    if (!best) return; tl.load((url.startsWith('http') ? '' : (opts.base || '')) + url, t => { t.colorSpace = THREE.SRGBColorSpace; best.material = new THREE.MeshStandardMaterial({ map: t, roughness: .5 }) });
   }
 
 
@@ -193,6 +193,9 @@ export async function mount(host, opts = {}) {
   [[pA, pB], [pA, pC]].forEach(([a, b]) => { const n = 22; const pts = []; for (let i = 0; i <= n; i++) { const t = i / n; const p = a.clone().lerp(b, t); p.y -= Math.sin(t * Math.PI) * .22; pts.push(p); if (i % 2 == 1) { const s = new THREE.Mesh(new THREE.SphereGeometry(.014, 10, 8), bulbMat); s.position.copy(p); s.position.y -= .02; bulbs.add(s) } }
     const c = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, .002, 4), new THREE.MeshBasicMaterial({ color: '#3b3330' })); bulbs.add(c) });
   const fairy = new THREE.PointLight('#ffc98a', .8, 2.5, 2); fairy.position.set(-1.6, 2.1, -1.3); scene.add(fairy);
+
+  // mirror reflection of the room
+  setTimeout(() => { if (!groups.mirror) return; const rt = new THREE.WebGLCubeRenderTarget(256); rt.texture.type = THREE.HalfFloatType; const cc = new THREE.CubeCamera(.05, 20, rt); cc.position.set(RX - .4, 1.5, -0.35); scene.add(cc); groups.mirror.visible = false; cc.update(renderer, scene); groups.mirror.visible = true; groups.mirror.traverse(m => { if (m.isMesh) { m.material.envMap = rt.texture; m.material.envMapIntensity = 1.2; m.material.needsUpdate = true } }) }, opts.mirrorDelay ?? 5000);
 
   // ---------- camera path ----------
   const K = opts.keys || [
