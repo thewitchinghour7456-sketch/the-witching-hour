@@ -121,7 +121,7 @@ export function mount(host, base) {
       const vis = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
       if (!s._art) { s.style.opacity = vis ? 1 : 0; s.style.pointerEvents = vis ? 'auto' : 'none'; }
       const X = (v.x+1)/2*host.clientWidth, Y = (1-v.y)/2*host.clientHeight;
-      if (s._art) { s.style.transform = `translate(${X + 18}px, ${Y - 10}px)`; if (!vis) s.classList.remove('on'); continue; }
+      if (s._art) { const cw = s.offsetWidth || 250; const cx = X + 18 + cw > host.clientWidth - 8 ? X - 18 - cw : X + 18; s.style.textAlign = cx < X ? 'right' : 'left'; s.style.transform = `translate(${Math.max(8, cx)}px, ${Y - 10}px)`; if (!vis) s.classList.remove('on'); continue; }
       s.style.transform = `translate(${X}px, ${Y}px) translate(-50%,-50%)` + (s._flat ? '' : ' scaleY(.55)'); }
   });
   go('salon', true);
