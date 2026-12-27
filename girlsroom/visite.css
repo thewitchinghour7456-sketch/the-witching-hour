@@ -1,0 +1,8 @@
+html,body{margin:0;height:100%;background:#1a1416;overflow:hidden}
+#tour{position:fixed;inset:0}
+#tour canvas{display:block}
+.gr-spots{position:absolute;inset:0;pointer-events:none}
+.gr-spot{position:absolute;left:0;top:0;width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,248,244,.9);background:rgba(255,240,236,.18);cursor:pointer;transition:opacity .3s,background .2s;box-shadow:0 0 0 0 rgba(255,240,236,.5);animation:grp 2.4s infinite}
+.gr-spot:hover{background:rgba(255,240,236,.45)}
+@keyframes grp{0%{box-shadow:0 0 0 0 rgba(255,240,236,.45)}80%,100%{box-shadow:0 0 0 18px rgba(255,240,236,0)}}
+.gr-title{position:fixed;left:22px;top:18px;font:400 22px/1 "EB Garamond",Georgia,serif;color:#fff6f2;letter-spacing:.01em;text-shadow:0 1px 8px rgba(60,20,30,.45);pointer-events:none}
