@@ -5,10 +5,32 @@ import * as THREE from 'three';
 const VIEWS = {
   salon: { img: 'pano1.jpg', pos: [-0.35, 1.25, 1.5], look: 10 },
   fenetre: { img: 'pano2.jpg', pos: [0.6, 3.0, 1.5], look: 290 },
+  entree: { img: 'pano3.jpg', pos: [1.0, 0.55, 1.5], look: 330 },
+  canape: { img: 'pano4.jpg', pos: [-1.05, 3.3, 1.5], look: 160 },
 };
-const LINKS = { salon: ['fenetre'], fenetre: ['salon'] };
+const LINKS = { salon: ['fenetre', 'entree', 'canape'], fenetre: ['salon', 'canape'], entree: ['salon'], canape: ['salon', 'fenetre'] };
+// les tableaux accrochés dans la pièce (domaine public)
+const ART = [
+  { pos: [-2.2, 1.05, 1.75], who: 'Berthe Morisot', what: 'The Cradle', when: '1872', where: "Musée d'Orsay, Paris" },
+  { pos: [-2.2, 2.0, 1.85], who: 'Rachel Ruysch', what: 'Flowers in a Vase', when: 'c. 1685', where: 'National Gallery, London' },
+  { pos: [-2.2, 1.55, 1.25], who: 'Adélaïde Labille-Guiard', what: 'Self-Portrait with Two Pupils', when: '1785', where: 'The Metropolitan Museum of Art, New York' },
+  { pos: [0.78, 4.2, 1.9], who: 'Clara Peeters', what: 'Still Life with Cheeses, Almonds and Pretzels', when: 'c. 1615', where: 'Mauritshuis, The Hague' },
+  { pos: [1.6, 4.2, 1.7], who: 'Mary Cassatt', what: 'Little Girl in a Blue Armchair', when: '1878', where: 'National Gallery of Art, Washington' },
+  { pos: [2.15, 2.3, 1.85], who: 'Élisabeth Vigée Le Brun', what: 'Self-Portrait in a Straw Hat', when: 'after 1782', where: 'National Gallery, London' },
+  { pos: [-0.8, 0.0, 1.6], who: 'Artemisia Gentileschi', what: 'Self-Portrait as the Allegory of Painting', when: 'c. 1638–39', where: 'Royal Collection, Windsor' },
+];
+const CSS = `#tour canvas{display:block}
+.gr-spots{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.gr-spot{position:absolute;left:0;top:0;width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,248,244,.9);background:rgba(255,240,236,.18);cursor:pointer;transition:opacity .3s,background .2s;animation:grp 2.4s infinite;padding:0}
+.gr-spot:hover{background:rgba(255,240,236,.45)}
+@keyframes grp{0%{box-shadow:0 0 0 0 rgba(255,240,236,.45)}80%,100%{box-shadow:0 0 0 18px rgba(255,240,236,0)}}
+.gr-art{position:absolute;left:0;top:0;width:15px;height:15px;border-radius:50%;background:rgba(255,248,244,.85);border:0;padding:0;cursor:pointer;box-shadow:0 0 0 5px rgba(255,248,244,.22);transition:opacity .3s}
+.gr-art:hover{box-shadow:0 0 0 8px rgba(255,248,244,.3)}
+.gr-cap{position:absolute;left:0;top:0;width:min(250px,60vw);pointer-events:none;color:#fff8f4;font:400 16px/1.3 "EB Garamond",Georgia,serif;text-shadow:0 1px 10px rgba(40,10,20,.7),0 0 2px rgba(40,10,20,.6);opacity:0;transition:opacity .35s}
+.gr-cap.on{opacity:1}.gr-cap b{display:block;font-weight:400;font-size:19px}.gr-cap span{display:block;opacity:.85}`;
 
 export function mount(host, base) {
+  const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -42,6 +64,8 @@ export function mount(host, base) {
   let cur = null, lon = 0, lat = -6, busy = false; const F0 = () => host.clientWidth < host.clientHeight ? 100 : 75; let fov = F0();
   const dirTo = (from, to) => { const p = VIEWS[from].pos, q = VIEWS[to].pos;
     return new THREE.Vector3(q[0]-p[0], 0.05 - p[2], -(q[1]-p[1])).normalize().multiplyScalar(5); };
+  const dirArt = (from, q) => { const p = VIEWS[from].pos; return new THREE.Vector3(q[0]-p[0], q[2]-p[2], -(q[1]-p[1])).normalize().multiplyScalar(5); };
+  let openCap = null;
 
   async function go(k, first) {
     if (busy || k === cur) return; busy = true;
@@ -53,9 +77,17 @@ export function mount(host, base) {
         mat.uniforms.mixv.value = f*f*(3-2*f); fov = F0() - 8*Math.sin(f*Math.PI); f < 1 ? requestAnimationFrame(step) : r(); }; step(); });
       mat.uniforms.a.value = t; mat.uniforms.mixv.value = 0;
     }
-    cur = k; spots.innerHTML = '';
+    cur = k; spots.innerHTML = ''; openCap = null;
     for (const n of LINKS[k]) { const s = document.createElement('button'); s.className = 'gr-spot'; s.setAttribute('aria-label', 'aller ' + n);
       s._v = dirTo(k, n); s.onclick = (e) => { e.stopPropagation(); go(n); }; spots.appendChild(s); load(n); }
+    for (const a of ART) {
+      const d = document.createElement('button'); d.className = 'gr-art'; d.setAttribute('aria-label', a.who + ', ' + a.what);
+      const c = document.createElement('div'); c.className = 'gr-cap';
+      c.innerHTML = '<b></b><span></span><span></span>'; c.children[0].textContent = a.who; c.children[1].textContent = a.what + ', ' + a.when; c.children[2].textContent = a.where;
+      d._v = dirArt(k, a.pos); c._v = d._v; c._art = true; d._flat = true;
+      d.onclick = (e) => { e.stopPropagation(); if (openCap && openCap !== c) openCap.classList.remove('on'); c.classList.toggle('on'); openCap = c.classList.contains('on') ? c : null; };
+      spots.appendChild(d); spots.appendChild(c);
+    }
     busy = false;
   }
 
@@ -63,6 +95,7 @@ export function mount(host, base) {
   let drag = null, pinch = null; const el = renderer.domElement;
   el.style.touchAction = 'none'; el.style.cursor = 'grab';
   const pts = new Map();
+  el.addEventListener('click', () => { if (openCap) { openCap.classList.remove('on'); openCap = null; } });
   el.addEventListener('pointerdown', e => { pts.set(e.pointerId, e); el.setPointerCapture(e.pointerId); el.style.cursor = 'grabbing';
     drag = { x: e.clientX, y: e.clientY, lon, lat }; });
   el.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, e);
@@ -86,8 +119,10 @@ export function mount(host, base) {
     renderer.render(scene, camera);
     for (const s of spots.children) { v.copy(s._v).project(camera);
       const vis = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
-      s.style.opacity = vis ? 1 : 0; s.style.pointerEvents = vis ? 'auto' : 'none';
-      s.style.transform = `translate(${(v.x+1)/2*host.clientWidth}px, ${(1-v.y)/2*host.clientHeight}px) translate(-50%,-50%) scaleY(.55)`; }
+      if (!s._art) { s.style.opacity = vis ? 1 : 0; s.style.pointerEvents = vis ? 'auto' : 'none'; }
+      const X = (v.x+1)/2*host.clientWidth, Y = (1-v.y)/2*host.clientHeight;
+      if (s._art) { s.style.transform = `translate(${X + 18}px, ${Y - 10}px)`; if (!vis) s.classList.remove('on'); continue; }
+      s.style.transform = `translate(${X}px, ${Y}px) translate(-50%,-50%)` + (s._flat ? '' : ' scaleY(.55)'); }
   });
   go('salon', true);
 }
