@@ -5,8 +5,8 @@ import * as THREE from 'three';
 const VIEWS = {
   salon: { img: 'pano1.jpg', pos: [-0.35, 1.25, 1.5], look: 10 },
   fenetre: { img: 'pano2.jpg', pos: [0.6, 3.0, 1.5], look: 290 },
-  entree: { img: 'pano3.jpg', pos: [1.0, 0.55, 1.5], look: 330 },
-  canape: { img: 'pano4.jpg', pos: [-1.05, 3.3, 1.5], look: 160 },
+  entree: { img: 'pano3.jpg', pos: [1.0, 0.55, 1.5], look: 0 },
+  canape: { img: 'pano4.jpg', pos: [-1.05, 3.3, 1.5], look: 110 },
 };
 const LINKS = { salon: ['fenetre', 'entree', 'canape'], fenetre: ['salon', 'canape'], entree: ['salon'], canape: ['salon', 'fenetre'] };
 // les tableaux accrochés dans la pièce (domaine public)
