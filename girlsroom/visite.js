@@ -4,7 +4,7 @@ import * as THREE from 'three';
 // positions des points de vue dans la pièce (mètres) : x vers la cheminée, y vers la fenêtre, z hauteur
 const VIEWS = {
   salon: { img: 'pano1.jpg', pos: [-0.35, 1.25, 1.5], look: 10 },
-  fenetre: { img: 'pano2.jpg', pos: [0.6, 3.0, 1.5], look: 200 },
+  fenetre: { img: 'pano2.jpg', pos: [0.6, 3.0, 1.5], look: 290 },
 };
 const LINKS = { salon: ['fenetre'], fenetre: ['salon'] };
 
